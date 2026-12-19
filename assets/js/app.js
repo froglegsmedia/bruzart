@@ -238,6 +238,31 @@
     });
     var filtered = artworks.filter(function (item) { return matchesCat(item, activeCategory); });
     renderGallery(filtered);
+    updateFilterRows();
+  }
+
+  // Parent group for the active filter (so the parent tab stays highlighted)
+  var SUB_GROUP = {
+    figurative: "paintings", neon: "paintings", abstract: "paintings",
+    color: "drawings", pencil: "drawings", ink: "drawings", "drawing-studies": "drawings", "drawing-early": "drawings",
+    "mixed-media": "sculpture", "sculpture-early": "sculpture", "sculpture-studies": "sculpture"
+  };
+  function activeGroup() {
+    if (GROUPS[activeCategory]) return activeCategory;
+    return SUB_GROUP[activeCategory] || null;
+  }
+  // Show only the main row, plus the one matching sub-row for Paintings, Drawings or Sculpture
+  function updateFilterRows() {
+    var group = activeGroup();
+    document.querySelectorAll(".bz-filters__row--sub").forEach(function (row) {
+      row.hidden = row.getAttribute("data-subrow") !== group;
+    });
+    filterBtns.forEach(function (btn) {
+      var cat = btn.getAttribute("data-cat");
+      var on = cat === activeCategory || (!!GROUPS[cat] && cat === group);
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function shuffleGallery() {
@@ -447,7 +472,41 @@
     }, { passive: true });
   }
 
+
+  function initYearsArrows() {
+    var strip = document.getElementById("bz-years-strip");
+    var prev = document.getElementById("bz-years-prev");
+    var next = document.getElementById("bz-years-next");
+    if (!strip || !prev || !next) return;
+    var viewport = strip.parentElement;
+    function update() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      var x = strip.scrollLeft;
+      var edge = 16; // mobile strip has 14px side padding, so allow a little slack
+      prev.disabled = x <= edge;
+      next.disabled = x >= max - edge;
+      viewport.classList.toggle("can-prev", x > edge);
+      viewport.classList.toggle("can-next", x < max - edge);
+    }
+    function go(dir) {
+      strip.scrollBy({ left: dir * strip.clientWidth * 0.75, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    strip.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    strip.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    Array.prototype.forEach.call(strip.querySelectorAll("img"), function (img) {
+      if (!img.complete) img.addEventListener("load", update);
+    });
+    update();
+  }
+
   initScottPhotos();
+  initYearsArrows();
   initPolaroids();
   initReveal();
   initMobileNav();

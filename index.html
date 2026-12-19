@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scott Bruza | Official Art Portfolio | Paintings, FRIENDS TV Art &amp; Photography</title>
+  <title>Scott Bruza | Official Art Portfolio</title>
   <meta name="description" content="Official portfolio of American artist Scott Bruza (Bruzart): hand-made paintings, drawings, photographs, neon works, and iconic artwork seen in Central Perk on FRIENDS.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -227,7 +227,6 @@
             </figure>
 
             <div class="bz-statement-card">
-              <span class="bz-eyebrow">Artist&rsquo;s Statement</span>
               <blockquote>
                 &ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;
               </blockquote>
@@ -236,7 +235,6 @@
           </div>
 
           <div data-reveal>
-            <span class="bz-eyebrow">Detroit Roots &middot; Los Angeles Studio</span>
             <h2 class="bz-heading">About Scott Bruza</h2>
 
             <div class="bz-bio-text" style="margin-top: 20px;">
@@ -274,11 +272,15 @@
         <!-- SCOTT THROUGH THE YEARS -->
         <div class="bz-wrap bz-years" data-reveal>
           <div class="bz-years__head">
-            <span class="bz-eyebrow">Studio Snapshots</span>
             <h3 class="bz-years__title">Scott Through the Years</h3>
             <p class="bz-years__hint">Tap any photo to see it larger.</p>
+            <div class="bz-years__nav">
+              <button type="button" class="bz-years__arrow bz-years__arrow--prev" id="bz-years-prev" aria-label="Previous photos" aria-controls="bz-years-strip">&#8592;</button>
+              <button type="button" class="bz-years__arrow bz-years__arrow--next" id="bz-years-next" aria-label="Next photos" aria-controls="bz-years-strip">&#8594;</button>
+            </div>
           </div>
-          <ul class="bz-years__strip" aria-label="Photos of Scott Bruza through the years">
+          <div class="bz-years__viewport">
+          <ul class="bz-years__strip" id="bz-years-strip" tabindex="0" aria-label="Photos of Scott Bruza through the years">
             <li class="bz-years__item">
               <button type="button" class="bz-years__btn" data-scott-photo="assets/img/scott/scott-grand-rapids-1980.webp" data-scott-caption="Grand Rapids, MI &#183; 1980" aria-label="View larger: Scott Bruza with one of his early paintings in Grand Rapids, Michigan, 1980">
                 <span class="bz-years__frame"><img src="assets/img/scott/scott-grand-rapids-1980-thumb.webp" alt="Scott Bruza with one of his early paintings in Grand Rapids, Michigan, 1980" loading="lazy"></span>
@@ -334,6 +336,7 @@
               </button>
             </li>
           </ul>
+          </div>
         </div>
       </section>
 
@@ -375,7 +378,6 @@
           </div>
 
           <div data-reveal>
-            <span class="bz-eyebrow">Television &amp; Film Legacy</span>
             <h2 class="bz-heading"><span class="bz-friends__quote">&ldquo;</span>FRIENDS<span class="bz-friends__quote">&rdquo;</span> &amp; TV Art</h2>
             <p class="bz-lead">
               Long before streaming binges, millions of viewers around the world fell in love with Scott Bruza&rsquo;s bold neon paintings hanging behind the orange couch at <strong>Central Perk</strong> across Seasons 1 through 6 of Warner Bros.&rsquo; <em>FRIENDS</em>.
@@ -417,11 +419,8 @@
         <div class="bz-wrap">
           <div class="bz-gallery__head" data-reveal>
             <div>
-              <span class="bz-eyebrow">The Archive</span>
               <h2 class="bz-heading">Explore the Portfolio</h2>
-              <p class="bz-lead">
-                Filter by collection, shuffle the studio wall, or click any artwork to inspect it full-screen and read its story. Ready to collect? Every piece links straight to the Bruzart Shop.
-              </p>
+              <p class="bz-lead">Click any work to view full-screen and read its story.</p>
             </div>
 
             <div class="bz-gallery__tools">
@@ -435,7 +434,7 @@
           </div>
 
           <div class="bz-filters" role="group" aria-label="Filter portfolio by collection">
-          <div class="bz-filters__row">
+          <div class="bz-filters__row bz-filters__row--main">
               <button type="button" class="bz-filter is-active" data-cat="all" aria-pressed="true">
                 All Works <span class="bz-count"></span>
               </button>
@@ -455,8 +454,7 @@
                 Photography &amp; Panoramas <span class="bz-count"></span>
               </button>
           </div>
-          <div class="bz-filters__row">
-            <span class="bz-filters__label" aria-hidden="true">Paintings</span>
+          <div class="bz-filters__row bz-filters__row--sub" data-subrow="paintings" hidden>
               <button type="button" class="bz-filter bz-filter--sub" data-cat="figurative" aria-pressed="false">
                 Figurative <span class="bz-count"></span>
               </button>
@@ -467,8 +465,7 @@
                 Abstract <span class="bz-count"></span>
               </button>
           </div>
-          <div class="bz-filters__row">
-            <span class="bz-filters__label" aria-hidden="true">Drawings</span>
+          <div class="bz-filters__row bz-filters__row--sub" data-subrow="drawings" hidden>
               <button type="button" class="bz-filter bz-filter--sub" data-cat="color" aria-pressed="false">
                 Color <span class="bz-count"></span>
               </button>
@@ -485,8 +482,7 @@
                 Early Work <span class="bz-count"></span>
               </button>
           </div>
-          <div class="bz-filters__row">
-            <span class="bz-filters__label" aria-hidden="true">Sculpture</span>
+          <div class="bz-filters__row bz-filters__row--sub" data-subrow="sculpture" hidden>
               <button type="button" class="bz-filter bz-filter--sub" data-cat="mixed-media" aria-pressed="false">
                 Mixed Media <span class="bz-count"></span>
               </button>
@@ -522,7 +518,6 @@
       <section class="bz-section" id="exhibits">
         <div class="bz-wrap">
           <div data-reveal>
-            <span class="bz-eyebrow">1984 - 2020</span>
             <h2 class="bz-heading">Exhibits &amp; On-Screen Credits</h2>
             <p class="bz-lead">
               Four decades of solo exhibitions, juried group shows across the United States, and iconic television &amp; film appearances.
@@ -610,7 +605,6 @@
       <section class="bz-section" id="contact">
         <div class="bz-wrap">
           <div data-reveal>
-            <span class="bz-eyebrow">Say Hello &amp; Collect</span>
             <h2 class="bz-heading">Connect With Bruzart</h2>
           </div>
 
