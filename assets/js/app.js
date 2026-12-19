@@ -177,8 +177,11 @@
   }
 
   // Progressive rendering: show a batch at a time so ~300 works stay fast
-  var PAGE_SIZE = 36;
-  var visibleCount = PAGE_SIZE;
+  // Condensed gallery: 12 works (4 x 3) on desktop, 8 (2 x 4) on mobile, then load more on demand
+  var mobileMq = window.matchMedia("(max-width: 640px)");
+  function initialCount() { return mobileMq.matches ? 8 : 12; }
+  function moreStep() { return mobileMq.matches ? 16 : 20; }
+  var visibleCount = initialCount();
   var moreWrap = document.getElementById("bz-gallery-more-wrap");
   var moreBtn = document.getElementById("bz-gallery-more");
   var shownEl = document.getElementById("bz-gallery-shown");
@@ -186,7 +189,7 @@
   function renderGallery(list, keepVisible) {
     if (!gridEl) return;
     currentList = list.slice();
-    if (!keepVisible) visibleCount = PAGE_SIZE;
+    if (!keepVisible) visibleCount = initialCount();
     var shown = currentList.slice(0, visibleCount);
     gridEl.innerHTML = "";
     var frag = document.createDocumentFragment();
@@ -201,13 +204,11 @@
       btn.innerHTML =
         '<div class="bz-card__media">' +
           '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza' + (altBits ? ', ' + altBits : '') + '" loading="lazy" decoding="async">' +
-          '<span class="bz-card__badge">' + item.categoryLabel + '</span>' +
           (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>' +
         '<div class="bz-card__body">' +
           '<h3 class="bz-card__title">' + item.title + '</h3>' +
-          '<p class="bz-card__meta">' + [item.medium, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
-          '<span class="bz-card__cta">Explore Story &rarr;</span>' +
+          '<p class="bz-card__meta">' + [item.categoryLabel, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
         '</div>';
       btn.addEventListener("click", function () {
         openLightbox(idx, btn);
@@ -216,14 +217,14 @@
     });
     gridEl.appendChild(frag);
     var remaining = currentList.length - shown.length;
-    if (moreWrap) moreWrap.hidden = currentList.length <= PAGE_SIZE;
+    if (moreWrap) moreWrap.hidden = currentList.length === 0;
     if (moreBtn) moreBtn.hidden = remaining <= 0;
     if (shownEl) shownEl.textContent = "Showing " + shown.length + " of " + currentList.length + " works";
   }
 
   function showMore() {
     var before = Math.min(visibleCount, currentList.length);
-    visibleCount += PAGE_SIZE;
+    visibleCount += moreStep();
     renderGallery(currentList, true);
     var cards = gridEl.querySelectorAll(".bz-card");
     if (cards[before]) cards[before].focus({ preventScroll: true });
@@ -291,7 +292,7 @@
   function openLightbox(index, triggerEl) {
     if (!lbEl) return;
     if (index >= visibleCount) {
-      visibleCount = Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE;
+      visibleCount = index + 1;
       renderGallery(currentList, true);
       var cards = gridEl.querySelectorAll(".bz-card");
       if (cards[index]) triggerEl = cards[index];

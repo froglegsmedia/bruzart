@@ -1515,3 +1515,107 @@ button { font: inherit; color: inherit; cursor: pointer; }
   filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
   box-shadow: 0 0 10px rgba(255, 250, 240, 0.22);
 }
+
+/* ==========================================================================
+   Gallery refresh: editorial underline tabs, quiet tools, compact even grid
+   ========================================================================== */
+#gallery .bz-gallery__head { align-items: flex-end; margin-bottom: 18px; }
+#gallery .bz-gallery__tools { gap: 18px; }
+#gallery .bz-tool-btn {
+  padding: 4px 0; border: 0; border-radius: 0; background: none;
+  color: rgba(233, 220, 255, 0.72); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em;
+  border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+}
+#gallery .bz-tool-btn--lime { background: none; color: rgba(198, 244, 50, 0.85); }
+#gallery .bz-tool-btn:hover, #gallery .bz-tool-btn:focus-visible,
+#gallery .bz-tool-btn--lime:hover, #gallery .bz-tool-btn--lime:focus-visible {
+  background: none; transform: none; color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+#gallery .bz-tool-btn--lime:hover, #gallery .bz-tool-btn--lime:focus-visible { color: var(--bz-lime); border-bottom-color: var(--bz-lime); }
+
+#gallery .bz-filters { gap: 0; margin-bottom: 26px; }
+#gallery .bz-filters__row--main {
+  width: 100%; gap: 4px 30px; padding: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+#gallery .bz-filter,
+#gallery .bz-filter:nth-child(3n+1),
+#gallery .bz-filter:nth-child(3n+2) {
+  position: relative; padding: 12px 0 13px; border: 0; border-radius: 0; background: none;
+  box-shadow: none; color: rgba(233, 220, 255, 0.66);
+  font-size: 0.8rem; letter-spacing: 0.1em; transform: none;
+  transition: color 0.2s;
+}
+#gallery .bz-filter .bz-count {
+  padding: 0; border-radius: 0; background: none;
+  font-weight: 500; font-size: 0.7rem; color: rgba(233, 220, 255, 0.4); margin-left: -2px;
+}
+#gallery .bz-filter:hover { transform: none; color: #fff; border-color: transparent; }
+#gallery .bz-filter.is-active { background: none; color: #fff; border-color: transparent; box-shadow: none; }
+#gallery .bz-filter.is-active .bz-count { background: none; color: var(--a); }
+#gallery .bz-filters__row--main .bz-filter::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--a); border-radius: 2px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--a) 70%, transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.28s var(--bz-ease);
+}
+#gallery .bz-filters__row--main .bz-filter.is-active::after { transform: scaleX(1); }
+#gallery .bz-filter:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 3px; }
+
+#gallery .bz-filters__row--sub { width: 100%; gap: 6px 22px; padding: 12px 0 0 0; align-items: baseline; }
+#gallery .bz-filters__row--sub .bz-filter--sub,
+#gallery .bz-filters__row--sub .bz-filter--sub:nth-child(3n+1),
+#gallery .bz-filters__row--sub .bz-filter--sub:nth-child(3n+2) {
+  padding: 3px 0; background: none; font-family: var(--font-body); font-weight: 600;
+  font-size: 0.82rem; letter-spacing: 0.02em; text-transform: none; color: rgba(233, 220, 255, 0.62);
+}
+#gallery .bz-filters__row--sub .bz-filter--sub:hover { color: #fff; }
+#gallery .bz-filters__row--sub .bz-filter--sub.is-active { background: none; color: var(--a); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+#gallery .bz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+#bz-gallery-grid .bz-card,
+#bz-gallery-grid .bz-card:nth-child(n) {
+  border-radius: 10px; background: rgba(16, 10, 26, 0.55); border: 1px solid rgba(255, 255, 255, 0.08);
+  contain-intrinsic-size: 280px 340px;
+}
+#bz-gallery-grid .bz-card:hover, #bz-gallery-grid .bz-card:focus-visible { transform: translateY(-4px); }
+#bz-gallery-grid .bz-card__media {
+  aspect-ratio: 1 / 1; background: #120b1c;
+  display: flex; align-items: center; justify-content: center; padding: 10px;
+}
+#bz-gallery-grid .bz-card__media img { width: 100%; height: 100%; object-fit: contain; }
+#bz-gallery-grid .bz-card__body { padding: 10px 12px 12px; gap: 3px; }
+#bz-gallery-grid .bz-card__title { font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bz-gallery-grid .bz-card__meta { font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(201, 192, 214, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bz-gallery-grid .bz-card__credit { border-radius: 999px; }
+
+#gallery .bz-gallery__more {
+  flex-direction: row; justify-content: center; align-items: center; gap: 22px;
+  margin: 30px 0 4px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+#gallery .bz-gallery__more-btn {
+  width: auto; padding: 10px 24px; font-size: 0.78rem;
+}
+
+@media (max-width: 1000px) and (min-width: 641px) {
+  #gallery .bz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #gallery .bz-gallery__head { margin-bottom: 12px; }
+  #gallery .bz-gallery__tools { gap: 16px; }
+  #gallery .bz-filters__row--main {
+    flex-wrap: nowrap; overflow-x: auto; gap: 0 22px; scrollbar-width: none;
+    margin-inline: -14px; padding-inline: 14px; -webkit-overflow-scrolling: touch;
+  }
+  #gallery .bz-filters__row--main::-webkit-scrollbar { display: none; }
+  #gallery .bz-filters__row--main .bz-filter { flex: 0 0 auto; white-space: nowrap; font-size: 0.74rem; }
+  #gallery .bz-filters__row--sub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 18px; }
+  #gallery .bz-filters__row--sub::-webkit-scrollbar { display: none; }
+  #gallery .bz-filters__row--sub .bz-filter--sub { flex: 0 0 auto; white-space: nowrap; }
+  #gallery .bz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  #bz-gallery-grid .bz-card__media { padding: 7px; }
+  #bz-gallery-grid .bz-card__body { padding: 8px 9px 10px; }
+  #bz-gallery-grid .bz-card__title { font-size: 0.78rem; }
+  #bz-gallery-grid .bz-card__meta { font-size: 0.62rem; }
+  #gallery .bz-gallery__more { flex-direction: column; gap: 12px; }
+}
