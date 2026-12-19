@@ -867,41 +867,60 @@
     ];
     let open = -1;
 
+    const faceItems = btns.map(bt => bt.closest('.bz-faces__item'));
+    const storyEl = wrap.closest('.bz-about__story');
+    const bioBtn = document.querySelector('.bz-about__bio-btn');
+    const tlEl = wrap.closest('.bz-about__timeline') || wrap;
+    tlEl.style.transition = 'margin-bottom 0.3s ease';
+    if (storyEl) storyEl.style.transition = 'padding-bottom 0.3s ease';
+
+    function resetSpace() {
+      tlEl.style.marginBottom = '';
+      faceItems.forEach(it => { if (it) it.style.marginBottom = ''; });
+    }
+
     function place() {
       if (open < 0) return;
-      const ring = btns[open].querySelector('.bz-faces__ring');
-      const wr = wrap.getBoundingClientRect();
-      const fr = ring.getBoundingClientRect();
-      const faceCx = fr.left + fr.width / 2 - wr.left;
-      const faceTop = fr.top - wr.top;
-      const faceBottom = fr.bottom - wr.top;
-      bubble.classList.remove('is-below');
-      const bw = bubble.offsetWidth;
       const bh = bubble.offsetHeight;
+      const vertical = window.matchMedia('(max-width: 760px)').matches;
+      // Always open the bubble just under the clicked face's year pill, never over the portrait
+      bubble.classList.add('is-below');
+      resetSpace();
+      const yr0 = btns[open].querySelector('.bz-faces__yr');
+      const anchorBottom0 = (yr0 || btns[open]).getBoundingClientRect().bottom;
+      const track = wrap.querySelector('.bz-faces__track');
+      if (vertical) {
+        const it = faceItems[open];
+        if (it) {
+          it.style.transition = 'margin-bottom 0.3s ease';
+          const base = parseFloat(getComputedStyle(track).rowGap) || 26;
+          let nextTop;
+          if (open < btns.length - 1) nextTop = faceItems[open + 1].getBoundingClientRect().top;
+          else if (bioBtn) nextTop = bioBtn.getBoundingClientRect().top;
+          else nextTop = anchorBottom0 + base;
+          const need = anchorBottom0 + 18 + bh + 24 - nextTop;
+          if (need > 0) it.style.marginBottom = need + 'px';
+        }
+      } else if (storyEl) {
+        const limit = bioBtn ? bioBtn.getBoundingClientRect().top : storyEl.getBoundingClientRect().bottom;
+        const need = anchorBottom0 + 18 + bh + 24 - limit;
+        const baseMb = parseFloat(getComputedStyle(tlEl).marginBottom) || 0;
+        if (need > 0) tlEl.style.marginBottom = (baseMb + need) + 'px';
+      }
+      const wr = wrap.getBoundingClientRect();
+      const fr = btns[open].querySelector('.bz-faces__ring').getBoundingClientRect();
+      const faceCx = fr.left + fr.width / 2 - wr.left;
+      const bw = bubble.offsetWidth;
       const pad = 16;
-      // page-level clamp so the bubble never leaves the viewport
       let left = faceCx - bw / 2;
       const absLeft = wr.left + left;
       if (absLeft < pad) left += pad - absLeft;
       const absRight = wr.left + left + bw;
       if (absRight > window.innerWidth - pad) left -= absRight - (window.innerWidth - pad);
       bubble.style.left = left + 'px';
-      const gap = 16;
-      let top = faceTop - bh - gap;
-      // keep bubble on screen vertically if near top
-      // On stacked mobile layout, the portrait sits above the first face: open its bubble below it
-      var stacked = window.matchMedia('(max-width: 880px)').matches;
-      var portrait = document.querySelector('.bz-about__frame');
-      var hitsPortrait = false;
-      if (stacked && portrait && open === 0) {
-        var pr = portrait.getBoundingClientRect();
-        hitsPortrait = (wr.top + top) < pr.bottom + 8;
-      }
-      if (window.scrollY + wr.top + top < window.scrollY + 70 || hitsPortrait) {
-        bubble.classList.add('is-below');
-        top = faceBottom + gap + 30;
-      }
-      bubble.style.top = top + 'px';
+      const yr = btns[open].querySelector('.bz-faces__yr');
+      const anchorBottom = (yr || btns[open]).getBoundingClientRect().bottom;
+      bubble.style.top = (anchorBottom - wr.top + 18) + 'px';
       bubble.style.setProperty('--tail', (faceCx - left) + 'px');
     }
 
@@ -911,6 +930,7 @@
       const prev = open;
       open = -1;
       bubble.hidden = true;
+      resetSpace();
       if (focusBack) btns[prev].focus();
     }
 
