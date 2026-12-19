@@ -1,0 +1,354 @@
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var cfg = window.BRUZART_CONFIG || {
+    STORE_URL: "https://2zwzfw-zs.myshopify.com",
+    SHOP_COLLECTIONS: {},
+    CONTACT_EMAIL: "info@bruza-art.com",
+    INSTAGRAM_URL: "https://www.instagram.com/bruza_art/"
+  };
+  var artworks = Array.isArray(window.BRUZART_ARTWORKS) ? window.BRUZART_ARTWORKS.slice() : [];
+
+  function shopUrlFor(category) {
+    var base = String(cfg.STORE_URL || "https://2zwzfw-zs.myshopify.com").replace(/\/$/, "");
+    if (!category || category === "root") return base;
+    var path = (cfg.SHOP_COLLECTIONS && cfg.SHOP_COLLECTIONS[category]) || "";
+    return path ? base + path : base;
+  }
+
+  // Hydrate all shop links from single config constant
+  function hydrateShopLinks() {
+    document.querySelectorAll("[data-shop-link]").forEach(function (a) {
+      var cat = a.getAttribute("data-shop-link");
+      a.setAttribute("href", shopUrlFor(cat));
+    });
+  }
+
+  // 1. Cosmic swirl backdrop stars & cursor parallax
+  function initCosmos() {
+    var cosmos = document.getElementById("bz-cosmos");
+    if (!cosmos) return;
+    var layerA = cosmos.querySelector(".bz-cosmos__stars--a");
+    var layerB = cosmos.querySelector(".bz-cosmos__stars--b");
+
+    function sprinkle(el, count, min, max, color) {
+      if (!el) return;
+      var parts = [];
+      for (var i = 0; i < count; i++) {
+        var s = (min + Math.random() * (max - min)).toFixed(1);
+        parts.push(
+          (Math.random() * 100).toFixed(2) + "vw " +
+          (Math.random() * 220).toFixed(2) + "vh 0 " + s + "px " + color
+        );
+      }
+      el.style.boxShadow = parts.join(",");
+    }
+    sprinkle(layerA, 75, 0.4, 1.3, "rgba(245,230,255,.76)");
+    sprinkle(layerB, 42, 0.8, 2.1, "rgba(196,160,255,.58)");
+
+    if (reduceMotion) return;
+
+    var mx = 0, my = 0, tx = 0, ty = 0, running = false;
+    var stills = document.querySelectorAll("[data-bz-still]");
+
+    function tick() {
+      tx += (mx - tx) * 0.08;
+      ty += (my - ty) * 0.08;
+      root.style.setProperty("--mx", tx.toFixed(3));
+      root.style.setProperty("--my", ty.toFixed(3));
+      stills.forEach(function (el, i) {
+        var depth = 6 + i * 4;
+        el.style.setProperty("--px", (tx * depth).toFixed(2));
+        el.style.setProperty("--py", (ty * depth * 0.55).toFixed(2));
+      });
+      if (Math.abs(mx - tx) > 0.001 || Math.abs(my - ty) > 0.001) {
+        running = true;
+        window.requestAnimationFrame(tick);
+      } else {
+        running = false;
+      }
+    }
+
+    window.addEventListener("pointermove", function (e) {
+      var w = window.innerWidth || 1;
+      var h = window.innerHeight || 1;
+      mx = (e.clientX / w) - 0.5;
+      my = (e.clientY / h) - 0.5;
+      if (!running) {
+        running = true;
+        window.requestAnimationFrame(tick);
+      }
+    }, { passive: true });
+  }
+
+  // 2. Interactive Polaroid Fan in Hero
+  function initPolaroids() {
+    var fan = document.querySelector("[data-bz-gallery]");
+    if (!fan) return;
+    var stills = fan.querySelectorAll("[data-bz-still]");
+    function setActive(id) {
+      fan.setAttribute("data-active", id || "");
+    }
+    stills.forEach(function (el) {
+      var id = el.getAttribute("data-still");
+      el.addEventListener("pointerenter", function () { setActive(id); });
+      el.addEventListener("pointerleave", function () { setActive(""); });
+      el.addEventListener("focus", function () { setActive(id); });
+      el.addEventListener("blur", function () { setActive(""); });
+    });
+  }
+
+  // 3. Scroll reveal
+  function initReveal() {
+    var els = document.querySelectorAll("[data-reveal]");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // 4. Mobile menu drawer
+  function initMobileNav() {
+    var btn = document.getElementById("bz-menu-btn");
+    var drawer = document.getElementById("bz-mobile-nav");
+    if (!btn || !drawer) return;
+    btn.addEventListener("click", function () {
+      var open = drawer.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        drawer.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 5. Interactive Gallery + Filters + Shuffle + Lightbox
+  var activeCategory = "all";
+  var currentList = artworks.slice();
+  var lightboxIndex = 0;
+  var lastTrigger = null;
+
+  var gridEl = document.getElementById("bz-gallery-grid");
+  var filterBtns = document.querySelectorAll(".bz-filter");
+  var lbEl = document.getElementById("bz-lightbox");
+  var lbImg = document.getElementById("bz-lb-img");
+  var lbBadge = document.getElementById("bz-lb-badge");
+  var lbTitle = document.getElementById("bz-lb-title");
+  var lbMeta = document.getElementById("bz-lb-meta");
+  var lbStory = document.getElementById("bz-lb-story");
+  var lbShop = document.getElementById("bz-lb-shop");
+  var lbCounter = document.getElementById("bz-lb-counter");
+
+  function updateCounts() {
+    var counts = { all: artworks.length, friends: 0, originals: 0, prints: 0, photography: 0 };
+    artworks.forEach(function (item) {
+      if (counts[item.category] !== undefined) counts[item.category]++;
+    });
+    filterBtns.forEach(function (btn) {
+      var cat = btn.getAttribute("data-cat");
+      var badge = btn.querySelector(".bz-count");
+      if (badge && counts[cat] !== undefined) badge.textContent = String(counts[cat]);
+    });
+  }
+
+  function renderGallery(list) {
+    if (!gridEl) return;
+    currentList = list.slice();
+    gridEl.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    currentList.forEach(function (item, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bz-card";
+      btn.setAttribute("data-cat", item.category);
+      btn.setAttribute("data-art-id", item.id);
+      btn.setAttribute("aria-label", "Inspect " + item.title + " — " + item.categoryLabel);
+      btn.innerHTML =
+        '<div class="bz-card__media">' +
+          '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza — ' + item.medium.replace(/"/g, "&quot;") + '" loading="lazy">' +
+          '<span class="bz-card__badge">' + item.categoryLabel + '</span>' +
+        '</div>' +
+        '<div class="bz-card__body">' +
+          '<h3 class="bz-card__title">' + item.title + '</h3>' +
+          '<p class="bz-card__meta">' + item.medium + '</p>' +
+          '<span class="bz-card__cta">Explore Story &rarr;</span>' +
+        '</div>';
+      btn.addEventListener("click", function () {
+        openLightbox(idx, btn);
+      });
+      frag.appendChild(btn);
+    });
+    gridEl.appendChild(frag);
+  }
+
+  function applyFilter(cat) {
+    activeCategory = cat || "all";
+    filterBtns.forEach(function (btn) {
+      var on = btn.getAttribute("data-cat") === activeCategory;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var filtered = activeCategory === "all"
+      ? artworks.slice()
+      : artworks.filter(function (item) { return item.category === activeCategory; });
+    renderGallery(filtered);
+  }
+
+  function shuffleGallery() {
+    var copy = currentList.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    renderGallery(copy);
+  }
+
+  function renderLightboxItem(index) {
+    if (!currentList.length) return;
+    lightboxIndex = (index + currentList.length) % currentList.length;
+    var item = currentList[lightboxIndex];
+    lbImg.src = item.image;
+    lbImg.alt = item.title + " by Scott Bruza — " + item.medium;
+    lbBadge.textContent = item.categoryLabel;
+    lbTitle.textContent = item.title;
+    lbMeta.textContent = (item.year ? item.year + " · " : "") + item.medium;
+    lbStory.textContent = item.story;
+    lbShop.href = shopUrlFor(item.category);
+    lbCounter.textContent = (lightboxIndex + 1) + " / " + currentList.length;
+  }
+
+  function openLightbox(index, triggerEl) {
+    if (!lbEl) return;
+    lastTrigger = triggerEl || document.activeElement;
+    renderLightboxItem(index);
+    lbEl.classList.add("is-open");
+    lbEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    var closeBtn = document.getElementById("bz-lb-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function openArtworkById(id, triggerEl) {
+    var idx = currentList.findIndex(function (a) { return a.id === id; });
+    if (idx === -1) {
+      applyFilter("all");
+      idx = currentList.findIndex(function (a) { return a.id === id; });
+    }
+    if (idx !== -1) openLightbox(idx, triggerEl);
+  }
+
+  function openRandomArtwork(triggerEl) {
+    if (!currentList.length) applyFilter("all");
+    var idx = Math.floor(Math.random() * currentList.length);
+    if (currentList.length > 1 && idx === lightboxIndex && lbEl.classList.contains("is-open")) {
+      idx = (idx + 1) % currentList.length;
+    }
+    openLightbox(idx, triggerEl);
+  }
+
+  function closeLightbox() {
+    if (!lbEl) return;
+    lbEl.classList.remove("is-open");
+    lbEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  }
+
+  function initGalleryAndLightbox() {
+    updateCounts();
+    applyFilter("all");
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilter(btn.getAttribute("data-cat"));
+      });
+    });
+
+    // Hero quick-jump pills filter the gallery & scroll smoothly
+    document.querySelectorAll("[data-jump-cat]").forEach(function (pill) {
+      pill.addEventListener("click", function (e) {
+        var cat = pill.getAttribute("data-jump-cat");
+        var gallerySec = document.getElementById("gallery");
+        if (gallerySec && cat) {
+          e.preventDefault();
+          applyFilter(cat);
+          gallerySec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      });
+    });
+
+    // Any element with data-open-art opens that artwork directly in the lightbox
+    document.querySelectorAll("[data-open-art]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        openArtworkById(el.getAttribute("data-open-art"), el);
+      });
+    });
+
+    // Shuffle & Surprise Me buttons
+    var shuffleBtn = document.getElementById("bz-shuffle-btn");
+    if (shuffleBtn) shuffleBtn.addEventListener("click", shuffleGallery);
+
+    document.querySelectorAll("[data-surprise-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openRandomArtwork(btn); });
+    });
+
+    // Lightbox controls
+    var prevBtn = document.getElementById("bz-lb-prev");
+    var nextBtn = document.getElementById("bz-lb-next");
+    var closeBtn = document.getElementById("bz-lb-close");
+    var randBtn = document.getElementById("bz-lb-random");
+    if (prevBtn) prevBtn.addEventListener("click", function () { renderLightboxItem(lightboxIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { renderLightboxItem(lightboxIndex + 1); });
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    if (randBtn) randBtn.addEventListener("click", function () { openRandomArtwork(randBtn); });
+
+    if (lbEl) {
+      lbEl.addEventListener("click", function (e) {
+        if (e.target === lbEl) closeLightbox();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!lbEl || !lbEl.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") renderLightboxItem(lightboxIndex - 1);
+      else if (e.key === "ArrowRight") renderLightboxItem(lightboxIndex + 1);
+    });
+
+    // Touch swipe in lightbox
+    var touchX = 0;
+    if (lbEl) {
+      lbEl.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length) touchX = e.touches[0].clientX;
+      }, { passive: true });
+      lbEl.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 48) {
+          renderLightboxItem(dx > 0 ? lightboxIndex - 1 : lightboxIndex + 1);
+        }
+      }, { passive: true });
+    }
+  }
+
+  hydrateShopLinks();
+  initCosmos();
+  initPolaroids();
+  initReveal();
+  initMobileNav();
+  initGalleryAndLightbox();
+})();
