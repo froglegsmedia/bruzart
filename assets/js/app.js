@@ -180,6 +180,7 @@
         '<div class="bz-card__media">' +
           '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza — ' + item.medium.replace(/"/g, "&quot;") + '" loading="lazy">' +
           '<span class="bz-card__badge">' + item.categoryLabel + '</span>' +
+          (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>' +
         '<div class="bz-card__body">' +
           '<h3 class="bz-card__title">' + item.title + '</h3>' +
@@ -224,7 +225,7 @@
     lbImg.alt = item.title + " by Scott Bruza — " + item.medium;
     lbBadge.textContent = item.categoryLabel;
     lbTitle.textContent = item.title;
-    lbMeta.textContent = (item.year ? item.year + " · " : "") + item.medium;
+    lbMeta.textContent = (item.year ? item.year + " · " : "") + item.medium + (item.credit ? " · " + item.credit : "");
     lbStory.textContent = item.story;
     lbShop.href = shopUrlFor(item.category);
     lbCounter.textContent = (lightboxIndex + 1) + " / " + currentList.length;

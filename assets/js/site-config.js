@@ -123,10 +123,11 @@ window.BRUZART_ARTWORKS = [
     category: "originals",
     categoryLabel: "Originals & Paintings",
     year: "2016",
+    credit: "As seen on Young Sheldon",
     medium: "Acrylic & Mixed Media Texture on Canvas · 48\" × 72\"",
     image: "assets/img/art-two-lines.webp",
     featured: true,
-    story: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture — built to pull the viewer's eye past the frame and into six feet of kinetic rhythm."
+    story: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture — built to pull the viewer's eye past the frame and into six feet of kinetic rhythm. Two Lines was also featured on the TV show Young Sheldon."
   },
   {
     id: "roll-up",
