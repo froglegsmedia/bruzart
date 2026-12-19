@@ -1744,3 +1744,20 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-pager__step, .bz-pager__num { padding: 6px 6px; font-size: 0.78rem; }
   .bz-pager__num { min-width: 26px; }
 }
+
+/* ==========================================================================
+   Solid portfolio buttons: every portfolio button is solid warm orange with dark bold text, no transparent or outline-only fills
+   ========================================================================== */
+.bz-btn--ghost,
+.bz-btn--ghost:hover,
+.bz-btn--ghost:focus-visible {
+  background: var(--bz-orange);
+  color: #120703;
+  border: 2px solid #09040e;
+  box-shadow: 4px 4px 0 var(--bz-ink);
+}
+.bz-btn--ghost:hover, .bz-btn--ghost:focus-visible {
+  background: #ff9426;
+  box-shadow: 8px 8px 0 var(--bz-purple);
+}
+.bz-btn--violet { background: var(--bz-orange); color: #120703; }
