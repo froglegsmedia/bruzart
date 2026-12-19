@@ -65,9 +65,6 @@
 
   <div class="bz-page jn-page">
     <header class="jn-top">
-      <a class="jn-top__logo" href="../" aria-label="Scott Bruza portfolio home">
-        <img src="../assets/img/scott-signature.png" alt="Scott Bruza signature logo" width="600" height="189">
-      </a>
       <nav class="jn-top__links" aria-label="Quick links">
         <a href="../">Portfolio</a>
         <a class="jn-shop-link" data-shop-link href="https://2zwzfw-zs.myshopify.com">Bruzart Shop &#8599;</a>
@@ -75,38 +72,35 @@
     </header>
 
     <main class="jn-main" id="main">
-      <section class="jn-photos" aria-label="Scott Bruza and Central Perk">
-        <figure class="jn-polaroid jn-polaroid--scott">
-          <span class="jn-polaroid__shot">
-            <img src="../assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692">
-          </span>
-          <figcaption class="jn-polaroid__label">Scott Bruza &middot; NOHO 2022</figcaption>
-        </figure>
-        <figure class="jn-polaroid jn-polaroid--perk">
-          <span class="jn-polaroid__shot">
-            <img src="../assets/img/art-coffee-house.webp" alt="Scott Bruza's painting of the Central Perk coffee house from FRIENDS, with the orange couch" width="1100" height="666">
-          </span>
-          <figcaption class="jn-polaroid__label">Central Perk &middot; FRIENDS</figcaption>
-        </figure>
-      </section>
-
-      <section class="jn-card" aria-labelledby="jn-title">
-        <h1 class="jn-title" id="jn-title">JOIN THE LIST</h1>
-        <p class="jn-sub">Stay in the loop for the latest merch drops. New drops every week, plus exclusive discounts.</p>
-
-        <!--
-          Kit form "Newsletter site" (ID 10357734). To switch forms, change
-          data-kit-form-id and the action URL's form ID below.
-        -->
-        <form class="jn-form" id="jn-form" data-kit-form-id="10357734" action="https://app.kit.com/forms/10357734/subscriptions" method="post" novalidate>
-          <label class="jn-label" for="jn-email">Email address</label>
-          <div class="jn-form__row">
-            <input class="jn-input" type="email" id="jn-email" name="email_address" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="jn-msg">
-            <button class="jn-btn" type="submit"><span>COUNT ME IN</span> <span class="jn-btn__arrow" aria-hidden="true">&#8599;</span></button>
+      <!-- EMAIL SIGNUP: first on the left (desktop) and first on top (mobile) -->
+      <section class="bz-signup jn-signup" id="join" aria-labelledby="bz-signup-title">
+        <div class="bz-wrap bz-signup__grid">
+          <div class="bz-signup__copy">
+            <img class="bz-signup__logo" src="../assets/img/scott-signature.png" alt="Scott Bruza signature logo" width="600" height="189">
+            <h1 class="bz-signup__title" id="bz-signup-title">JOIN THE LIST</h1>
+            <p class="bz-signup__sub">Stay in the loop for the latest merch drops. New drops every week, plus exclusive discounts.</p>
+            <!-- Kit form "Newsletter site" (ID 10357734) -->
+            <form class="bz-signup__form" data-kit-signup data-kit-form-id="10357734" action="https://app.kit.com/forms/10357734/subscriptions" method="post" novalidate>
+              <label class="bz-signup__label" for="jn-email">Email address</label>
+              <div class="bz-signup__row">
+                <input class="bz-signup__input" type="email" id="jn-email" name="email_address" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="jn-msg">
+                <button class="bz-signup__btn" type="submit"><span>COUNT ME IN</span> <span aria-hidden="true">&#8599;</span></button>
+              </div>
+              <p class="bz-signup__msg" id="jn-msg" role="status" aria-live="polite"></p>
+            </form>
           </div>
-          <p class="jn-msg" id="jn-msg" role="status" aria-live="polite"></p>
-        </form>
-        <iframe class="jn-kit-frame" name="jn-kit-frame" title="Signup status" tabindex="-1" aria-hidden="true"></iframe>
+
+          <div class="bz-signup__photos" aria-label="Scott Bruza and Central Perk">
+            <figure class="bz-signup__polaroid bz-signup__polaroid--scott">
+              <span class="bz-signup__shot"><img src="../assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692"></span>
+              <figcaption>Scott Bruza &middot; NOHO 2022</figcaption>
+            </figure>
+            <figure class="bz-signup__polaroid bz-signup__polaroid--perk">
+              <span class="bz-signup__shot"><img src="../assets/img/art-coffee-house.webp" alt="Scott Bruza's painting of the Central Perk coffee house from FRIENDS, with the orange couch" width="1100" height="666"></span>
+              <figcaption>Central Perk &middot; FRIENDS</figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -121,27 +115,17 @@
   <script>
     (function () {
       "use strict";
-
-      /* ===== KIT SIGNUP CONFIG =====
-         Kit form "Newsletter site", ID 10357734. Change the ID here and on the
-         <form> (data-kit-form-id and action) to point at a different Kit form.
-         KIT_FORM_ACTION overrides everything if Kit ever gives a different URL. */
-      var KIT_FORM_ID = "10357734";
-      var KIT_FORM_ACTION = "";
-      /* ============================ */
-
       // Shop links follow STORE_URL from site-config.js
       var cfg = window.BRUZART_CONFIG || {};
       if (cfg.STORE_URL) {
         document.querySelectorAll("[data-shop-link]").forEach(function (a) { a.href = cfg.STORE_URL; });
       }
-
       // Star dots for the cosmos backdrop
       function stars(count, size) {
         var out = [];
         for (var i = 0; i < count; i++) {
-          var x = Math.round(Math.random() * 100 * 10) / 10;
-          var y = Math.round(Math.random() * 140 * 10) / 10;
+          var x = Math.round(Math.random() * 1000) / 10;
+          var y = Math.round(Math.random() * 1400) / 10;
           var a = (0.35 + Math.random() * 0.6).toFixed(2);
           out.push(x + "vw " + y + "vh 0 " + (Math.random() > 0.8 ? size : 0) + "px rgba(255,255,255," + a + ")");
         }
@@ -150,8 +134,6 @@
       var sa = document.getElementById("jn-stars-a"), sb = document.getElementById("jn-stars-b");
       if (sa) sa.style.boxShadow = stars(70, 1);
       if (sb) sb.style.boxShadow = stars(50, 0.5);
-
-      // Gentle cursor parallax on desktop
       var cosmos = document.getElementById("bz-cosmos");
       if (cosmos && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
         window.addEventListener("pointermove", function (e) {
@@ -159,73 +141,62 @@
           cosmos.style.setProperty("--my", ((e.clientY / window.innerHeight) - 0.5).toFixed(3));
         }, { passive: true });
       }
+    })();
+  </script>
+  <!-- Kit email signup (form 10357734): inline submit, stays on the page -->
+  <script>
+    (function () {
+      "use strict";
+      var KIT_FORM_ID = "10357734";
+      var forms = document.querySelectorAll("form[data-kit-signup]");
+      Array.prototype.forEach.call(forms, function (form) {
+        var input = form.querySelector('input[name="email_address"]');
+        var btn = form.querySelector('button[type="submit"]');
+        var msg = form.querySelector(".bz-signup__msg");
+        if (!input || !msg) return;
 
-      var form = document.getElementById("jn-form");
-      var input = document.getElementById("jn-email");
-      var msg = document.getElementById("jn-msg");
-      if (!form || !input || !msg) return;
-
-      function kitAction() {
-        if (KIT_FORM_ACTION) return KIT_FORM_ACTION;
-        var id = (KIT_FORM_ID || form.getAttribute("data-kit-form-id") || "").trim();
-        return id ? "https://app.kit.com/forms/" + encodeURIComponent(id) + "/subscriptions" : "";
-      }
-
-      function say(text, kind) {
-        msg.textContent = text;
-        msg.className = "jn-msg" + (kind ? " jn-msg--" + kind : "");
-      }
-
-      input.addEventListener("input", function () {
-        input.removeAttribute("aria-invalid");
-        if (msg.classList.contains("jn-msg--error")) say("");
-      });
-
-      // Kit answers inside the hidden frame; its load event confirms the post went through.
-      var frame = document.querySelector(".jn-kit-frame");
-      var btn = form.querySelector(".jn-btn");
-      var pendingEmail = null, timer = null;
-      function finish(ok) {
-        if (pendingEmail === null) return;
-        pendingEmail = null;
-        clearTimeout(timer);
-        btn.disabled = false;
-        if (ok) {
-          form.classList.add("is-done");
-          input.value = "";
-          say("You're on the list. Thanks for joining!", "ok");
-        } else {
-          say("Something went wrong. Please try again.", "error");
+        function say(text, kind) {
+          msg.textContent = text;
+          msg.className = "bz-signup__msg" + (kind ? " is-" + kind : "");
         }
-      }
-      if (frame) frame.addEventListener("load", function () { finish(true); });
+        input.addEventListener("input", function () {
+          input.removeAttribute("aria-invalid");
+          if (msg.classList.contains("is-error")) say("");
+        });
 
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = input.value.trim();
-        var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-        if (!ok) {
-          input.setAttribute("aria-invalid", "true");
-          say("Please enter a valid email address.", "error");
-          input.focus();
-          return;
-        }
-        input.removeAttribute("aria-invalid");
-
-        var action = kitAction();
-        if (!action) {
-          say("Signups are not open yet. Please check back soon.", "error");
-          return;
-        }
-        // Send to Kit in the hidden frame so the visitor stays on this page.
-        form.action = action;
-        form.target = "jn-kit-frame";
-        pendingEmail = email;
-        btn.disabled = true;
-        say("Joining...", "");
-        form.submit();
-        clearTimeout(timer);
-        timer = setTimeout(function () { finish(true); }, 8000);
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = input.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            input.setAttribute("aria-invalid", "true");
+            say("Please enter a valid email address.", "error");
+            input.focus();
+            return;
+          }
+          input.removeAttribute("aria-invalid");
+          var id = (form.getAttribute("data-kit-form-id") || KIT_FORM_ID).trim();
+          var action = form.getAttribute("action") || ("https://app.kit.com/forms/" + encodeURIComponent(id) + "/subscriptions");
+          var data = new FormData();
+          data.append("email_address", email);
+          if (btn) btn.disabled = true;
+          say("Joining...", "");
+          fetch(action, { method: "POST", body: data, headers: { "Accept": "application/json" } })
+            .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, json: j }; }); })
+            .then(function (r) {
+              if (btn) btn.disabled = false;
+              if (r.ok && r.json && r.json.status !== "failed") {
+                form.classList.add("is-done");
+                input.value = "";
+                say("You're on the list. Thanks for joining!", "ok");
+              } else {
+                say("Something went wrong. Please check your email and try again.", "error");
+              }
+            })
+            .catch(function () {
+              if (btn) btn.disabled = false;
+              say("Something went wrong. Please try again.", "error");
+            });
+        });
       });
     })();
   </script>

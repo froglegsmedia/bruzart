@@ -1912,3 +1912,124 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-collage--stage .bz-blob-card:hover, .bz-collage--stage .bz-blob-card:focus-visible,
   .bz-collage--stage .bz-still-badge:hover, .bz-collage--stage .bz-still-badge:focus-visible { transform: none; }
 }
+
+/* ==========================================================================
+   EMAIL SIGNUP HERO (top of the portfolio, first thing visitors see)
+   Kit form 10357734. Shared look with /join/.
+   ========================================================================== */
+.bz-signup {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(28px, 5vh, 56px) 0 clamp(64px, 9vh, 96px);
+}
+.bz-signup__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center; gap: clamp(28px, 4vw, 64px);
+}
+.bz-signup__copy { min-width: 0; }
+.bz-signup__logo {
+  display: block; width: min(380px, 86%); height: auto; margin: 0 0 18px -8px;
+  filter: drop-shadow(0 0 24px rgba(166, 54, 232, 0.4));
+}
+.bz-signup__title {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem); line-height: 0.96; letter-spacing: 0.005em;
+  text-transform: uppercase; color: #fff;
+}
+.bz-signup__sub {
+  margin: 18px 0 0; color: var(--bz-mute);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem); line-height: 1.55; max-width: 36ch;
+}
+.bz-signup__form { margin-top: clamp(24px, 3.4vh, 36px); max-width: 520px; }
+.bz-signup__label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.bz-signup__row { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.bz-signup__input {
+  width: 100%; min-width: 0;
+  padding: 17px 22px; font: 500 1.08rem var(--font-body); color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 22px 26px 21px 25px;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.bz-signup__input::placeholder { color: rgba(233, 220, 255, 0.62); }
+.bz-signup__input:focus { border-color: var(--bz-violet); background: rgba(255, 255, 255, 0.1); box-shadow: 0 0 0 4px rgba(166, 54, 232, 0.28); }
+.bz-signup__input[aria-invalid="true"] { border-color: var(--bz-pink); }
+.bz-signup__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; padding: 17px 28px; cursor: pointer;
+  background: var(--bz-lime); color: #09040e; border: 2px solid #09040e;
+  border-radius: 30px 38px 28px 36px / 46% 52% 48% 54%;
+  box-shadow: 4px 4px 0 #fff;
+  font-family: var(--font-display); font-size: 0.98rem; letter-spacing: 0.03em; text-transform: uppercase;
+  line-height: 1; text-align: center;
+  transition: transform 0.25s var(--bz-ease), box-shadow 0.25s var(--bz-ease), background 0.2s;
+}
+.bz-signup__btn:hover, .bz-signup__btn:focus-visible { transform: translate(-3px, -3px) rotate(-1.2deg); box-shadow: 8px 8px 0 var(--bz-purple); background: #d6ff5c; }
+.bz-signup__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bz-signup__btn:disabled { opacity: 0.7; cursor: progress; }
+.bz-signup__msg { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; font-size: 1rem; color: var(--bz-mute); }
+.bz-signup__msg.is-ok { color: var(--bz-lime); font-size: 1.1rem; }
+.bz-signup__msg.is-error { color: #ff8fc4; }
+
+.bz-signup__photos {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 560px;
+}
+.bz-signup__polaroid {
+  position: relative; margin: 0; padding: 14px 14px 0;
+  background: linear-gradient(180deg, #f8f2e7 0%, #eee4d2 100%);
+  border-radius: 5px; color: #1a1210;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 22px 44px rgba(0,0,0,0.52), 0 0 0 1px rgba(0,0,0,0.22);
+  transition: transform 0.3s var(--bz-ease);
+}
+.bz-signup__shot { display: block; overflow: hidden; border-radius: 2px; background: #120c12; box-shadow: 0 0 0 1px rgba(0,0,0,0.18) inset; }
+.bz-signup__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bz-signup__polaroid figcaption {
+  display: block; padding: 12px 6px 16px; text-align: center;
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.55rem; line-height: 1.1; color: #261812;
+}
+.bz-signup__polaroid--scott { width: clamp(250px, 23vw, 330px); transform: rotate(-6deg) translate(-4%, -2%); z-index: 2; }
+.bz-signup__polaroid--scott .bz-signup__shot { aspect-ratio: 500 / 640; }
+.bz-signup__polaroid--perk { width: clamp(280px, 27vw, 390px); transform: rotate(5deg) translate(2%, 20%); margin-left: -3%; z-index: 1; }
+.bz-signup__polaroid--perk .bz-signup__shot { aspect-ratio: 4 / 3; }
+@media (hover: hover) {
+  .bz-signup__polaroid--scott:hover { transform: rotate(-3deg) translate(6%, -4%) scale(1.03); z-index: 3; }
+  .bz-signup__polaroid--perk:hover { transform: rotate(2deg) translate(-2%, 15%) scale(1.03); z-index: 3; }
+}
+
+.bz-signup__cue {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--bz-mute); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  letter-spacing: 0.02em; padding: 6px 10px; border-radius: 999px;
+  transition: color 0.2s;
+}
+.bz-signup__cue:hover, .bz-signup__cue:focus-visible { color: #fff; }
+.bz-signup__cue span { color: var(--bz-orange); }
+
+/* Discovery hero right below: leads with HUMAN GENERATED ART. */
+.bz-hero { padding-top: clamp(48px, 7vw, 96px); }
+
+@media (max-width: 880px) {
+  .bz-signup { min-height: 0; padding: 26px 0 56px; }
+  .bz-signup__grid { grid-template-columns: 1fr; gap: 30px; }
+  .bz-signup__copy { text-align: center; }
+  .bz-signup__logo { width: min(270px, 72vw); margin: 0 auto 14px; }
+  .bz-signup__sub { margin-left: auto; margin-right: auto; }
+  .bz-signup__form { margin-left: auto; margin-right: auto; }
+  .bz-signup__input { text-align: center; }
+  .bz-signup__photos { min-height: 0; padding: 10px 0 34px; }
+  .bz-signup__polaroid { padding: 10px 10px 0; }
+  .bz-signup__polaroid figcaption { font-size: 1.15rem; padding: 8px 4px 12px; }
+  .bz-signup__polaroid--scott { width: clamp(170px, 46vw, 260px); transform: rotate(-6deg) translate(2%, 0); }
+  .bz-signup__polaroid--perk { width: clamp(180px, 49vw, 280px); transform: rotate(5deg) translate(0, 12%); margin-left: -4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-signup__polaroid, .bz-signup__btn { transition: none; }
+}
