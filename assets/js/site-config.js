@@ -1,5 +1,5 @@
 /**
- * Bruzart Official Portfolio — Site Configuration & Verified Artwork Catalog
+ * Bruzart Official Portfolio: Site Configuration & Verified Artwork Catalog
  *
  * One-line domain swap: when the live Shopify custom domain is ready,
  * update STORE_URL below and every Shop CTA across the site updates automatically.
@@ -30,7 +30,7 @@ window.BRUZART_ARTWORKS = [
     medium: "Acrylic, Stucco & Neon on Panel · 36\" × 48\"",
     image: "assets/img/art-circle-of-friends.webp",
     featured: true,
-    story: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure — then returned in Season 4 with the neon switched to red."
+    story: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
   },
   {
     id: "coffee-cup",
@@ -52,7 +52,7 @@ window.BRUZART_ARTWORKS = [
     medium: "Acrylic Painting on Canvas",
     image: "assets/img/art-noahs-trip.webp",
     featured: true,
-    story: "Featured in Central Perk at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style — a playful storybook twist under swirling starry skies that matched the show's lighthearted humor."
+    story: "Featured in Central Perk at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor."
   },
   {
     id: "coffee-house",
@@ -63,7 +63,7 @@ window.BRUZART_ARTWORKS = [
     medium: "Colored Pencil & Ink Set Drawing",
     image: "assets/img/art-coffee-house.webp",
     featured: true,
-    story: "An intimate overhead drawing of Central Perk created exclusively as a gift for the cast and crew of Friends — the first in a quartet of beloved set drawings released across consecutive seasons."
+    story: "An intimate overhead drawing of Central Perk created exclusively as a gift for the cast and crew of Friends. It was the first in a quartet of beloved set drawings released across consecutive seasons."
   },
   {
     id: "monica-rachel-apt",
@@ -83,7 +83,7 @@ window.BRUZART_ARTWORKS = [
     year: "Cast & Crew Gift Series · #3 of 4",
     medium: "Colored Pencil & Ink Set Drawing",
     image: "assets/img/art-joey-chandler-apt.webp",
-    story: "Third in the Friends cast and crew quartet, weaving together references to the many gags, storylines, and evolving looks of the apartment across the hall — from the foosball table to the recliners."
+    story: "Third in the Friends cast and crew quartet, weaving together references to the many gags, storylines, and evolving looks of the apartment across the hall, from the foosball table to the recliners."
   },
   {
     id: "ny-street",
@@ -127,7 +127,7 @@ window.BRUZART_ARTWORKS = [
     medium: "Acrylic & Mixed Media Texture on Canvas · 48\" × 72\"",
     image: "assets/img/art-two-lines.webp",
     featured: true,
-    story: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture — built to pull the viewer's eye past the frame and into six feet of kinetic rhythm. Two Lines was also featured on the TV show Young Sheldon."
+    story: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture, built to pull the viewer's eye past the frame and into six feet of kinetic rhythm. Two Lines was also featured on the TV show Young Sheldon."
   },
   {
     id: "roll-up",
@@ -148,7 +148,7 @@ window.BRUZART_ARTWORKS = [
     year: "2014",
     medium: "Acrylic Painting on Canvas · 36\" × 48\"",
     image: "assets/img/art-density.webp",
-    story: "An exuberant, densely layered field of interlocking organic forms, linework, and shifting color — blending Scott's love of Impressionist texture with Cubist abstraction."
+    story: "An exuberant, densely layered field of interlocking organic forms, linework, and shifting color, blending Scott's love of Impressionist texture with Cubist abstraction."
   },
   {
     id: "game-over",
@@ -158,7 +158,7 @@ window.BRUZART_ARTWORKS = [
     year: "Original Painting",
     medium: "Acrylic Painting on Canvas · 36\" × 36\"",
     image: "assets/img/art-game-over.webp",
-    story: "Playful figurative storytelling at full tilt — bold graphic outlines, expressive characters, and saturated primary colors inspired by classic comics and animation."
+    story: "Playful figurative storytelling at full tilt, with bold graphic outlines, expressive characters, and saturated primary colors inspired by classic comics and animation."
   },
   {
     id: "cop-car",
@@ -178,7 +178,7 @@ window.BRUZART_ARTWORKS = [
     year: "Original Drawing",
     medium: "Colored Pencil Drawing on Paper · 10\" × 22\"",
     image: "assets/img/art-last-supper.webp",
-    story: "A richly detailed cosmic reimagining in layered colored pencil — pairing Scott's signature joyful figures with starry skies, glowing interior light, and quirky humor."
+    story: "A richly detailed cosmic reimagining in layered colored pencil, pairing Scott's signature joyful figures with starry skies, glowing interior light, and quirky humor."
   },
   {
     id: "you-are-here",
@@ -199,7 +199,7 @@ window.BRUZART_ARTWORKS = [
     year: "Original Drawing",
     medium: "Colored Pencil Drawing on Paper · 8.5\" × 10.5\"",
     image: "assets/img/art-forgiveness.webp",
-    story: "Intimate, luminous colored-pencil symbolism — cool celestial blues meeting fiery warmth in a moment of dynamic balance."
+    story: "Intimate, luminous colored-pencil symbolism, with cool celestial blues meeting fiery warmth in a moment of dynamic balance."
   },
 
   // --- PRINTS & DRAWINGS ---
@@ -211,7 +211,7 @@ window.BRUZART_ARTWORKS = [
     year: "Figurative Series",
     medium: "Acrylic Painting · Fine Art Print",
     image: "assets/img/art-puppy-love.webp",
-    story: "Warm, tender figurative brushwork celebrating the unmistakable joy of a dog's embrace — a longtime favorite among collectors and animal lovers."
+    story: "Warm, tender figurative brushwork celebrating the unmistakable joy of a dog's embrace. It is a longtime favorite among collectors and animal lovers."
   },
   {
     id: "our-lady-of-las-vegas",
@@ -231,7 +231,7 @@ window.BRUZART_ARTWORKS = [
     year: "Colored Pencil Series",
     medium: "Colored Pencil Drawing · Fine Art Print",
     image: "assets/img/art-phoenix.webp",
-    story: "Feathered rainbows rising over intricate rhythmic waves — showcasing the glowing, jewel-toned colored-pencil craft that earned Scott recognition from the Colored Pencil Society of America."
+    story: "Feathered rainbows rising over intricate rhythmic waves, showcasing the glowing, jewel-toned colored-pencil craft that earned Scott recognition from the Colored Pencil Society of America."
   },
   {
     id: "neon-figures",
@@ -241,7 +241,7 @@ window.BRUZART_ARTWORKS = [
     year: "1980s–90s Neon Works",
     medium: "Glass Neon Tubing & Painted Panel",
     image: "assets/img/art-neon-figures.webp",
-    story: "A close-up look at Scott's signature fusion of real glass neon tubing and hand-painted figurative silhouettes — the exact electric look that made his work iconic on television."
+    story: "A close-up look at Scott's signature fusion of real glass neon tubing and hand-painted figurative silhouettes, the exact electric look that made his work iconic on television."
   },
 
   // --- PHOTOGRAPHY & PANORAMAS ---
@@ -253,7 +253,7 @@ window.BRUZART_ARTWORKS = [
     year: "Photography",
     medium: "Digital Color Photograph",
     image: "assets/img/art-color-rush.webp",
-    story: "Pure motion and electric light — capturing the same velocity and saturated color palette that powers Scott's paintings, directly through the camera lens."
+    story: "Pure motion and electric light, capturing the same velocity and saturated color palette that powers Scott's paintings, directly through the camera lens."
   },
   {
     id: "falling-bricks",
@@ -273,7 +273,7 @@ window.BRUZART_ARTWORKS = [
     year: "Photography",
     medium: "Digital Color Photograph",
     image: "assets/img/art-city-sword.webp",
-    story: "Looking straight up through sculptural steel and glass towers — turning everyday urban architecture into bold abstract composition."
+    story: "Looking straight up through sculptural steel and glass towers, turning everyday urban architecture into bold abstract composition."
   },
   {
     id: "sky-scrape",
@@ -283,7 +283,7 @@ window.BRUZART_ARTWORKS = [
     year: "Photography",
     medium: "Digital Color Photograph",
     image: "assets/img/art-sky-scrape.webp",
-    story: "Skyscrapers carving a crisp geometric cutout of California sky — highlighting Scott's graphic design eye in man-made landscapes."
+    story: "Skyscrapers carving a crisp geometric cutout of California sky, highlighting Scott's graphic design eye in man-made landscapes."
   },
   {
     id: "beach-bridge",
@@ -303,7 +303,7 @@ window.BRUZART_ARTWORKS = [
     year: "Panoramic Landscape",
     medium: "Panoramic Digital Photograph",
     image: "assets/img/art-carmel-cove.webp",
-    story: "Wide-format California coast — crashing surf and rocky coves stretched into a sweeping cinematic horizon celebrating the natural world."
+    story: "Wide-format California coast, with crashing surf and rocky coves stretched into a sweeping cinematic horizon celebrating the natural world."
   },
   {
     id: "zuma-beach",

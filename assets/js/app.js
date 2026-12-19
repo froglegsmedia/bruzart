@@ -175,10 +175,10 @@
       btn.className = "bz-card";
       btn.setAttribute("data-cat", item.category);
       btn.setAttribute("data-art-id", item.id);
-      btn.setAttribute("aria-label", "Inspect " + item.title + " — " + item.categoryLabel);
+      btn.setAttribute("aria-label", "Inspect " + item.title + ", " + item.categoryLabel);
       btn.innerHTML =
         '<div class="bz-card__media">' +
-          '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza — ' + item.medium.replace(/"/g, "&quot;") + '" loading="lazy">' +
+          '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza, ' + item.medium.replace(/"/g, "&quot;") + '" loading="lazy">' +
           '<span class="bz-card__badge">' + item.categoryLabel + '</span>' +
           (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>' +
@@ -222,7 +222,7 @@
     lightboxIndex = (index + currentList.length) % currentList.length;
     var item = currentList[lightboxIndex];
     lbImg.src = item.image;
-    lbImg.alt = item.title + " by Scott Bruza — " + item.medium;
+    lbImg.alt = item.title + " by Scott Bruza, " + item.medium;
     lbBadge.textContent = item.categoryLabel;
     lbTitle.textContent = item.title;
     lbMeta.textContent = (item.year ? item.year + " · " : "") + item.medium + (item.credit ? " · " + item.credit : "");
