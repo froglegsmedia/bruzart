@@ -1778,3 +1778,51 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-still-badge span { font-size: 0.5rem; padding: 3px 6px; letter-spacing: 0.02em; }
   .bz-still-badge--bottom { left: 28%; width: 46%; }
 }
+
+/* ==========================================================================
+   Exhibits & On-Screen Credits: calm, easy to read, fewest words
+   ========================================================================== */
+#exhibits .bz-exhibits__spotlight {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 72px; margin-top: 40px; padding: 8px 0 12px;
+  border-top: 0; border-bottom: 0;
+}
+#exhibits .bz-exhibits__spotlight .bz-exhibit {
+  padding: 2px 0 2px 22px; border-left: 2px solid rgba(255, 255, 255, 0.14);
+}
+#exhibits .bz-exhibits__spotlight .bz-exhibit__year {
+  font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em; margin-bottom: 8px;
+}
+#exhibits .bz-exhibits__spotlight .bz-exhibit__info strong {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.25; color: #fff; margin-bottom: 6px; letter-spacing: 0;
+}
+#exhibits .bz-exhibits__spotlight .bz-exhibit__info span {
+  font-family: var(--font-body); font-size: 1.02rem; line-height: 1.5; color: rgba(226, 218, 240, 0.82);
+}
+
+#exhibits .bz-exhibits__ledger {
+  grid-template-rows: repeat(7, auto); column-gap: 80px; margin-top: 56px;
+}
+#exhibits .bz-exhibits__ledger .bz-exhibit {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: baseline; gap: 18px;
+  padding: 16px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+#exhibits .bz-exhibits__ledger .bz-exhibit:nth-child(1),
+#exhibits .bz-exhibits__ledger .bz-exhibit:nth-child(8) { border-top: 0; }
+#exhibits .bz-exhibits__ledger .bz-exhibit:hover { padding-left: 2px; background: none; }
+#exhibits .bz-exhibits__ledger .bz-exhibit__year {
+  font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; color: rgba(192, 123, 255, 0.9); letter-spacing: 0.04em;
+}
+#exhibits .bz-exhibit__venue { color: #fff; font-weight: 600; font-size: 1.02rem; line-height: 1.4; }
+#exhibits .bz-exhibit__city { color: rgba(214, 205, 230, 0.7); font-size: 0.92rem; text-align: right; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  #exhibits .bz-exhibits__spotlight { grid-template-columns: 1fr; gap: 26px; margin-top: 30px; padding: 0; }
+  #exhibits .bz-exhibits__spotlight .bz-exhibit { padding: 2px 0 2px 18px; }
+  #exhibits .bz-exhibits__spotlight .bz-exhibit__info strong { font-size: 1.3rem; }
+  #exhibits .bz-exhibits__ledger { grid-template-rows: none; margin-top: 40px; }
+  #exhibits .bz-exhibits__ledger .bz-exhibit { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; padding: 14px 0; }
+  #exhibits .bz-exhibit__venue { font-size: 0.95rem; }
+  #exhibits .bz-exhibit__city { font-size: 0.82rem; }
+}
