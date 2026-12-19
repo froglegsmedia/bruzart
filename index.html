@@ -78,6 +78,7 @@
           <a href="#gallery">Gallery</a>
           <a href="#exhibits">Exhibits</a>
           <a href="#contact">Contact</a>
+          <a href="join/" class="bz-nav__join">Join</a>
         </nav>
 
         <div class="bz-header__actions">
@@ -100,47 +101,20 @@
         <a href="#gallery">Gallery</a>
         <a href="#exhibits">Exhibits &amp; Credits</a>
         <a href="#contact">Contact &amp; Commissions</a>
+        <a href="join/">Join the List</a>
         <a href="https://2zwzfw-zs.myshopify.com" data-shop-link="root" target="_blank" rel="noopener" style="color:var(--bz-lime)">Shop the Bruzart Store &#8599;</a>
       </nav>
     </header>
 
     <main id="main">
-      <!-- EMAIL SIGNUP: first thing visitors see -->
-      <section class="bz-signup" id="join" aria-labelledby="bz-signup-title">
-        <div class="bz-wrap bz-signup__grid">
-          <div class="bz-signup__copy">
-            <img class="bz-signup__logo" src="assets/img/scott-signature.png" alt="Scott Bruza signature logo" width="600" height="189">
-            <h2 class="bz-signup__title" id="bz-signup-title">JOIN THE LIST</h2>
-            <p class="bz-signup__sub">Stay in the loop for the latest merch drops. New drops every week, plus exclusive discounts.</p>
-            <!-- Kit form "Newsletter site" (ID 10357734) -->
-            <form class="bz-signup__form" data-kit-signup data-kit-form-id="10357734" action="https://app.kit.com/forms/10357734/subscriptions" method="post" novalidate>
-              <label class="bz-signup__label" for="bz-signup-email">Email address</label>
-              <div class="bz-signup__row">
-                <input class="bz-signup__input" type="email" id="bz-signup-email" name="email_address" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="bz-signup-msg">
-                <button class="bz-signup__btn" type="submit"><span>COUNT ME IN</span> <span aria-hidden="true">&#8599;</span></button>
-              </div>
-              <p class="bz-signup__msg" id="bz-signup-msg" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div class="bz-signup__photos" aria-label="Scott Bruza and Central Perk">
-            <figure class="bz-signup__polaroid bz-signup__polaroid--scott">
-              <span class="bz-signup__shot"><img src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692"></span>
-              <figcaption>Scott Bruza &middot; NOHO 2022</figcaption>
-            </figure>
-            <figure class="bz-signup__polaroid bz-signup__polaroid--perk">
-              <span class="bz-signup__shot"><img src="assets/img/art-coffee-house.webp" alt="Scott Bruza's painting of the Central Perk coffee house from FRIENDS, with the orange couch" width="1100" height="666"></span>
-              <figcaption>Central Perk &middot; FRIENDS</figcaption>
-            </figure>
-          </div>
-        </div>
-        <a class="bz-signup__cue" href="#top">Explore the Portfolio <span aria-hidden="true">&#8595;</span></a>
-      </section>
-
       <!-- HERO SECTION -->
       <section class="bz-hero" id="top">
         <div class="bz-wrap bz-hero__grid">
           <div class="bz-hero__copy">
+            <div class="bz-hero__mark">
+              <img class="bz-hero__logo-img" src="assets/img/scott-signature.png" alt="Scott Bruza signature logo" width="600" height="189">
+            </div>
+
             <h1 class="bz-hero__h1 bz-note">
               <span class="bz-note__text">Human Generated <span class="bz-note__art">Art.</span></span>
             </h1>
@@ -658,6 +632,22 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- SIMPLE EMAIL SIGNUP (bottom of page). Kit form 10357734 -->
+      <section class="bz-joinbar" id="join-list" aria-labelledby="bz-joinbar-title">
+        <div class="bz-wrap bz-joinbar__inner">
+          <h2 class="bz-joinbar__title" id="bz-joinbar-title">JOIN THE LIST</h2>
+          <p class="bz-joinbar__sub">Stay in the loop for the latest merch drops. New drops every week, plus exclusive discounts.</p>
+          <form class="bz-joinbar__form" data-kit-signup data-kit-form-id="10357734" action="https://app.kit.com/forms/10357734/subscriptions" method="post" novalidate>
+            <label class="bz-signup__label" for="bz-joinbar-email">Email address</label>
+            <div class="bz-joinbar__row">
+              <input class="bz-signup__input" type="email" id="bz-joinbar-email" name="email_address" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="bz-joinbar-msg">
+              <button class="bz-signup__btn bz-joinbar__btn" type="submit"><span>COUNT ME IN</span> <span aria-hidden="true">&#8599;</span></button>
+            </div>
+            <p class="bz-signup__msg" id="bz-joinbar-msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>

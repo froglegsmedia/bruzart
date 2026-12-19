@@ -1914,8 +1914,8 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 
 /* ==========================================================================
-   EMAIL SIGNUP HERO (top of the portfolio, first thing visitors see)
-   Kit form 10357734. Shared look with /join/.
+   EMAIL SIGNUP styles (shared with /join/, which shows the full signup).
+   Kit form 10357734.
    ========================================================================== */
 .bz-signup {
   position: relative;
@@ -2012,8 +2012,6 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-signup__cue:hover, .bz-signup__cue:focus-visible { color: #fff; }
 .bz-signup__cue span { color: var(--bz-orange); }
 
-/* Discovery hero right below: leads with HUMAN GENERATED ART. */
-.bz-hero { padding-top: clamp(48px, 7vw, 96px); }
 
 @media (max-width: 880px) {
   .bz-signup { min-height: 0; padding: 26px 0 56px; }
@@ -2045,4 +2043,34 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 @media (max-width: 640px) {
   .bz-collage--stage .bz-blob-card--sheldon { width: 22%; left: 42%; top: -3%; }
+}
+
+/* Nav JOIN link */
+.bz-nav a.bz-nav__join { color: var(--bz-lime); }
+.bz-nav a.bz-nav__join:hover, .bz-nav a.bz-nav__join:focus-visible { color: #d6ff5c; }
+.bz-mobile-nav a[href="join/"] { color: var(--bz-lime); }
+
+/* Simple email signup at the very bottom of the portfolio */
+.bz-joinbar { padding: clamp(40px, 6vw, 72px) 0 clamp(44px, 6vw, 76px); }
+.bz-joinbar__inner {
+  max-width: 620px; margin-inline: auto; text-align: center;
+  padding: clamp(26px, 3.5vw, 40px) clamp(20px, 3vw, 40px);
+  background: rgba(16, 10, 24, 0.62);
+  border: 1px solid rgba(192, 123, 255, 0.24);
+  border-radius: 30px 20px 28px 22px;
+}
+.bz-joinbar__title {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; text-transform: uppercase; color: #fff;
+}
+.bz-joinbar__sub { margin: 12px auto 0; color: var(--bz-mute); font-size: 1.02rem; line-height: 1.55; max-width: 40ch; }
+.bz-joinbar__form { margin-top: 22px; }
+.bz-joinbar__row { display: flex; gap: 12px; align-items: stretch; }
+.bz-joinbar__row .bz-signup__input { flex: 1 1 auto; width: auto; padding: 14px 20px; font-size: 1rem; }
+.bz-joinbar__btn { width: auto; flex: 0 0 auto; padding: 14px 26px; font-size: 0.9rem; white-space: nowrap; }
+.bz-joinbar .bz-signup__msg { margin-top: 12px; }
+@media (max-width: 640px) {
+  .bz-joinbar__row { flex-direction: column; }
+  .bz-joinbar__row .bz-signup__input { width: 100%; text-align: center; }
+  .bz-joinbar__btn { width: 100%; }
 }
