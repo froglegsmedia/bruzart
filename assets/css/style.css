@@ -1406,3 +1406,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Keep the outer Polaroids fully inside the frame */
 @media (max-width: 640px) { .bz-polaroids { padding-left: 10px; padding-right: 10px; } }
+
+/* About Scott: bio milestones as a visual timeline */
+.bz-timeline {
+  list-style: none; margin: 36px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+}
+.bz-timeline::before {
+  content: ""; position: absolute; z-index: 0;
+  left: calc(100% / 6); right: calc(100% / 6); top: 12px; height: 4px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--bz-lime), var(--bz-pink) 50%, var(--bz-orange));
+  box-shadow: 0 0 10px rgba(198, 244, 50, 0.55), 0 0 22px rgba(255, 79, 184, 0.35);
+}
+.bz-timeline__item {
+  --c: var(--bz-lime);
+  position: relative; z-index: 1; text-align: center;
+  padding: 46px 16px 0;
+}
+.bz-timeline__node {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--c) 0 34%, #0d0718 38% 62%, var(--c) 66% 100%);
+  box-shadow: 0 0 0 4px rgba(13, 7, 24, 0.9), 0 0 14px var(--c), 0 0 30px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.bz-timeline__yr {
+  display: inline-block; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.02em;
+  color: var(--c); margin-bottom: 6px;
+}
+.bz-timeline__txt { display: block; font-size: 0.9rem; color: var(--bz-mute); line-height: 1.5; max-width: 30ch; margin: 0 auto; }
+
+@media (max-width: 760px) {
+  .bz-timeline { grid-template-columns: 1fr; gap: 22px; margin-top: 28px; padding-left: 0; }
+  .bz-timeline::before {
+    left: 12px; right: auto; top: 8px; bottom: 8px; width: 4px; height: auto;
+    background: linear-gradient(180deg, var(--bz-lime), var(--bz-pink) 50%, var(--bz-orange));
+  }
+  .bz-timeline__item { text-align: left; padding: 0 0 0 48px; }
+  .bz-timeline__node { left: 0; top: 0; transform: none; }
+  .bz-timeline__yr { margin-bottom: 4px; }
+  .bz-timeline__txt { margin: 0; max-width: none; }
+}
