@@ -728,6 +728,49 @@
   }
 
   initStoryModal();
+
+  // About Scott: Read Scott's Bio pop-up
+  function initBioModal() {
+    var modal = document.getElementById("bz-bio-modal");
+    var openBtn = document.getElementById("bz-bio-open");
+    var closeBtn = document.getElementById("bz-bio-close");
+    if (!modal || !openBtn || !closeBtn) return;
+    var lastTrigger = null;
+    function open() {
+      lastTrigger = openBtn;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      var panel = modal.querySelector(".bz-bio-modal__panel");
+      if (panel) panel.scrollTop = 0;
+      closeBtn.focus();
+    }
+    function close() {
+      if (!modal.classList.contains("is-open")) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    }
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Tab") {
+        var f = modal.querySelectorAll("button, a[href]");
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  initBioModal();
   initPolaroids();
   initReveal();
   initMobileNav();

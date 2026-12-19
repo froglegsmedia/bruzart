@@ -2074,3 +2074,39 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-joinbar__row .bz-signup__input { width: 100%; text-align: center; }
   .bz-joinbar__btn { width: 100%; }
 }
+
+/* ==========================================================================
+   ABOUT SCOTT: Read Scott's Bio button + bio pop-up
+   ========================================================================== */
+#about .bz-about__grid > [data-reveal]:last-child { align-self: center; }
+.bz-about__bio-cta { margin-top: 22px; display: flex; }
+.bz-about__bio-btn { cursor: pointer; }
+
+.bz-bio-modal__panel {
+  position: relative; width: min(760px, 100%); max-height: 90vh; max-height: 90dvh;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  border-radius: 26px; background: #120b1c;
+  border: 1px solid rgba(192, 123, 255, 0.36);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.75), 0 0 60px rgba(166, 54, 232, 0.24);
+  padding: 32px 36px 30px;
+}
+.bz-bio-modal__close { position: absolute; top: 16px; right: 16px; z-index: 2; cursor: pointer; }
+.bz-bio-modal__head { display: flex; align-items: center; gap: 20px; padding-right: 44px; margin-bottom: 22px; }
+.bz-bio-modal__portrait {
+  width: 104px; height: 104px; flex: 0 0 auto; object-fit: cover; object-position: 50% 18%;
+  border-radius: 50%; border: 3px solid #fff;
+  box-shadow: 5px 5px 0 var(--bz-purple), 0 10px 24px rgba(0,0,0,0.5);
+}
+.bz-bio-modal__title { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.bz-bio-modal__sig { width: 150px; height: auto; opacity: 0.95; }
+.bz-bio-modal__text p { margin: 0 0 14px; }
+.bz-bio-modal__text p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .bz-bio-modal { padding: 12px; }
+  .bz-bio-modal__panel { padding: 24px 20px 22px; border-radius: 20px; max-height: 92dvh; }
+  .bz-bio-modal__head { gap: 14px; padding-right: 40px; margin-bottom: 16px; }
+  .bz-bio-modal__portrait { width: 76px; height: 76px; }
+  .bz-bio-modal__sig { width: 120px; }
+  .bz-bio-modal__text p { font-size: 0.95rem; line-height: 1.6; }
+  .bz-about__bio-cta { justify-content: center; }
+}

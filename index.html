@@ -234,19 +234,10 @@
           <div data-reveal>
             <h2 class="bz-heading">About Scott Bruza</h2>
 
-            <div class="bz-bio-text" style="margin-top: 20px;">
-              <p>
-                <strong>Scott Bruza</strong> is an American artist born in 1961 and raised in Detroit, Michigan. With a mother who was an art teacher and a father who was a musician and engineer, creativity through diversity was encouraged from early childhood, making it second nature for Scott to move fluidly across painting, drawing, sculpture, neon, and photography.
-              </p>
-              <p>
-                He studied at Grand Valley State University in Grand Rapids, Michigan under sculptor Jim Clover, painter Daleene Menning, animator Deanna Morse, and photographer David Rathbun, completing his BFA in Sculpture and earning both the Calder Fine Arts Scholarship Runner-Up honor (1983) and the Branstrom Fine Arts Scholarship (1984).
-              </p>
-              <p>
-                In the late 1980s, Scott moved to Los Angeles to work as an independent commissioned artist before decorating and dressing sets for film and television from 1990 through 2023. A contemporary of Jean-Michel Basquiat, Keith Haring, and Kenny Scharf, his visual language fuses the punchy graphic design of 1960s and 1970s comics, animation, pop art, and fluorescent color with Impressionist texture and Cubist abstraction.
-              </p>
-              <p>
-                His paintings carve deep space onto two-dimensional surfaces to draw viewers past the frame; his colored-pencil drawings seem to glow from within; his sculptures span painted wood, clay, neon, found objects, and welded steel studies; and his panoramic photographs spotlight the overlooked elegance of both natural coastlines and urban geometry.
-              </p>
+            <div class="bz-about__bio-cta">
+              <button type="button" class="bz-btn bz-about__bio-btn" id="bz-bio-open" aria-haspopup="dialog" aria-controls="bz-bio-modal">
+                Read Scott's Bio
+              </button>
             </div>
 
             <ol class="bz-timeline" aria-label="Scott Bruza life timeline">
@@ -693,6 +684,34 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- SCOTT'S BIO MODAL -->
+  <div class="bz-lightbox bz-bio-modal" id="bz-bio-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-bio-title">
+    <div class="bz-bio-modal__panel">
+      <button type="button" class="bz-lightbox__close bz-bio-modal__close" id="bz-bio-close" aria-label="Close Scott's bio">&times;</button>
+      <div class="bz-bio-modal__head">
+        <img class="bz-bio-modal__portrait" src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, NOHO 2022" width="500" height="692" loading="lazy">
+        <div class="bz-bio-modal__headtext">
+          <h2 class="bz-heading bz-bio-modal__title" id="bz-bio-title">About Scott Bruza</h2>
+          <img class="bz-bio-modal__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
+        </div>
+      </div>
+      <div class="bz-bio-text bz-bio-modal__text">
+              <p>
+                <strong>Scott Bruza</strong> is an American artist born in 1961 and raised in Detroit, Michigan. With a mother who was an art teacher and a father who was a musician and engineer, creativity through diversity was encouraged from early childhood, making it second nature for Scott to move fluidly across painting, drawing, sculpture, neon, and photography.
+              </p>
+              <p>
+                He studied at Grand Valley State University in Grand Rapids, Michigan under sculptor Jim Clover, painter Daleene Menning, animator Deanna Morse, and photographer David Rathbun, completing his BFA in Sculpture and earning both the Calder Fine Arts Scholarship Runner-Up honor (1983) and the Branstrom Fine Arts Scholarship (1984).
+              </p>
+              <p>
+                In the late 1980s, Scott moved to Los Angeles to work as an independent commissioned artist before decorating and dressing sets for film and television from 1990 through 2023. A contemporary of Jean-Michel Basquiat, Keith Haring, and Kenny Scharf, his visual language fuses the punchy graphic design of 1960s and 1970s comics, animation, pop art, and fluorescent color with Impressionist texture and Cubist abstraction.
+              </p>
+              <p>
+                His paintings carve deep space onto two-dimensional surfaces to draw viewers past the frame; his colored-pencil drawings seem to glow from within; his sculptures span painted wood, clay, neon, found objects, and welded steel studies; and his panoramic photographs spotlight the overlooked elegance of both natural coastlines and urban geometry.
+              </p>
+      </div>
+    </div>
   </div>
 
   <!-- FRIENDS & TV ART STORY MODAL -->
