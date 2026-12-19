@@ -729,49 +729,6 @@
 
   initStoryModal();
 
-  // About Scott: Read Scott's Bio pop-up
-  function initBioModal() {
-    var modal = document.getElementById("bz-bio-modal");
-    var openBtn = document.getElementById("bz-bio-open");
-    var closeBtn = document.getElementById("bz-bio-close");
-    if (!modal || !openBtn || !closeBtn) return;
-    var lastTrigger = null;
-    function open() {
-      lastTrigger = openBtn;
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      var panel = modal.querySelector(".bz-bio-modal__panel");
-      if (panel) panel.scrollTop = 0;
-      closeBtn.focus();
-    }
-    function close() {
-      if (!modal.classList.contains("is-open")) return;
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-    }
-    openBtn.addEventListener("click", open);
-    closeBtn.addEventListener("click", close);
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) close();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (!modal.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "Tab") {
-        var f = modal.querySelectorAll("button, a[href]");
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-  }
-
-  initBioModal();
-
   // About Bruza: interactive timeline with Scott's character face marker
   function initTimelineFace() {
     var root = document.getElementById("bz-timeline-x");
@@ -851,114 +808,6 @@
   }
 
 
-  // ---- ABOUT BRUZA: 3 clickable faces with speech bubbles ----
-  function initFaceBubbles() {
-    const wrap = document.getElementById('bz-faces');
-    const bubble = document.getElementById('bz-face-bubble');
-    if (!wrap || !bubble) return;
-    const btns = Array.from(wrap.querySelectorAll('.bz-faces__btn'));
-    const title = document.getElementById('bz-face-bubble-title');
-    const text = document.getElementById('bz-face-bubble-text');
-    const closeBtn = document.getElementById('bz-face-bubble-close');
-    const eras = [
-      { title: '1961 \u00b7 Detroit', text: 'Born & raised in Michigan; attended Escola Graduada de S\u00e3o Paulo (1972) & Cousino High School (1979).', color: 'var(--bz-lime)' },
-      { title: '1980-1986', text: 'Western Michigan University & BFA in Sculpture at Grand Valley State University.', color: 'var(--bz-pink)' },
-      { title: '1987-Present', text: 'Los Angeles studio, solo & group gallery shows, and 30+ years in film & TV art.', color: 'var(--bz-orange)' }
-    ];
-    let open = -1;
-
-    const faceItems = btns.map(bt => bt.closest('.bz-faces__item'));
-    const storyEl = wrap.closest('.bz-about__story');
-    const bioBtn = document.querySelector('.bz-about__bio-btn');
-    const tlEl = wrap.closest('.bz-about__timeline') || wrap;
-    tlEl.style.transition = 'margin-bottom 0.3s ease';
-    if (storyEl) storyEl.style.transition = 'padding-bottom 0.3s ease';
-
-    function resetSpace() {
-      tlEl.style.marginBottom = '';
-      faceItems.forEach(it => { if (it) it.style.marginBottom = ''; });
-    }
-
-    function place() {
-      if (open < 0) return;
-      const bh = bubble.offsetHeight;
-      const vertical = window.matchMedia('(max-width: 760px)').matches;
-      // Always open the bubble just under the clicked face's year pill, never over the portrait
-      bubble.classList.add('is-below');
-      resetSpace();
-      const yr0 = btns[open].querySelector('.bz-faces__yr');
-      const anchorBottom0 = (yr0 || btns[open]).getBoundingClientRect().bottom;
-      const track = wrap.querySelector('.bz-faces__track');
-      if (vertical) {
-        const it = faceItems[open];
-        if (it) {
-          it.style.transition = 'margin-bottom 0.3s ease';
-          const base = parseFloat(getComputedStyle(track).rowGap) || 26;
-          let nextTop;
-          if (open < btns.length - 1) nextTop = faceItems[open + 1].getBoundingClientRect().top;
-          else if (bioBtn) nextTop = bioBtn.getBoundingClientRect().top;
-          else nextTop = anchorBottom0 + base;
-          const need = anchorBottom0 + 18 + bh + 24 - nextTop;
-          if (need > 0) it.style.marginBottom = need + 'px';
-        }
-      } else if (storyEl) {
-        const limit = bioBtn ? bioBtn.getBoundingClientRect().top : storyEl.getBoundingClientRect().bottom;
-        const need = anchorBottom0 + 18 + bh + 24 - limit;
-        const baseMb = parseFloat(getComputedStyle(tlEl).marginBottom) || 0;
-        if (need > 0) tlEl.style.marginBottom = (baseMb + need) + 'px';
-      }
-      const wr = wrap.getBoundingClientRect();
-      const fr = btns[open].querySelector('.bz-faces__ring').getBoundingClientRect();
-      const faceCx = fr.left + fr.width / 2 - wr.left;
-      const bw = bubble.offsetWidth;
-      const pad = 16;
-      let left = faceCx - bw / 2;
-      const absLeft = wr.left + left;
-      if (absLeft < pad) left += pad - absLeft;
-      const absRight = wr.left + left + bw;
-      if (absRight > window.innerWidth - pad) left -= absRight - (window.innerWidth - pad);
-      bubble.style.left = left + 'px';
-      const yr = btns[open].querySelector('.bz-faces__yr');
-      const anchorBottom = (yr || btns[open]).getBoundingClientRect().bottom;
-      bubble.style.top = (anchorBottom - wr.top + 18) + 'px';
-      bubble.style.setProperty('--tail', (faceCx - left) + 'px');
-    }
-
-    function close(focusBack) {
-      if (open < 0) return;
-      btns[open].setAttribute('aria-expanded', 'false');
-      const prev = open;
-      open = -1;
-      bubble.hidden = true;
-      resetSpace();
-      if (focusBack) btns[prev].focus();
-    }
-
-    function show(i) {
-      if (open === i) { close(false); return; }
-      if (open >= 0) btns[open].setAttribute('aria-expanded', 'false');
-      open = i;
-      const e = eras[i];
-      title.textContent = e.title;
-      text.textContent = e.text;
-      bubble.style.setProperty('--bc', e.color);
-      btns[i].setAttribute('aria-expanded', 'true');
-      bubble.hidden = false;
-      bubble.style.animation = 'none';
-      void bubble.offsetWidth;
-      bubble.style.animation = '';
-      place();
-    }
-
-    btns.forEach((b, i) => b.addEventListener('click', (ev) => { ev.stopPropagation(); show(i); }));
-    closeBtn.addEventListener('click', (ev) => { ev.stopPropagation(); close(true); });
-    bubble.addEventListener('click', (ev) => ev.stopPropagation());
-    document.addEventListener('click', () => close(false));
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(true); });
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', () => { /* stays anchored */ }, { passive: true });
-  }
-
   // ---- Generic simple modal helper (statement, exhibits) ----
   function makeSimpleModal(modal, closeBtn) {
     let lastFocus = null;
@@ -980,15 +829,6 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     return { open, close };
-  }
-
-  function initStatementModal() {
-    const modal = document.getElementById('bz-statement-modal');
-    const btn = document.getElementById('bz-statement-open');
-    const closeBtn = document.getElementById('bz-statement-close');
-    if (!modal || !btn || !closeBtn) return;
-    const m = makeSimpleModal(modal, closeBtn);
-    btn.addEventListener('click', () => m.open(btn));
   }
 
   // ---- EXHIBITS popups ----
@@ -1058,8 +898,6 @@
   }
 
   initTimelineFace();
-  initFaceBubbles();
-  initStatementModal();
   initExhibitPopups();
   initPolaroids();
   initReveal();

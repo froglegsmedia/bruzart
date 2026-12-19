@@ -206,54 +206,37 @@
 
       <!-- ABOUT BRUZA & ARTIST'S STATEMENT -->
       <section class="bz-section" id="about" aria-label="About Bruza">
-        <div class="bz-wrap bz-about__top">
-          <figure class="bz-about__portrait bz-about__portrait--card" data-reveal>
-            <button type="button" class="bz-about__portrait-btn bz-about__frame" id="bz-statement-open" aria-haspopup="dialog" aria-controls="bz-statement-modal" aria-label="Read Scott's Artist Statement">
-              <img src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692" loading="lazy">
-              <span class="bz-about__quote-cue" aria-hidden="true">&ldquo;</span>
-            </button>
-            <figcaption class="bz-about__portrait-cap">NOHO 2022</figcaption>
-          </figure>
-
-          <div class="bz-about__story" data-reveal>
-          <div class="bz-about__timeline" data-reveal>
-            <div class="bz-faces" id="bz-faces">
-              <ol class="bz-timeline bz-faces__track" aria-label="Scott Bruza life timeline">
-                <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-lime);">
-                  <button type="button" class="bz-faces__btn" data-face="0" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1961, Detroit: show story">
-                    <span class="bz-faces__ring"><img src="assets/img/bruza-face-1.webp" alt="" width="192" height="192" loading="lazy"></span>
-                    <span class="bz-faces__yr">1961</span>
-                  </button>
-                </li>
-                <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-pink);">
-                  <button type="button" class="bz-faces__btn" data-face="1" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1980 to 1986: show story">
-                    <span class="bz-faces__ring"><img src="assets/img/bruza-face-2.webp" alt="" width="192" height="192" loading="lazy"></span>
-                    <span class="bz-faces__yr">1980-86</span>
-                  </button>
-                </li>
-                <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-orange);">
-                  <button type="button" class="bz-faces__btn" data-face="2" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1987 to present: show story">
-                    <span class="bz-faces__ring"><img src="assets/img/bruza-face-3.webp" alt="" width="192" height="192" loading="lazy"></span>
-                    <span class="bz-faces__yr">1987+</span>
-                  </button>
-                </li>
-              </ol>
-              <div class="bz-face-bubble" id="bz-face-bubble" role="dialog" aria-labelledby="bz-face-bubble-title" hidden>
-                <button type="button" class="bz-face-bubble__close" id="bz-face-bubble-close" aria-label="Close">&times;</button>
-                <strong class="bz-face-bubble__title" id="bz-face-bubble-title"></strong>
-                <p class="bz-face-bubble__text" id="bz-face-bubble-text"></p>
-                <span class="bz-face-bubble__tail" aria-hidden="true"></span>
+        <div class="bz-wrap">
+          <article class="bz-about-card" data-reveal>
+            <div class="bz-about-card__media">
+              <figure class="bz-about-card__portrait">
+                <img src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692" loading="lazy">
+                <figcaption class="bz-about-card__cap">NOHO 2022</figcaption>
+              </figure>
+              <figure class="bz-about-card__quote">
+                <span class="bz-about-card__quote-label">Artist Statement</span>
+                <blockquote>&ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;</blockquote>
+                <img class="bz-about-card__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" width="600" height="189" loading="lazy">
+              </figure>
+            </div>
+            <div class="bz-about-card__bio">
+              <h2 class="bz-heading bz-about-card__title">About Bruza</h2>
+              <div class="bz-about-card__text">
+                <p>
+                <strong>Scott Bruza</strong> is an American artist born in 1961 and raised in Detroit, Michigan. With a mother who was an art teacher and a father who was a musician and engineer, creativity through diversity was encouraged from early childhood, making it second nature for Scott to move fluidly across painting, drawing, sculpture, neon, and photography.
+              </p>
+              <p>
+                He studied at Grand Valley State University in Grand Rapids, Michigan under sculptor Jim Clover, painter Daleene Menning, animator Deanna Morse, and photographer David Rathbun, completing his BFA in Sculpture and earning both the Calder Fine Arts Scholarship Runner-Up honor (1983) and the Branstrom Fine Arts Scholarship (1984).
+              </p>
+              <p>
+                In the late 1980s, Scott moved to Los Angeles to work as an independent commissioned artist before decorating and dressing sets for film and television from 1990 through 2023. A contemporary of Jean-Michel Basquiat, Keith Haring, and Kenny Scharf, his visual language fuses the punchy graphic design of 1960s and 1970s comics, animation, pop art, and fluorescent color with Impressionist texture and Cubist abstraction.
+              </p>
+              <p>
+                His paintings carve deep space onto two-dimensional surfaces to draw viewers past the frame; his colored-pencil drawings seem to glow from within; his sculptures span painted wood, clay, neon, found objects, and welded steel studies; and his panoramic photographs spotlight the overlooked elegance of both natural coastlines and urban geometry.
+              </p>
               </div>
             </div>
-          </div>
-
-            <div class="bz-about__bio-cta">
-              <button type="button" class="bz-btn bz-about__bio-btn" id="bz-bio-open" aria-haspopup="dialog" aria-controls="bz-bio-modal">
-                Read Scott's Bio
-              </button>
-            </div>
-
-          </div>
+          </article>
         </div>
 
         <!-- SCOTT THROUGH THE YEARS -->
@@ -611,19 +594,6 @@
     </footer>
   </div>
 
-  <!-- ARTIST STATEMENT POPUP -->
-  <div class="bz-lightbox bz-statement-modal" id="bz-statement-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-statement-title">
-    <div class="bz-statement-modal__bubble">
-      <button type="button" class="bz-lightbox__close bz-statement-modal__close" id="bz-statement-close" aria-label="Close Artist Statement">&times;</button>
-      <span class="bz-statement-modal__label" id="bz-statement-title">Artist Statement</span>
-      <blockquote class="bz-statement-modal__quote">
-        &ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;
-      </blockquote>
-      <img class="bz-statement-modal__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
-      <span class="bz-statement-modal__tail" aria-hidden="true"></span>
-    </div>
-  </div>
-
   <!-- EXHIBITS POPUP -->
   <div class="bz-lightbox bz-exhibit-modal" id="bz-exhibit-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-exhibit-title">
     <div class="bz-exhibit-modal__panel">
@@ -637,39 +607,6 @@
         <p class="bz-exhibit-modal__text" id="bz-exhibit-text"></p>
         <ol class="bz-exhibit-modal__list" id="bz-exhibit-list" hidden></ol>
         <a class="bz-exhibit-modal__link" id="bz-exhibit-link" href="#friends" hidden>See the FRIENDS &amp; TV Art stories &darr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCOTT'S BIO MODAL -->
-  <div class="bz-lightbox bz-bio-modal" id="bz-bio-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-bio-title">
-    <div class="bz-bio-modal__panel">
-      <button type="button" class="bz-lightbox__close bz-bio-modal__close" id="bz-bio-close" aria-label="Close Scott's bio">&times;</button>
-      <div class="bz-bio-modal__head">
-        <img class="bz-bio-modal__portrait" src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, NOHO 2022" width="500" height="692" loading="lazy">
-        <div class="bz-bio-modal__headtext">
-          <h2 class="bz-heading bz-bio-modal__title" id="bz-bio-title">About Bruza</h2>
-          <img class="bz-bio-modal__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
-        </div>
-      </div>
-      <div class="bz-bio-text bz-bio-modal__text">
-              <p>
-                <strong>Scott Bruza</strong> is an American artist born in 1961 and raised in Detroit, Michigan. With a mother who was an art teacher and a father who was a musician and engineer, creativity through diversity was encouraged from early childhood, making it second nature for Scott to move fluidly across painting, drawing, sculpture, neon, and photography.
-              </p>
-              <p>
-                He studied at Grand Valley State University in Grand Rapids, Michigan under sculptor Jim Clover, painter Daleene Menning, animator Deanna Morse, and photographer David Rathbun, completing his BFA in Sculpture and earning both the Calder Fine Arts Scholarship Runner-Up honor (1983) and the Branstrom Fine Arts Scholarship (1984).
-              </p>
-              <p>
-                In the late 1980s, Scott moved to Los Angeles to work as an independent commissioned artist before decorating and dressing sets for film and television from 1990 through 2023. A contemporary of Jean-Michel Basquiat, Keith Haring, and Kenny Scharf, his visual language fuses the punchy graphic design of 1960s and 1970s comics, animation, pop art, and fluorescent color with Impressionist texture and Cubist abstraction.
-              </p>
-              <p>
-                His paintings carve deep space onto two-dimensional surfaces to draw viewers past the frame; his colored-pencil drawings seem to glow from within; his sculptures span painted wood, clay, neon, found objects, and welded steel studies; and his panoramic photographs spotlight the overlooked elegance of both natural coastlines and urban geometry.
-              </p>
-        <figure class="bz-bio-modal__statement">
-          <span class="bz-bio-modal__statement-label">Artist Statement</span>
-          <blockquote>&ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;</blockquote>
-          <img src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
-        </figure>
       </div>
     </div>
   </div>
