@@ -1661,3 +1661,86 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-years__arrow--next { background: rgba(251, 126, 8, 0.94); color: #120703; border-color: rgba(251, 126, 8, 0.94); }
 .bz-footer__col a:hover { color: var(--bz-orange); }
 .bz-footer__col a[data-shop-link]:hover { color: #d6ff5c; }
+
+/* ==========================================================================
+   Symmetrical bubble buttons: clean pill geometry, equal padding, dead-center text and arrows
+   ========================================================================== */
+.bz-shop-pill,
+.bz-hero-btn,
+.bz-hero-btn--primary,
+.bz-hero-btn--secondary,
+.bz-btn,
+.bz-btn--ghost,
+.bz-btn--violet {
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.bz-shop-pill { padding: 10px 20px; }
+.bz-hero-btn--primary, .bz-hero-btn--secondary { padding: 14px 28px; }
+.bz-btn { padding: 13px 26px; }
+.bz-shop-pill > span,
+.bz-hero-btn > span,
+.bz-btn > span {
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1; flex: 0 0 auto;
+}
+.bz-years__arrow, .bz-years__arrow--prev, .bz-years__arrow--next { border-radius: 50%; }
+@media (max-width: 640px) {
+  .bz-hero__btns .bz-hero-btn { padding: 13px 12px; }
+  .bz-btn { padding: 12px 20px; }
+}
+
+/* Lightbox footer: lime shop button, then a quiet meta row with Surprise me opposite the counter */
+.bz-lightbox__actions { justify-content: flex-start; }
+#bz-lb-shop { width: auto; }
+.bz-lightbox__metarow {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bz-lb-surprise {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 0;
+  background: none; border: 0; cursor: pointer;
+  font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1;
+  color: #f4ecff; transition: color 0.2s;
+}
+.bz-lb-surprise__star { color: var(--bz-orange); font-size: 0.8em; }
+.bz-lb-surprise__text {
+  text-decoration: underline; text-decoration-color: rgba(251, 126, 8, 0.7);
+  text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: text-decoration-color 0.2s;
+}
+.bz-lb-surprise:hover, .bz-lb-surprise:focus-visible { color: #fff; }
+.bz-lb-surprise:hover .bz-lb-surprise__text, .bz-lb-surprise:focus-visible .bz-lb-surprise__text { text-decoration-color: var(--bz-orange); }
+.bz-lightbox__metarow .bz-lightbox__counter { margin-left: 0; font-variant-numeric: tabular-nums; }
+
+/* Gallery in-place pagination */
+#gallery .bz-gallery__pager-bar {
+  flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 22px;
+}
+.bz-pager { display: flex; align-items: center; gap: 6px; }
+.bz-pager[hidden] { display: none; }
+.bz-pager__pages { display: flex; align-items: center; gap: 2px; }
+.bz-pager__step, .bz-pager__num {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  background: none; border: 0; cursor: pointer; padding: 6px 8px; line-height: 1;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+  color: rgba(233, 220, 255, 0.72); border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.bz-pager__num { min-width: 30px; font-variant-numeric: tabular-nums; }
+.bz-pager__step:hover:not(:disabled), .bz-pager__num:hover,
+.bz-pager__step:focus-visible, .bz-pager__num:focus-visible { color: #fff; border-bottom-color: rgba(251, 126, 8, 0.55); }
+.bz-pager__num.is-active { color: var(--bz-orange); border-bottom-color: var(--bz-orange); }
+.bz-pager__step:disabled { opacity: 0.32; cursor: default; }
+.bz-pager__gap { padding: 0 4px; color: rgba(233, 220, 255, 0.45); line-height: 1; }
+@media (max-width: 640px) {
+  #gallery .bz-gallery__pager-bar { flex-direction: column; justify-content: center; gap: 10px; }
+  .bz-pager { gap: 2px; }
+  .bz-pager__step, .bz-pager__num { padding: 6px 6px; font-size: 0.78rem; }
+  .bz-pager__num { min-width: 26px; }
+}

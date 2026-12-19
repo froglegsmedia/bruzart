@@ -176,21 +176,103 @@
     });
   }
 
-  // Progressive rendering: show a batch at a time so ~300 works stay fast
-  // Condensed gallery: 12 works (4 x 3) on desktop, 8 (2 x 4) on mobile, then load more on demand
+  // In-place pagination: 12 works (4 x 3) per page on desktop, 8 (2 x 4) on mobile.
+  // Page height never grows, however many works a category holds.
   var mobileMq = window.matchMedia("(max-width: 640px)");
-  function initialCount() { return mobileMq.matches ? 8 : 12; }
-  function moreStep() { return mobileMq.matches ? 16 : 20; }
-  var visibleCount = initialCount();
+  function pageSize() { return mobileMq.matches ? 8 : 12; }
+  var currentPage = 1;
   var moreWrap = document.getElementById("bz-gallery-more-wrap");
-  var moreBtn = document.getElementById("bz-gallery-more");
+  var pagerEl = document.getElementById("bz-gallery-pager");
+  var pageListEl = document.getElementById("bz-page-list");
+  var pagePrevBtn = document.getElementById("bz-page-prev");
+  var pageNextBtn = document.getElementById("bz-page-next");
   var shownEl = document.getElementById("bz-gallery-shown");
 
-  function renderGallery(list, keepVisible) {
+  function totalPages() { return Math.max(1, Math.ceil(currentList.length / pageSize())); }
+
+  // Smart page list: 1 ... around the current page ... last
+  function pageNumbers(cur, total) {
+    var out = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    var set = {};
+    [1, total, cur - 1, cur, cur + 1].forEach(function (n) { if (n >= 1 && n <= total) set[n] = true; });
+    if (cur <= 3) { set[2] = true; set[3] = true; set[4] = true; }
+    if (cur >= total - 2) { set[total - 1] = true; set[total - 2] = true; set[total - 3] = true; }
+    var nums = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    nums.forEach(function (n, i) {
+      if (i > 0 && n - nums[i - 1] > 1) out.push("gap");
+      out.push(n);
+    });
+    return out;
+  }
+
+  function renderPager() {
+    var total = totalPages();
+    var size = pageSize();
+    var start = (currentPage - 1) * size;
+    var end = Math.min(start + size, currentList.length);
+    if (shownEl) {
+      shownEl.textContent = currentList.length
+        ? "Showing " + (start + 1) + "-" + end + " of " + currentList.length + " works"
+        : "No works to show";
+    }
+    if (pagerEl) pagerEl.hidden = total <= 1;
+    if (pagePrevBtn) pagePrevBtn.disabled = currentPage <= 1;
+    if (pageNextBtn) pageNextBtn.disabled = currentPage >= total;
+    if (!pageListEl) return;
+    pageListEl.innerHTML = "";
+    pageNumbers(currentPage, total).forEach(function (n) {
+      if (n === "gap") {
+        var g = document.createElement("span");
+        g.className = "bz-pager__gap";
+        g.setAttribute("aria-hidden", "true");
+        g.innerHTML = "&hellip;";
+        pageListEl.appendChild(g);
+        return;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bz-pager__num" + (n === currentPage ? " is-active" : "");
+      b.textContent = String(n);
+      b.setAttribute("aria-label", "Page " + n);
+      if (n === currentPage) b.setAttribute("aria-current", "page");
+      b.addEventListener("click", function () { goToPage(n); });
+      pageListEl.appendChild(b);
+    });
+  }
+
+  // Gently bring the gallery filter bar back into view if the user has scrolled past it
+  function scrollToGalleryTop() {
+    var target = document.querySelector("#gallery .bz-filters") || document.getElementById("gallery");
+    if (!target) return;
+    var header = document.querySelector(".bz-header");
+    var offset = (header ? header.getBoundingClientRect().height : 0) + 16;
+    var top = target.getBoundingClientRect().top;
+    if (top < offset) {
+      window.scrollTo({ top: window.scrollY + top - offset, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  function goToPage(n) {
+    var total = totalPages();
+    n = Math.min(Math.max(1, n), total);
+    if (n === currentPage) return;
+    currentPage = n;
+    renderGallery(currentList, true);
+    scrollToGalleryTop();
+  }
+
+  function renderGallery(list, keepPage) {
     if (!gridEl) return;
     currentList = list.slice();
-    if (!keepVisible) visibleCount = initialCount();
-    var shown = currentList.slice(0, visibleCount);
+    if (!keepPage) currentPage = 1;
+    var size = pageSize();
+    if (currentPage > totalPages()) currentPage = totalPages();
+    var pageStart = (currentPage - 1) * size;
+    var shown = currentList.slice(pageStart, pageStart + size);
     gridEl.innerHTML = "";
     var frag = document.createDocumentFragment();
     shown.forEach(function (item, idx) {
@@ -211,23 +293,13 @@
           '<p class="bz-card__meta">' + [item.categoryLabel, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
         '</div>';
       btn.addEventListener("click", function () {
-        openLightbox(idx, btn);
+        openLightbox(pageStart + idx, btn);
       });
       frag.appendChild(btn);
     });
     gridEl.appendChild(frag);
-    var remaining = currentList.length - shown.length;
     if (moreWrap) moreWrap.hidden = currentList.length === 0;
-    if (moreBtn) moreBtn.hidden = remaining <= 0;
-    if (shownEl) shownEl.textContent = "Showing " + shown.length + " of " + currentList.length + " works";
-  }
-
-  function showMore() {
-    var before = Math.min(visibleCount, currentList.length);
-    visibleCount += moreStep();
-    renderGallery(currentList, true);
-    var cards = gridEl.querySelectorAll(".bz-card");
-    if (cards[before]) cards[before].focus({ preventScroll: true });
+    renderPager();
   }
 
   function applyFilter(cat) {
@@ -291,12 +363,6 @@
 
   function openLightbox(index, triggerEl) {
     if (!lbEl) return;
-    if (index >= visibleCount) {
-      visibleCount = index + 1;
-      renderGallery(currentList, true);
-      var cards = gridEl.querySelectorAll(".bz-card");
-      if (cards[index]) triggerEl = cards[index];
-    }
     lastTrigger = triggerEl || document.activeElement;
     renderLightboxItem(index);
     lbEl.classList.add("is-open");
@@ -366,7 +432,15 @@
     // Shuffle & Surprise Me buttons
     var shuffleBtn = document.getElementById("bz-shuffle-btn");
     if (shuffleBtn) shuffleBtn.addEventListener("click", shuffleGallery);
-    if (moreBtn) moreBtn.addEventListener("click", showMore);
+    if (pagePrevBtn) pagePrevBtn.addEventListener("click", function () { goToPage(currentPage - 1); });
+    if (pageNextBtn) pageNextBtn.addEventListener("click", function () { goToPage(currentPage + 1); });
+    // Keep the same works in view when crossing the mobile breakpoint
+    var onMq = function () {
+      currentPage = 1;
+      renderGallery(currentList, true);
+    };
+    if (mobileMq.addEventListener) mobileMq.addEventListener("change", onMq);
+    else if (mobileMq.addListener) mobileMq.addListener(onMq);
 
     document.querySelectorAll("[data-surprise-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () { openRandomArtwork(btn); });

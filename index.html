@@ -407,10 +407,10 @@
 
             <div class="bz-friends__actions">
               <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com/collections/friends" data-shop-link="friends" target="_blank" rel="noopener">
-                Shop FRIENDS Collection &#8599;
+                Shop FRIENDS Collection <span aria-hidden="true">&#8599;</span>
               </a>
               <button type="button" class="bz-btn bz-btn--ghost" data-jump-cat="tv-art">
-                Browse All TV Art &#8595;
+                Browse All TV Art <span aria-hidden="true">&#8595;</span>
               </button>
             </div>
           </div>
@@ -500,9 +500,13 @@
 
           <div class="bz-grid" id="bz-gallery-grid" aria-live="polite"></div>
 
-          <div class="bz-gallery__more" id="bz-gallery-more-wrap">
+          <div class="bz-gallery__more bz-gallery__pager-bar" id="bz-gallery-more-wrap">
             <p class="bz-gallery__shown" id="bz-gallery-shown" aria-live="polite"></p>
-            <button type="button" class="bz-btn bz-gallery__more-btn" id="bz-gallery-more">Load More Works <span aria-hidden="true">&#8595;</span></button>
+            <nav class="bz-pager" id="bz-gallery-pager" aria-label="Gallery pages">
+              <button type="button" class="bz-pager__step" id="bz-page-prev"><span aria-hidden="true">&#8592;</span> Prev</button>
+              <div class="bz-pager__pages" id="bz-page-list"></div>
+              <button type="button" class="bz-pager__step" id="bz-page-next">Next <span aria-hidden="true">&#8594;</span></button>
+            </nav>
           </div>
 
           <div class="bz-shop-banner" data-reveal>
@@ -511,7 +515,7 @@
               <p>Original paintings, fine art prints, panoramic California photographs, framed FRIENDS sets, puzzles, coffee mugs, and <em>The Art of Central Perk</em> exhibit catalog are all available in the official Bruzart Shopify Store.</p>
             </div>
             <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener">
-              Visit the Bruzart Shop &#8599;
+              Visit the Bruzart Shop <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
@@ -625,7 +629,7 @@
                   Email info@bruza-art.com
                 </a>
                 <a class="bz-btn bz-btn--ghost" href="https://www.instagram.com/bruza_art/" target="_blank" rel="noopener">
-                  Instagram @bruza_art &#8599;
+                  Instagram @bruza_art <span aria-hidden="true">&#8599;</span>
                 </a>
               </div>
             </div>
@@ -637,7 +641,7 @@
               </p>
               <div class="bz-contact-links">
                 <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com" data-shop-link="root" target="_blank" rel="noopener">
-                  Go to the Bruzart Shop &#8599;
+                  Go to the Bruzart Shop <span aria-hidden="true">&#8599;</span>
                 </a>
               </div>
             </div>
@@ -712,9 +716,11 @@
           <p class="bz-lightbox__shop-note">Available as fine art prints, originals, or collectibles in the official store.</p>
           <div class="bz-lightbox__actions">
             <a class="bz-btn" id="bz-lb-shop" href="https://2zwzfw-zs.myshopify.com" target="_blank" rel="noopener">
-              View in the Bruzart Shop &#8599;
+              View in the Bruzart Shop <span aria-hidden="true">&#8599;</span>
             </a>
-            <button type="button" class="bz-tool-btn" id="bz-lb-random">&#10022; Surprise Me</button>
+          </div>
+          <div class="bz-lightbox__metarow">
+            <button type="button" class="bz-lb-surprise" id="bz-lb-random"><span class="bz-lb-surprise__star" aria-hidden="true">&#10022;</span><span class="bz-lb-surprise__text">Surprise me</span></button>
             <span class="bz-lightbox__counter" id="bz-lb-counter">1 / 28</span>
           </div>
         </div>
