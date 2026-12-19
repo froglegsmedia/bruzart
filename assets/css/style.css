@@ -2372,42 +2372,6 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 
 /* ==========================================================================
-   BRING BRUZART HOME: open editorial stage with fanned art cards
-   ========================================================================== */
-.bz-shop-stage {
-  position: relative; margin-top: clamp(40px, 6vw, 72px);
-  display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 56px);
-  padding: clamp(20px, 3vw, 36px) 0;
-}
-.bz-shop-stage__center { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; position: relative; z-index: 3; }
-.bz-shop-stage__title {
-  margin: 0; font-family: var(--font-display); text-transform: uppercase;
-  font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: 0.01em; color: #fff;
-  text-shadow: 0 0 28px rgba(166, 54, 232, 0.55);
-}
-.bz-shop-stage__fan { position: relative; width: clamp(150px, 18vw, 250px); height: clamp(150px, 17vw, 230px); flex: 0 0 auto; }
-.bz-shop-stage__card {
-  position: absolute; display: block; width: 62%; aspect-ratio: 4 / 5; padding: 6px 6px 16px;
-  background: #f6f1e7; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,0.55);
-  transition: transform 0.4s var(--bz-ease), box-shadow 0.3s;
-}
-.bz-shop-stage__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
-.bz-shop-stage__card--1 { left: 0; top: 14%; transform: rotate(-12deg); z-index: 1; }
-.bz-shop-stage__card--2 { right: 0; top: 0; transform: rotate(7deg); z-index: 2; }
-.bz-shop-stage__card--3 { left: 0; top: 0; transform: rotate(-7deg); z-index: 2; }
-.bz-shop-stage__card--4 { right: 0; top: 14%; transform: rotate(12deg); z-index: 1; }
-.bz-shop-stage__fan:hover .bz-shop-stage__card--1 { transform: rotate(-18deg) translate(-8px, -4px); }
-.bz-shop-stage__fan:hover .bz-shop-stage__card--2 { transform: rotate(12deg) translate(8px, -6px); }
-.bz-shop-stage__fan:hover .bz-shop-stage__card--3 { transform: rotate(-12deg) translate(-8px, -6px); }
-.bz-shop-stage__fan:hover .bz-shop-stage__card--4 { transform: rotate(18deg) translate(8px, -4px); }
-.bz-shop-stage__card:hover { box-shadow: 0 0 0 3px var(--bz-lime), 0 18px 36px rgba(0,0,0,0.6); z-index: 4; }
-@media (max-width: 760px) {
-  .bz-shop-stage { flex-wrap: wrap; gap: 18px 10px; }
-  .bz-shop-stage__center { order: -1; flex: 1 0 100%; }
-  .bz-shop-stage__fan { width: 44%; height: 170px; }
-}
-
-/* ==========================================================================
    EXHIBITS: compact clickable tiles + popup
    ========================================================================== */
 .bz-exhibits__title { text-align: center; margin: 0 0 clamp(22px, 3vw, 34px); }
@@ -2663,4 +2627,28 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 @media (max-width: 480px) {
   .bz-about-card { padding: 18px 16px 22px; }
   .bz-about-card__portrait { width: min(100%, 260px); }
+}
+
+
+/* ==========================================================================
+   FRIENDS & TV ART orbital collage: more space between the center Coffee Cup
+   and all 6 surrounding pieces so they circle cleanly around it (Tyler)
+   ========================================================================== */
+.bz-collage.bz-collage--stage { width: min(1000px, 100%); max-width: 1000px; aspect-ratio: 1 / 0.8; margin-top: clamp(40px, 5vw, 64px); }
+.bz-collage--stage .bz-blob-card--main { width: 36%; left: 32%; top: 26%; }
+.bz-collage--stage .bz-blob-card--sheldon { width: 16%; left: 42%; top: -5%; }
+.bz-collage--stage .bz-still-badge--menu { left: 1%; top: 0; width: 27%; }
+.bz-collage--stage .bz-blob-card--top-right { width: 22%; right: 1%; top: 1%; }
+.bz-collage--stage .bz-blob-card--bot-left { width: 19%; left: 1%; bottom: 12%; }
+.bz-collage--stage .bz-blob-card--bot-right { width: 18%; right: 1%; bottom: 14%; }
+.bz-collage--stage .bz-still-badge--bottom { left: 33%; width: 34%; bottom: -3%; }
+@media (max-width: 640px) {
+  .bz-collage.bz-collage--stage { aspect-ratio: 1 / 1.14; margin-top: 22px; }
+  .bz-collage--stage .bz-blob-card--main { width: 38%; left: 31%; top: 26%; }
+  .bz-collage--stage .bz-blob-card--sheldon { width: 20%; left: 40%; top: -2%; }
+  .bz-collage--stage .bz-still-badge--menu { left: 0; top: 0; width: 33%; }
+  .bz-collage--stage .bz-blob-card--top-right { width: 26%; right: 0; top: 2%; }
+  .bz-collage--stage .bz-blob-card--bot-left { width: 23%; left: 0; bottom: 14%; }
+  .bz-collage--stage .bz-blob-card--bot-right { width: 22%; right: 0; bottom: 16%; }
+  .bz-collage--stage .bz-still-badge--bottom { left: 29%; width: 42%; bottom: -4%; }
 }
