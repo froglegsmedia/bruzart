@@ -1619,3 +1619,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #bz-gallery-grid .bz-card__meta { font-size: 0.62rem; }
   #gallery .bz-gallery__more { flex-direction: column; gap: 12px; }
 }
+
+/* ==========================================================================
+   Color system: neon lime = Shop buttons and shop links; warm orange = portfolio buttons and links
+   ========================================================================== */
+/* Shop: lime */
+.bz-shop-pill, .bz-shop-pill:hover, .bz-shop-pill:focus-visible { background: var(--bz-lime); color: #09040e; }
+.bz-hero-btn--secondary {
+  background: var(--bz-lime); color: #09040e; border-color: var(--bz-lime);
+  box-shadow: 0 8px 22px rgba(198, 244, 50, 0.22);
+}
+.bz-hero-btn--secondary:hover, .bz-hero-btn--secondary:focus-visible {
+  background: #d6ff5c; border-color: #d6ff5c; color: #09040e;
+}
+a.bz-btn[data-shop-link], #bz-lb-shop { --c: var(--bz-lime); background: var(--bz-lime); color: #09040e; }
+a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
+#bz-lb-shop:hover, #bz-lb-shop:focus-visible { background: #d6ff5c; }
+.bz-footer__col a[data-shop-link] { color: var(--bz-lime); }
+.bz-footer__col a[data-shop-link]:hover { color: #d6ff5c; }
+
+/* Portfolio: warm orange */
+.bz-nav a::after, .bz-hero__links a::after { background: var(--bz-orange); }
+.bz-hero__surprise-star { color: var(--bz-orange); }
+.bz-hero__surprise-text { text-decoration-color: rgba(251, 126, 8, 0.7); }
+.bz-hero__surprise:hover .bz-hero__surprise-text,
+.bz-hero__surprise:focus-visible .bz-hero__surprise-text { text-decoration-color: var(--bz-orange); }
+
+.bz-btn { --c: var(--bz-orange); }
+.bz-btn:hover, .bz-btn:focus-visible { background: #ff9426; }
+.bz-btn--violet { --c: var(--bz-orange); color: #120703; }
+.bz-btn--ghost { background: rgba(251, 126, 8, 0.10); color: #fff; border-color: rgba(251, 126, 8, 0.75); box-shadow: 4px 4px 0 rgba(251, 126, 8, 0.35); }
+.bz-btn--ghost:hover, .bz-btn--ghost:focus-visible { background: var(--bz-orange); color: #120703; border-color: #09040e; box-shadow: 8px 8px 0 var(--bz-purple); }
+.bz-card__cta { color: var(--bz-orange); }
+
+#gallery .bz-filter { --a: var(--bz-orange); }
+#gallery .bz-tool-btn--lime { color: rgba(251, 126, 8, 0.9); }
+#gallery .bz-tool-btn--lime:hover, #gallery .bz-tool-btn--lime:focus-visible { color: #ff9426; border-bottom-color: var(--bz-orange); }
+#gallery .bz-gallery__more-btn { background: var(--bz-orange); color: #120703; }
+#gallery .bz-gallery__more-btn:hover, #gallery .bz-gallery__more-btn:focus-visible { background: #ff9426; }
+
+.bz-years__arrow--next { background: rgba(251, 126, 8, 0.94); color: #120703; border-color: rgba(251, 126, 8, 0.94); }
+.bz-footer__col a:hover { color: var(--bz-orange); }
+.bz-footer__col a[data-shop-link]:hover { color: #d6ff5c; }
