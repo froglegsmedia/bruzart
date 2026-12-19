@@ -1501,3 +1501,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bz-exhibits__ledger .bz-exhibit:nth-child(8) { border-top: 0; }
   .bz-exhibits__ledger .bz-exhibit:hover { padding-left: 2px; }
 }
+
+/* Ribbon thumbnails: one shared organic shape with the same crisp light outline on every cut */
+.bz-marquee__cut,
+.bz-marquee__cut[data-shape] {
+  clip-path: none;
+  border-radius: 66% 34% 58% 42% / 46% 62% 38% 54%;
+  border: 3px solid rgba(255, 250, 240, 0.95);
+  object-fit: cover;
+  object-position: center;
+  box-sizing: border-box;
+  transform: rotate(var(--t, 0deg));
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+  box-shadow: 0 0 10px rgba(255, 250, 240, 0.22);
+}
