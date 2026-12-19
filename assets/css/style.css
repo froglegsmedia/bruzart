@@ -2496,3 +2496,56 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 
 .bz-connect .bz-connect__link { white-space: nowrap; }
+
+/* ==========================================================================
+   t79u: compact ABOUT BRUZA top block + faces on one desktop screen
+   t80u: remove dark edge fades on the photo strip
+   ========================================================================== */
+#about { padding-top: clamp(36px, 4.5vw, 60px); padding-bottom: clamp(36px, 4.5vw, 60px); }
+.bz-about__top {
+  grid-template-columns: auto auto; justify-content: center;
+  gap: clamp(24px, 4vw, 56px); align-items: center;
+}
+.bz-about__portrait--card { width: 230px; max-width: 230px; }
+.bz-about__frame { aspect-ratio: 4 / 5; border-width: 2px; border-radius: 18px 24px 18px 22px / 22px 18px 24px 18px; box-shadow: 7px 7px 0 var(--bz-purple), 0 0 28px rgba(166, 54, 232, 0.26), 0 14px 30px rgba(0,0,0,0.45); }
+.bz-about__frame img { object-fit: cover; object-position: 50% 12%; }
+.bz-about__portrait--card .bz-about__portrait-cap { right: 10px; bottom: 10px; font-size: 0.78rem; padding: 4px 10px; }
+.bz-about__quote-cue { width: 32px; height: 30px; font-size: 1.45rem; padding-top: 9px; left: 10px; top: 10px; }
+.bz-about__story .bz-heading { margin: 0 0 18px; font-size: clamp(2rem, 3.6vw, 3rem); }
+.bz-about__timeline { margin-top: clamp(26px, 3.2vw, 40px); }
+.bz-faces__track::before { top: 48px; }
+.bz-faces__ring { width: 86px; height: 86px; }
+.bz-faces__btn { gap: 10px; }
+.bz-years__viewport::before, .bz-years__viewport::after { display: none !important; content: none !important; }
+@media (max-width: 880px) {
+  .bz-about__top { grid-template-columns: 1fr; gap: 22px; }
+  .bz-about__portrait--card { width: 210px; max-width: 210px; }
+}
+@media (max-width: 760px) {
+  .bz-about__portrait--card { width: 190px; max-width: 190px; }
+  .bz-faces__ring { width: 82px; height: 82px; }
+}
+
+/* ==========================================================================
+   t81u: About = portrait left, READ SCOTT'S BIO + 3-face timeline right
+   ========================================================================== */
+.bz-about__top {
+  grid-template-columns: 240px minmax(0, 720px);
+  justify-content: center; gap: clamp(36px, 5vw, 80px); align-items: center;
+}
+.bz-about__portrait--card { width: 240px; max-width: 240px; justify-self: end; }
+.bz-about__story { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.bz-about__story .bz-about__bio-cta { display: flex; justify-content: center; margin: 0 0 22px; }
+.bz-about__story .bz-about__timeline { margin-top: 0; width: 100%; }
+.bz-about__story .bz-faces { max-width: 720px; }
+@media (min-width: 881px) {
+  /* headroom so an open speech bubble sits inside the section, clear of the photo */
+  .bz-about__story { padding-top: 118px; }
+}
+@media (max-width: 880px) {
+  .bz-about__top { grid-template-columns: 1fr; gap: 24px; }
+  .bz-about__portrait--card { width: 210px; max-width: 210px; justify-self: center; }
+  .bz-about__story { padding-top: 0; }
+}
+.bz-about__story .bz-about__timeline { margin-bottom: 22px; }
+.bz-about__story .bz-about__bio-cta { margin: 0; }

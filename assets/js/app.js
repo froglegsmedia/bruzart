@@ -889,7 +889,15 @@
       const gap = 16;
       let top = faceTop - bh - gap;
       // keep bubble on screen vertically if near top
-      if (window.scrollY + wr.top + top < window.scrollY + 70) {
+      // On stacked mobile layout, the portrait sits above the first face: open its bubble below it
+      var stacked = window.matchMedia('(max-width: 880px)').matches;
+      var portrait = document.querySelector('.bz-about__frame');
+      var hitsPortrait = false;
+      if (stacked && portrait && open === 0) {
+        var pr = portrait.getBoundingClientRect();
+        hitsPortrait = (wr.top + top) < pr.bottom + 8;
+      }
+      if (window.scrollY + wr.top + top < window.scrollY + 70 || hitsPortrait) {
         bubble.classList.add('is-below');
         top = faceBottom + gap + 30;
       }
