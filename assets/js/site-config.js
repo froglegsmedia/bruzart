@@ -14,7 +14,7 @@ window.BRUZART_CONFIG = {
     photography: "/collections/prints",
     more: "/collections/more"
   },
-  CONTACT_EMAIL: "info@bruza-art.com",
+  CONTACT_EMAIL: "info@bruzart.com",
   INSTAGRAM_HANDLE: "@bruza_art",
   INSTAGRAM_URL: "https://www.instagram.com/bruza_art/"
 };

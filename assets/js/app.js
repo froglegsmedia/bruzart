@@ -6,7 +6,7 @@
   var cfg = window.BRUZART_CONFIG || {
     STORE_URL: "https://2zwzfw-zs.myshopify.com",
     SHOP_COLLECTIONS: {},
-    CONTACT_EMAIL: "info@bruza-art.com",
+    CONTACT_EMAIL: "info@bruzart.com",
     INSTAGRAM_URL: "https://www.instagram.com/bruza_art/"
   };
   var artworks = Array.isArray(window.BRUZART_ARTWORKS) ? window.BRUZART_ARTWORKS.slice() : [];
