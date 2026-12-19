@@ -1396,6 +1396,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-filters__row--sub .bz-filter--sub.is-active { background: var(--a); }
 
 /* Keep the outer Polaroids fully inside the frame */
+/* Scott Bruza signature logo replaces the BruzArt logo in header and hero */
+.bz-brand img { height: 40px; width: auto; filter: drop-shadow(0 1px 6px rgba(10, 2, 20, 0.45)); }
+.bz-hero__mark { width: min(440px, 92%); }
+.bz-hero__logo-img { background: transparent; }
+@media (max-width: 640px) {
+  .bz-brand img { height: 32px; }
+  .bz-hero__mark { width: min(290px, 80vw); }
+}
+
 @media (max-width: 640px) { .bz-polaroids { padding-left: 10px; padding-right: 10px; } }
 
 /* About Scott: bio milestones as a visual timeline */
