@@ -1153,3 +1153,107 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 340px) {
   .bz-card__badge { font-size: 0.46rem; letter-spacing: 0.01em; padding: 3px 6px; }
 }
+
+/* ==========================================================================
+   ABOUT SCOTT: NOHO 2022 PORTRAIT + SCOTT THROUGH THE YEARS
+   ========================================================================== */
+.bz-about__portrait { margin: 0; position: relative; }
+.bz-about__portrait-btn {
+  display: block; width: 100%; padding: 0; cursor: zoom-in; background: #0d0714;
+  aspect-ratio: 4 / 4.6;
+}
+.bz-about__portrait-btn img { object-position: 50% 18%; transition: transform 0.6s var(--bz-ease); }
+.bz-about__portrait-btn:hover img { transform: scale(1.03); }
+.bz-about__portrait-btn:focus-visible { outline: 3px solid var(--bz-yellow, #c6f432); outline-offset: 4px; }
+.bz-about__portrait-cap {
+  position: absolute; right: 18px; bottom: 14px; z-index: 2;
+  padding: 5px 14px; border-radius: 999px;
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1;
+  color: #1a0f2e; background: rgba(198, 244, 50, 0.94);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.bz-years { margin-top: clamp(40px, 6vw, 72px); }
+.bz-years__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 18px; }
+.bz-years__head .bz-eyebrow { margin-bottom: 0; flex-basis: 100%; }
+.bz-years__title {
+  margin: 0; font-family: "Caveat", cursive; font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem); line-height: 1; color: #fff;
+  transform: rotate(-1.5deg); transform-origin: left center;
+}
+.bz-years__hint { margin: 0; font-size: 0.86rem; color: rgba(244, 236, 255, 0.62); }
+.bz-years__strip {
+  list-style: none; margin: 0; padding: 6px 4px 18px;
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  scrollbar-color: rgba(192, 123, 255, 0.55) transparent;
+}
+.bz-years__item { flex: 0 0 auto; scroll-snap-align: start; }
+.bz-years__item:nth-child(odd) { transform: rotate(-1.2deg); }
+.bz-years__item:nth-child(even) { transform: rotate(1.2deg); }
+.bz-years__btn {
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  padding: 10px 10px 12px; cursor: zoom-in; text-align: center;
+  background: #fbf7ef; color: #1a0f2e;
+  border: 0; border-radius: 6px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--bz-ease), box-shadow 0.3s var(--bz-ease);
+}
+.bz-years__btn:hover, .bz-years__btn:focus-visible { transform: translateY(-4px) rotate(0deg); box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55); }
+.bz-years__btn:focus-visible { outline: 3px solid var(--bz-yellow, #c6f432); outline-offset: 3px; }
+.bz-years__frame {
+  display: block; height: 230px; overflow: hidden; background: #1a0f2e;
+  border-radius: 3px;
+}
+.bz-years__frame img { display: block; height: 100%; width: auto; max-width: none; }
+.bz-years__cap {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.25rem; line-height: 1.1;
+  max-width: 260px;
+}
+
+.bz-photo-viewer {
+  position: fixed; inset: 0; z-index: 1200; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(6, 3, 10, 0.92); backdrop-filter: blur(10px);
+  padding: 56px 72px;
+}
+.bz-photo-viewer.is-open { display: flex; }
+.bz-photo-viewer__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.bz-photo-viewer__fig img {
+  display: block; max-width: min(92vw, 1100px); max-height: 78vh; width: auto; height: auto;
+  border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.bz-photo-viewer__fig figcaption {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; color: #fff;
+}
+.bz-photo-viewer__close {
+  position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08);
+  color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.bz-photo-viewer__nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08);
+  color: #fff; font-size: 2rem; line-height: 1; cursor: pointer;
+}
+.bz-photo-viewer__nav--prev { left: 14px; }
+.bz-photo-viewer__nav--next { right: 14px; }
+.bz-photo-viewer button:hover { background: rgba(255, 255, 255, 0.18); }
+
+@media (max-width: 880px) {
+  .bz-about__portrait { max-width: 420px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 640px) {
+  .bz-years__strip {
+    gap: 14px; margin-inline: -14px; padding-inline: 14px;
+  }
+  .bz-years__frame { height: 190px; }
+  .bz-years__cap { font-size: 1.12rem; max-width: 210px; }
+  .bz-photo-viewer { padding: 60px 12px 24px; }
+  .bz-photo-viewer__fig img { max-width: 94vw; max-height: 72vh; }
+  .bz-photo-viewer__nav { top: auto; bottom: 16px; transform: none; }
+  .bz-photo-viewer__nav--prev { left: 24px; }
+  .bz-photo-viewer__nav--next { right: 24px; }
+}

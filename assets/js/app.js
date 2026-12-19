@@ -348,6 +348,67 @@
 
   hydrateShopLinks();
   initCosmos();
+
+  function initScottPhotos() {
+    var viewer = document.getElementById("bz-photo-viewer");
+    if (!viewer) return;
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-scott-photo]"));
+    if (!triggers.length) return;
+    // Unique photos in page order (the NOHO 2022 portrait also appears in the strip)
+    var photos = [];
+    triggers.forEach(function (el) {
+      var src = el.getAttribute("data-scott-photo");
+      if (!photos.some(function (p) { return p.src === src; })) {
+        var img = el.querySelector("img");
+        photos.push({ src: src, caption: el.getAttribute("data-scott-caption") || "", alt: img ? img.alt : "" });
+      }
+    });
+    var imgEl = document.getElementById("bz-pv-img");
+    var capEl = document.getElementById("bz-pv-cap");
+    var idx = 0;
+    var lastTrigger = null;
+    function show(i) {
+      idx = (i + photos.length) % photos.length;
+      imgEl.src = photos[idx].src;
+      imgEl.alt = photos[idx].alt;
+      capEl.textContent = photos[idx].caption;
+    }
+    function open(el) {
+      lastTrigger = el;
+      var src = el.getAttribute("data-scott-photo");
+      show(photos.findIndex(function (p) { return p.src === src; }));
+      viewer.classList.add("is-open");
+      viewer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("bz-pv-close").focus();
+    }
+    function close() {
+      viewer.classList.remove("is-open");
+      viewer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTrigger) lastTrigger.focus();
+    }
+    triggers.forEach(function (el) { el.addEventListener("click", function () { open(el); }); });
+    document.getElementById("bz-pv-close").addEventListener("click", close);
+    document.getElementById("bz-pv-prev").addEventListener("click", function () { show(idx - 1); });
+    document.getElementById("bz-pv-next").addEventListener("click", function () { show(idx + 1); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!viewer.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "ArrowRight") show(idx + 1);
+    });
+    var tx = 0;
+    viewer.addEventListener("touchstart", function (e) { if (e.touches.length) tx = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener("touchend", function (e) {
+      if (!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 48) show(dx > 0 ? idx - 1 : idx + 1);
+    }, { passive: true });
+  }
+
+  initScottPhotos();
   initPolaroids();
   initReveal();
   initMobileNav();
