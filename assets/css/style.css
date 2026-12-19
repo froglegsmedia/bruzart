@@ -1826,3 +1826,26 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   #exhibits .bz-exhibit__venue { font-size: 0.95rem; }
   #exhibits .bz-exhibit__city { font-size: 0.82rem; }
 }
+
+/* ==========================================================================
+   Hero "Human Generated Art." now uses the bold display heading style of the section titles
+   ========================================================================== */
+.bz-hero__h1.bz-note {
+  font-family: var(--font-display); font-weight: 400;
+  text-transform: uppercase; letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 0.98;
+  transform: none; margin: 10px 0 18px;
+}
+.bz-note__text { color: #fff; text-shadow: none; }
+.bz-note__art { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; padding-right: 0; }
+@media (max-width: 880px) {
+  .bz-hero__h1.bz-note { font-size: clamp(1.7rem, 7vw, 2.3rem); margin: 8px 0 16px; }
+}
+
+/* Keep the display heading clear of the hero Polaroids */
+.bz-hero__h1.bz-note { font-size: clamp(1.6rem, 2.45vw, 2.25rem); }
+@media (max-width: 880px) {
+  .bz-hero__h1.bz-note { font-size: clamp(1.5rem, 6.2vw, 2.1rem); }
+}
+/* Years strip: heading and helper text removed, arrows sit neatly above the photos */
+.bz-years__head { justify-content: flex-end; align-items: center; margin-bottom: 14px; }
