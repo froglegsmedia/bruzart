@@ -1304,12 +1304,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-note__underline { bottom: -0.3em; height: 0.24em; }
 
 /* Bigger, more randomly scattered hero Polaroids */
-.bz-polaroids { min-height: 420px; padding: 46px 10px 30px; }
+.bz-polaroids { min-height: 420px; padding: 46px 64px 30px 10px; }
 .bz-polaroid { width: 262px; margin: 0 -14px; }
 .bz-polaroid__shot img { height: 214px; }
-.bz-polaroid--1 { --tilt: -9deg; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 26px), 0) rotate(var(--tilt)) scale(var(--sc)); }
-.bz-polaroid--2 { --tilt: 4deg; margin-top: 0; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 30px), 0) rotate(var(--tilt)) scale(var(--sc)); }
-.bz-polaroid--3 { --tilt: 11deg; transform: translate3d(calc(var(--px) * 1px + 6px), calc(var(--py) * 1px - 8px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+.bz-polaroid--1 { --tilt: -9deg; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 24px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+.bz-polaroid--2 { --tilt: 4deg; margin-top: 0; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 28px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+.bz-polaroid--3 { --tilt: 11deg; transform: translate3d(calc(var(--px) * 1px + 6px), calc(var(--py) * 1px + 16px), 0) rotate(var(--tilt)) scale(var(--sc)); }
 
 @media (max-width: 1180px) and (min-width: 881px) {
   .bz-polaroid { width: 222px; margin: 0 -12px; }
@@ -1326,8 +1326,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bz-polaroids { min-height: 250px; padding: 24px 2px 18px; }
   .bz-polaroid { width: 36%; margin: 0 -7px; }
   .bz-polaroid__shot img { height: 104px; }
-  .bz-polaroid--1 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 14px), 0) rotate(var(--tilt)) scale(var(--sc)); }
-  .bz-polaroid--2 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 18px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+  .bz-polaroid--1 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 14px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+  .bz-polaroid--2 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 16px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+  .bz-polaroid--3 { transform: translate3d(calc(var(--px) * 1px + 6px), calc(var(--py) * 1px + 10px), 0) rotate(var(--tilt)) scale(var(--sc)); }
   .bz-card__badge { border-radius: 10px 14px 11px 13px / 9px 11px 10px 12px; padding: 4px 9px; }
   .bz-card__credit { border-radius: 10px 13px 10px 14px / 9px 11px 10px 12px; }
   .bz-filter { padding: 9px 16px; }
@@ -1385,3 +1386,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-filters__row--sub { padding-left: 4px; }
 .bz-filters__row--sub .bz-filter--sub { background: rgba(18, 11, 28, 0.55); }
 .bz-filters__row--sub .bz-filter--sub.is-active { background: var(--a); }
+
+/* Scott Bruza signature logo replaces the BruzArt logo in header and hero */
+.bz-brand img { height: 40px; width: auto; filter: drop-shadow(0 1px 6px rgba(10, 2, 20, 0.45)); }
+.bz-hero__mark { width: min(440px, 92%); }
+.bz-hero__logo-img { background: transparent; }
+@media (max-width: 640px) {
+  .bz-brand img { height: 32px; }
+  .bz-hero__mark { width: min(290px, 80vw); }
+}
+
+/* Keep the outer Polaroids fully inside the frame */
+@media (max-width: 640px) { .bz-polaroids { padding-left: 10px; padding-right: 10px; } }
