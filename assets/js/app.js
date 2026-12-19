@@ -148,6 +148,9 @@
   var currentList = artworks.slice();
   var lightboxIndex = 0;
   var lastTrigger = null;
+  // The lightbox pages through its own list, scoped to one category,
+  // so Prev/Next never wander across all works.
+  var lightboxList = [];
 
   var gridEl = document.getElementById("bz-gallery-grid");
   var filterBtns = document.querySelectorAll(".bz-filter");
@@ -293,7 +296,7 @@
           '<p class="bz-card__meta">' + [item.categoryLabel, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
         '</div>';
       btn.addEventListener("click", function () {
-        openLightbox(pageStart + idx, btn);
+        openFromGallery(item, btn);
       });
       frag.appendChild(btn);
     });
@@ -347,10 +350,37 @@
     renderGallery(copy);
   }
 
+  function isTvArt(item) {
+    return item.category === "tv-art" || item.tvArt === true;
+  }
+
+  // A piece's own category: FRIENDS / TV Art pieces group together,
+  // everything else groups by Paintings, Drawings, Sculpture or Photography.
+  function categoryListFor(item) {
+    if (isTvArt(item)) return artworks.filter(isTvArt);
+    var g = item.group || item.category;
+    return artworks.filter(function (a) { return (a.group || a.category) === g; });
+  }
+
+  function openScoped(list, item, triggerEl) {
+    var idx = list.findIndex(function (a) { return a.id === item.id; });
+    if (idx === -1) { list = categoryListFor(item); idx = list.findIndex(function (a) { return a.id === item.id; }); }
+    if (idx === -1) { list = [item]; idx = 0; }
+    lightboxList = list.slice();
+    openLightbox(idx, triggerEl);
+  }
+
+  // Gallery card: a specific tab or sub-filter scopes to that list (keeping any
+  // Studio Shuffle order); All Works scopes to the clicked piece's category.
+  function openFromGallery(item, triggerEl) {
+    if (activeCategory !== "all") openScoped(currentList, item, triggerEl);
+    else openScoped(categoryListFor(item), item, triggerEl);
+  }
+
   function renderLightboxItem(index) {
-    if (!currentList.length) return;
-    lightboxIndex = (index + currentList.length) % currentList.length;
-    var item = currentList[lightboxIndex];
+    if (!lightboxList.length) return;
+    lightboxIndex = (index + lightboxList.length) % lightboxList.length;
+    var item = lightboxList[lightboxIndex];
     lbImg.src = item.image;
     lbImg.alt = item.title + " by Scott Bruza, " + item.medium;
     lbBadge.textContent = item.categoryLabel;
@@ -358,7 +388,7 @@
     lbMeta.textContent = (item.year ? item.year + " · " : "") + item.medium + (item.credit ? " · " + item.credit : "");
     lbStory.textContent = item.story;
     lbShop.href = shopUrlFor(item.category);
-    lbCounter.textContent = (lightboxIndex + 1) + " / " + currentList.length;
+    lbCounter.textContent = (lightboxIndex + 1) + " / " + lightboxList.length;
   }
 
   function openLightbox(index, triggerEl) {
@@ -372,22 +402,21 @@
     if (closeBtn) closeBtn.focus();
   }
 
+  // Hero Polaroids and any other artwork trigger: scope to the piece's category
   function openArtworkById(id, triggerEl) {
-    var idx = currentList.findIndex(function (a) { return a.id === id; });
-    if (idx === -1) {
-      applyFilter("all");
-      idx = currentList.findIndex(function (a) { return a.id === id; });
-    }
-    if (idx !== -1) openLightbox(idx, triggerEl);
+    var item = artworks.find(function (a) { return a.id === id; });
+    if (item) openScoped(categoryListFor(item), item, triggerEl);
   }
 
+  // Surprise me: pick any work, then scope Prev/Next to that work's category
   function openRandomArtwork(triggerEl) {
-    if (!currentList.length) applyFilter("all");
-    var idx = Math.floor(Math.random() * currentList.length);
-    if (currentList.length > 1 && idx === lightboxIndex && lbEl.classList.contains("is-open")) {
-      idx = (idx + 1) % currentList.length;
+    if (!artworks.length) return;
+    var current = lbEl && lbEl.classList.contains("is-open") ? lightboxList[lightboxIndex] : null;
+    var item = artworks[Math.floor(Math.random() * artworks.length)];
+    if (current && artworks.length > 1 && item.id === current.id) {
+      item = artworks[(artworks.indexOf(item) + 1) % artworks.length];
     }
-    openLightbox(idx, triggerEl);
+    openScoped(categoryListFor(item), item, triggerEl);
   }
 
   function closeLightbox() {
