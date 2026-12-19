@@ -1112,7 +1112,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #bz-gallery-grid .bz-card:nth-child(4n+2) { border-radius: 16px 34px 18px 30px; }
 #bz-gallery-grid .bz-card:nth-child(4n+3) { border-radius: 30px 20px 16px 34px; }
 #bz-gallery-grid .bz-card:nth-child(4n+4) { border-radius: 18px 28px 36px 16px; }
-.bz-card__badge { border-radius: 40% 60% 55% 45% / 60% 45% 55% 40%; padding: 4px 12px; }
+.bz-card__badge { border-radius: 999px; padding: 5px 13px; line-height: 1.35; white-space: nowrap; max-width: calc(100% - 20px); }
 .bz-filter { border-radius: 46% 54% 50% 50% / 60% 55% 45% 40%; }
 
 @media (max-width: 880px) {
@@ -1141,10 +1141,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute; right: 10px; bottom: 10px; z-index: 2;
   padding: 4px 11px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
   color: #1a0f2e; background: rgba(198, 244, 50, 0.92);
-  border-radius: 60% 40% 64% 36% / 62% 56% 44% 38%;
+  border-radius: 999px; line-height: 1.35; white-space: nowrap;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
 @media (max-width: 640px) {
+  /* Narrow 2-column cards: shrink the badge so the longest label fits on one line */
+  .bz-card__badge { font-size: 0.5rem; letter-spacing: 0.02em; padding: 4px 7px; left: 6px; top: 6px; max-width: calc(100% - 12px); }
   .bz-card__credit { font-size: 0.6rem; padding: 3px 9px; right: 7px; bottom: 7px; white-space: nowrap; border-radius: 999px; }
+}
+@media (max-width: 340px) {
+  .bz-card__badge { font-size: 0.46rem; letter-spacing: 0.01em; padding: 3px 6px; }
 }
