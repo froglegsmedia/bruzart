@@ -1663,7 +1663,6 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-btn,
 .bz-btn--ghost,
 .bz-btn--violet {
-  border-radius: 999px !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1752,3 +1751,30 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   box-shadow: 8px 8px 0 var(--bz-purple);
 }
 .bz-btn--violet { background: var(--bz-orange); color: #120703; }
+
+/* ==========================================================================
+   Irregular organic button shapes are back (Tyler), keeping centered text and solid lime/orange colors
+   ========================================================================== */
+.bz-hero-btn--primary { border-radius: 52% 48% 58% 42% / 70% 62% 38% 30%; }
+.bz-hero-btn--secondary { border-radius: 38% 62% 34% 66% / 34% 46% 54% 66%; }
+.bz-shop-pill { border-radius: 60% 40% 64% 36% / 62% 56% 44% 38%; }
+.bz-btn, .bz-btn--ghost, .bz-btn--violet { border-radius: 46% 54% 50% 50% / 64% 56% 44% 36%; }
+
+/* FRIENDS & TV collage: spread the outer pieces apart around the center Coffee Cup circle */
+.bz-collage { aspect-ratio: 1 / 1.1; max-width: 620px; }
+.bz-blob-card--main { width: 52%; left: 24%; top: 23%; }
+.bz-blob-card--top-right { width: 29%; right: 0; top: 0; }
+.bz-blob-card--bot-left { width: 26%; left: 0; bottom: 17%; }
+.bz-blob-card--bot-right { width: 25%; right: 0; bottom: 11%; }
+.bz-still-badge { left: -1%; top: 0; width: 37%; }
+.bz-still-badge--bottom { left: 29%; top: auto; bottom: -1%; width: 44%; }
+.bz-still-badge span { white-space: nowrap; }
+@media (max-width: 640px) {
+  .bz-collage { aspect-ratio: 1 / 1.2; margin-bottom: 10px; }
+  .bz-blob-card--main { width: 50%; left: 25%; top: 24%; }
+  .bz-blob-card--bot-left { bottom: 20%; }
+  .bz-blob-card--bot-right { bottom: 16%; }
+  .bz-still-badge--bottom { bottom: -2%; }
+  .bz-still-badge span { font-size: 0.5rem; padding: 3px 6px; letter-spacing: 0.02em; }
+  .bz-still-badge--bottom { left: 28%; width: 46%; }
+}
