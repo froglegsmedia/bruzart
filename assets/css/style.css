@@ -2494,3 +2494,5 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-connect__row { padding: 20px 12px; }
   .bz-connect__row + .bz-connect__row { border-left: 0; border-top: 1px solid rgba(255,255,255,0.1); }
 }
+
+.bz-connect .bz-connect__link { white-space: nowrap; }
