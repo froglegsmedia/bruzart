@@ -2652,3 +2652,53 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-collage--stage .bz-blob-card--bot-right { width: 22%; right: 0; bottom: 16%; }
   .bz-collage--stage .bz-still-badge--bottom { left: 29%; width: 42%; bottom: -4%; }
 }
+
+
+/* ==========================================================================
+   FRIENDS & TV ART: simple clean gallery grid of all 7 pieces (Tyler)
+   ========================================================================== */
+.bz-tv-grid {
+  --tv-gap: clamp(14px, 1.8vw, 24px);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--tv-gap);
+  width: min(1120px, 100%); margin: clamp(8px, 1.5vw, 18px) auto 0;
+}
+.bz-tv-card {
+  flex: 0 0 calc((100% - 3 * var(--tv-gap)) / 4);
+  display: flex; flex-direction: column; gap: 12px;
+  margin: 0; padding: 10px 10px 14px;
+  background: rgba(18, 12, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #f4f0fa; font: inherit; text-align: center; cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s var(--bz-ease), box-shadow 0.3s var(--bz-ease), border-color 0.3s var(--bz-ease);
+}
+.bz-tv-card__shot {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: 9px; background: rgba(6, 4, 12, 0.7);
+}
+.bz-tv-card__shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bz-tv-card--still .bz-tv-card__shot img { width: auto; height: 100%; max-width: 100%; border-radius: 6px; }
+.bz-tv-card__label {
+  display: block; padding: 0 4px;
+  font-family: var(--font-body); font-weight: 600; font-size: clamp(0.86rem, 1.05vw, 1rem);
+  line-height: 1.3; letter-spacing: 0.01em; color: #f4f0fa;
+}
+.bz-tv-card:hover, .bz-tv-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(251, 126, 8, 0.65);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 126, 8, 0.35), 0 0 26px rgba(251, 126, 8, 0.22);
+}
+.bz-tv-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bz-tv-card { transition: none; } .bz-tv-card:hover { transform: none; } }
+@media (max-width: 980px) {
+  .bz-tv-card { flex-basis: calc((100% - 2 * var(--tv-gap)) / 3); }
+}
+@media (max-width: 640px) {
+  .bz-tv-grid { --tv-gap: 12px; }
+  .bz-tv-card { flex-basis: calc((100% - var(--tv-gap)) / 2); padding: 7px 7px 11px; gap: 9px; border-radius: 12px; }
+  .bz-tv-card__label { font-size: 0.82rem; }
+  .bz-tv-card:last-child { flex-basis: calc((100% - var(--tv-gap)) / 2); }
+}
