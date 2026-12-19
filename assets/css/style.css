@@ -2033,3 +2033,16 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .bz-signup__polaroid, .bz-signup__btn { transition: none; }
 }
+
+/* FRIENDS collage: add Two Lines (Young Sheldon) at top center */
+.bz-collage--stage .bz-blob-card--sheldon {
+  width: 21%; aspect-ratio: 1; left: 44%; top: -7%; z-index: 4;
+  border-radius: 22% 28% 24% 26% / 26% 22% 28% 24%;
+  box-shadow: 6px 6px 0 var(--bz-orange), 0 18px 36px rgba(0,0,0,0.52);
+}
+.bz-collage--stage .bz-blob-card--sheldon:hover, .bz-collage--stage .bz-blob-card--sheldon:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--bz-orange), 0 0 30px rgba(251, 126, 8, 0.7), 0 22px 40px rgba(0,0,0,0.55);
+}
+@media (max-width: 640px) {
+  .bz-collage--stage .bz-blob-card--sheldon { width: 22%; left: 42%; top: -3%; }
+}

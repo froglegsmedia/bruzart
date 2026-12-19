@@ -619,10 +619,16 @@
     if (!pieces.length) return;
     var STORIES = [
       {
-        title: "Central Perk Wall Icons", badge: "Seasons 1-6",
-        img: "assets/img/art-coffee-cup.webp",
-        alt: "Coffee Cup: Acrylic and red neon painting seen in Season 2 of FRIENDS",
-        text: "Circle of Friends (Pilot & Season 1, purple neon switched to red in Season 4), Coffee Cup (Season 2, originally painted aqua before going buttery gold just before filming), Downtown (Season 4), Peace (the yellow-neon \u201cfourth wall\u201d painting), and Noah\u2019s Trip (Season 6)."
+        title: "Coffee Cup", badge: "Season 2 \u00b7 Central Perk",
+        img: "assets/img/still-coffee-cup-rachel.webp",
+        alt: "Rachel at Central Perk on FRIENDS with Scott's Coffee Cup painting on the wall behind her",
+        text: "Seen inside Central Perk during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a \u201cLights on Broadway\u201d touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming."
+      },
+      {
+        title: "Circle of Friends", badge: "Pilot & Seasons 1 & 4",
+        img: "assets/img/still-circle-of-friends-rachel.webp",
+        alt: "Rachel at Central Perk on FRIENDS with Scott's Circle of Friends painting on the wall behind her",
+        text: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel\u2019s introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
       },
       {
         title: "The Central Perk Menu Board", badge: "Warner Bros. Museum",
@@ -640,7 +646,19 @@
         title: "Beyond Central Perk", badge: "1990-2020",
         img: "assets/img/archive/fruit-toast-mixed-media.webp",
         alt: "Fruit Toast: neon toaster sculpture seen on FRIENDS",
-        text: "Scott\u2019s paintings, drawings, and neon sculptures (including Fruit Toast, Ross\u2019s apartment abstracts, and later Roll Up on CBS\u2019s The Neighborhood) have appeared in feature films and television shows for three decades."
+        text: "Fruit Toast, a 1950s toaster with neon by Scott, was seen in the Central Perk coffee house in Season 3. Scott\u2019s paintings, drawings, and neon sculptures (including Fruit Toast, Ross\u2019s apartment abstracts, and later Roll Up on CBS\u2019s The Neighborhood) have appeared in feature films and television shows for three decades."
+      },
+      {
+        title: "Two Lines", badge: "As Seen on Young Sheldon",
+        img: "assets/img/art-two-lines.webp",
+        alt: "Two Lines: acrylic and mixed media painting by Scott Bruza, featured on Young Sheldon",
+        text: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture, built to pull the viewer\u2019s eye past the frame and into six feet of kinetic rhythm. Two Lines was also featured on the TV show Young Sheldon."
+      },
+      {
+        title: "Central Perk Wall Icons", badge: "Seasons 1-6",
+        img: "assets/img/still-central-perk-couch.webp",
+        alt: "The Central Perk sign on the FRIENDS set, as seen in Central Perk",
+        text: "Long before streaming binges, millions of viewers around the world fell in love with Scott Bruza\u2019s bold neon paintings hanging behind the orange couch at Central Perk across Seasons 1 through 6 of Warner Bros.\u2019 Friends. Circle of Friends (Pilot & Season 1, purple neon switched to red in Season 4), Coffee Cup (Season 2, originally painted aqua before going buttery gold just before filming), Downtown (Season 4), Peace (the yellow-neon \u201cfourth wall\u201d painting), and Noah\u2019s Trip (Season 6)."
       }
     ];
     var img = document.getElementById("bz-story-img");
