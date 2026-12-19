@@ -582,6 +582,105 @@
 
   initScottPhotos();
   initYearsArrows();
+  // FRIENDS & TV Art story modal: each collage piece opens its matching story
+  function initStoryModal() {
+    var modal = document.getElementById("bz-story-modal");
+    if (!modal) return;
+    var pieces = document.querySelectorAll("#friends [data-story]");
+    if (!pieces.length) return;
+    var STORIES = [
+      {
+        title: "Central Perk Wall Icons", badge: "Seasons 1-6",
+        img: "assets/img/art-coffee-cup.webp",
+        alt: "Coffee Cup: Acrylic and red neon painting seen in Season 2 of FRIENDS",
+        text: "Circle of Friends (Pilot & Season 1, purple neon switched to red in Season 4), Coffee Cup (Season 2, originally painted aqua before going buttery gold just before filming), Downtown (Season 4), Peace (the yellow-neon \u201cfourth wall\u201d painting), and Noah\u2019s Trip (Season 6)."
+      },
+      {
+        title: "The Central Perk Menu Board", badge: "Warner Bros. Museum",
+        img: "assets/img/archive/central-perk-menu-board.webp",
+        alt: "The Central Perk chalkboard menu board from FRIENDS",
+        text: "Scott designed the famous Central Perk chalkboard and wrote the text for the fictitious coffee labels illustrated by Michael Bruza (with Gregg Bruza maintaining the chalk on set). The original board is preserved on display at the Warner Bros. Studio Museum."
+      },
+      {
+        title: "The Cast & Crew Set-Drawing Quartet", badge: "4 Gift Drawings",
+        img: "assets/img/art-coffee-house.webp",
+        alt: "Coffee House: overhead colored pencil drawing of Central Perk, first of the cast and crew gift drawings",
+        text: "Over four consecutive seasons, Scott created intricate bird\u2019s-eye drawings of Coffee House, Monica & Rachel\u2019s Apt., Joey & Chandler\u2019s Apt., and NY Street exclusively as gifts for the cast and crew, filled with Easter eggs and inside jokes."
+      },
+      {
+        title: "Beyond Central Perk", badge: "1990-2020",
+        img: "assets/img/archive/fruit-toast-mixed-media.webp",
+        alt: "Fruit Toast: neon toaster sculpture seen on FRIENDS",
+        text: "Scott\u2019s paintings, drawings, and neon sculptures (including Fruit Toast, Ross\u2019s apartment abstracts, and later Roll Up on CBS\u2019s The Neighborhood) have appeared in feature films and television shows for three decades."
+      }
+    ];
+    var img = document.getElementById("bz-story-img");
+    var badge = document.getElementById("bz-story-badge");
+    var title = document.getElementById("bz-story-title");
+    var text = document.getElementById("bz-story-text");
+    var counter = document.getElementById("bz-story-counter");
+    var closeBtn = document.getElementById("bz-story-close");
+    var prevBtn = document.getElementById("bz-story-prev");
+    var nextBtn = document.getElementById("bz-story-next");
+    var idx = 0;
+    var lastTrigger = null;
+
+    function render(i) {
+      idx = (i + STORIES.length) % STORIES.length;
+      var st = STORIES[idx];
+      img.src = st.img; img.alt = st.alt;
+      badge.textContent = st.badge;
+      title.textContent = st.title;
+      text.textContent = st.text;
+      counter.textContent = (idx + 1) + " / " + STORIES.length;
+    }
+    function open(i, trigger) {
+      lastTrigger = trigger || document.activeElement;
+      render(i);
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+    function close() {
+      if (!modal.classList.contains("is-open")) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    }
+    pieces.forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        open(parseInt(el.getAttribute("data-story"), 10) || 0, el);
+      });
+    });
+    prevBtn.addEventListener("click", function () { render(idx - 1); });
+    nextBtn.addEventListener("click", function () { render(idx + 1); });
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") render(idx - 1);
+      else if (e.key === "ArrowRight") render(idx + 1);
+      else if (e.key === "Tab") {
+        var f = modal.querySelectorAll("button, a[href]");
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var tx = 0;
+    modal.addEventListener("touchstart", function (e) { if (e.touches && e.touches.length) tx = e.touches[0].clientX; }, { passive: true });
+    modal.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) render(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+  }
+
+  initStoryModal();
   initPolaroids();
   initReveal();
   initMobileNav();

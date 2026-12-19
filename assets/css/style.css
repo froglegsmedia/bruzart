@@ -1858,3 +1858,57 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 /* Years strip: heading and helper text removed, arrows sit neatly above the photos */
 .bz-years__head { justify-content: flex-end; align-items: center; margin-bottom: 14px; }
+
+/* FRIENDS & TV Art: centered collage stage, clickable pieces, story modal */
+.bz-friends { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bz-friends__title { text-align: center; margin: 0 0 clamp(18px, 3vw, 34px); }
+.bz-collage.bz-collage--stage {
+  width: min(780px, 100%); max-width: 780px; aspect-ratio: 1 / 0.86; margin: 0 auto;
+}
+.bz-collage--stage .bz-blob-card,
+.bz-collage--stage .bz-still-badge {
+  cursor: pointer;
+  transition: transform 0.35s var(--bz-ease), box-shadow 0.3s var(--bz-ease), filter 0.3s var(--bz-ease);
+}
+.bz-collage--stage .bz-blob-card:hover,
+.bz-collage--stage .bz-blob-card:focus-visible {
+  transform: translateY(-8px) scale(1.06);
+  z-index: 9 !important;
+  filter: brightness(1.06);
+}
+.bz-collage--stage .bz-blob-card--main:hover, .bz-collage--stage .bz-blob-card--main:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--bz-orange), 0 0 34px rgba(251, 126, 8, 0.75), 10px 14px 0 var(--bz-purple), 0 26px 48px rgba(0,0,0,0.55);
+}
+.bz-collage--stage .bz-blob-card--top-right:hover, .bz-collage--stage .bz-blob-card--top-right:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--bz-lime), 0 0 30px rgba(198, 244, 50, 0.7), 0 22px 40px rgba(0,0,0,0.55);
+}
+.bz-collage--stage .bz-blob-card--bot-left:hover, .bz-collage--stage .bz-blob-card--bot-left:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--bz-pink), 0 0 30px rgba(255, 79, 180, 0.7), 0 22px 40px rgba(0,0,0,0.55);
+}
+.bz-collage--stage .bz-blob-card--bot-right:hover, .bz-collage--stage .bz-blob-card--bot-right:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--bz-cyan), 0 0 30px rgba(60, 220, 255, 0.7), 0 22px 40px rgba(0,0,0,0.55);
+}
+.bz-collage--stage .bz-blob-card:focus-visible,
+.bz-collage--stage .bz-still-badge:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.bz-collage--stage .bz-still-badge:hover,
+.bz-collage--stage .bz-still-badge:focus-visible {
+  transform: translateY(-8px) rotate(-1deg) scale(1.06);
+  z-index: 10;
+  box-shadow: 0 0 0 4px var(--bz-lime), 0 0 30px rgba(198, 244, 50, 0.65), 0 20px 36px rgba(0,0,0,0.5);
+}
+.bz-collage--stage .bz-still-badge--bottom:hover,
+.bz-collage--stage .bz-still-badge--bottom:focus-visible {
+  transform: translateY(-8px) rotate(1deg) scale(1.06);
+  box-shadow: 0 0 0 4px var(--bz-yellow), 0 0 30px rgba(255, 214, 64, 0.65), 0 20px 36px rgba(0,0,0,0.5);
+}
+.bz-friends__actions { justify-content: center; margin-top: clamp(26px, 4vw, 44px); }
+.bz-story-modal__metarow { justify-content: flex-end; }
+.bz-story-modal .bz-lightbox__story { font-size: 1rem; line-height: 1.6; }
+@media (max-width: 640px) {
+  .bz-collage.bz-collage--stage { aspect-ratio: 1 / 1.12; width: 100%; }
+  .bz-friends__actions { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-collage--stage .bz-blob-card:hover, .bz-collage--stage .bz-blob-card:focus-visible,
+  .bz-collage--stage .bz-still-badge:hover, .bz-collage--stage .bz-still-badge:focus-visible { transform: none; }
+}
