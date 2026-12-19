@@ -14,7 +14,15 @@
   function shopUrlFor(category) {
     var base = String(cfg.STORE_URL || "https://2zwzfw-zs.myshopify.com").replace(/\/$/, "");
     if (!category || category === "root") return base;
-    var path = (cfg.SHOP_COLLECTIONS && cfg.SHOP_COLLECTIONS[category]) || "";
+    var SHOP_MAP = {
+      paintings: "originals", figurative: "originals", neon: "originals", abstract: "originals",
+      drawings: "prints", color: "prints", pencil: "prints", ink: "prints",
+      "drawing-studies": "prints", "drawing-early": "prints",
+      sculpture: "more", "mixed-media": "more", "sculpture-early": "more", "sculpture-studies": "more",
+      "tv-art": "friends"
+    };
+    var key = SHOP_MAP[category] || category;
+    var path = (cfg.SHOP_COLLECTIONS && cfg.SHOP_COLLECTIONS[key]) || "";
     return path ? base + path : base;
   }
 
@@ -152,39 +160,53 @@
   var lbShop = document.getElementById("bz-lb-shop");
   var lbCounter = document.getElementById("bz-lb-counter");
 
+  var GROUPS = { paintings: 1, drawings: 1, sculpture: 1 };
+  function matchesCat(item, cat) {
+    if (cat === "all") return true;
+    if (cat === "tv-art") return item.category === "tv-art" || item.tvArt === true;
+    if (GROUPS[cat]) return item.group === cat;
+    return item.category === cat;
+  }
+
   function updateCounts() {
-    var counts = { all: artworks.length, friends: 0, originals: 0, prints: 0, photography: 0 };
-    artworks.forEach(function (item) {
-      if (counts[item.category] !== undefined) counts[item.category]++;
-    });
     filterBtns.forEach(function (btn) {
       var cat = btn.getAttribute("data-cat");
       var badge = btn.querySelector(".bz-count");
-      if (badge && counts[cat] !== undefined) badge.textContent = String(counts[cat]);
+      if (badge) badge.textContent = String(artworks.filter(function (item) { return matchesCat(item, cat); }).length);
     });
   }
 
-  function renderGallery(list) {
+  // Progressive rendering: show a batch at a time so ~300 works stay fast
+  var PAGE_SIZE = 36;
+  var visibleCount = PAGE_SIZE;
+  var moreWrap = document.getElementById("bz-gallery-more-wrap");
+  var moreBtn = document.getElementById("bz-gallery-more");
+  var shownEl = document.getElementById("bz-gallery-shown");
+
+  function renderGallery(list, keepVisible) {
     if (!gridEl) return;
     currentList = list.slice();
+    if (!keepVisible) visibleCount = PAGE_SIZE;
+    var shown = currentList.slice(0, visibleCount);
     gridEl.innerHTML = "";
     var frag = document.createDocumentFragment();
-    currentList.forEach(function (item, idx) {
+    shown.forEach(function (item, idx) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "bz-card";
       btn.setAttribute("data-cat", item.category);
       btn.setAttribute("data-art-id", item.id);
       btn.setAttribute("aria-label", "Inspect " + item.title + ", " + item.categoryLabel);
+      var altBits = [item.medium, item.year].filter(Boolean).join(", ").replace(/"/g, "&quot;");
       btn.innerHTML =
         '<div class="bz-card__media">' +
-          '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza, ' + item.medium.replace(/"/g, "&quot;") + '" loading="lazy">' +
+          '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza' + (altBits ? ', ' + altBits : '') + '" loading="lazy" decoding="async">' +
           '<span class="bz-card__badge">' + item.categoryLabel + '</span>' +
           (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>' +
         '<div class="bz-card__body">' +
           '<h3 class="bz-card__title">' + item.title + '</h3>' +
-          '<p class="bz-card__meta">' + item.medium + '</p>' +
+          '<p class="bz-card__meta">' + [item.medium, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
           '<span class="bz-card__cta">Explore Story &rarr;</span>' +
         '</div>';
       btn.addEventListener("click", function () {
@@ -193,6 +215,18 @@
       frag.appendChild(btn);
     });
     gridEl.appendChild(frag);
+    var remaining = currentList.length - shown.length;
+    if (moreWrap) moreWrap.hidden = currentList.length <= PAGE_SIZE;
+    if (moreBtn) moreBtn.hidden = remaining <= 0;
+    if (shownEl) shownEl.textContent = "Showing " + shown.length + " of " + currentList.length + " works";
+  }
+
+  function showMore() {
+    var before = Math.min(visibleCount, currentList.length);
+    visibleCount += PAGE_SIZE;
+    renderGallery(currentList, true);
+    var cards = gridEl.querySelectorAll(".bz-card");
+    if (cards[before]) cards[before].focus({ preventScroll: true });
   }
 
   function applyFilter(cat) {
@@ -202,9 +236,7 @@
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    var filtered = activeCategory === "all"
-      ? artworks.slice()
-      : artworks.filter(function (item) { return item.category === activeCategory; });
+    var filtered = artworks.filter(function (item) { return matchesCat(item, activeCategory); });
     renderGallery(filtered);
   }
 
@@ -233,6 +265,12 @@
 
   function openLightbox(index, triggerEl) {
     if (!lbEl) return;
+    if (index >= visibleCount) {
+      visibleCount = Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE;
+      renderGallery(currentList, true);
+      var cards = gridEl.querySelectorAll(".bz-card");
+      if (cards[index]) triggerEl = cards[index];
+    }
     lastTrigger = triggerEl || document.activeElement;
     renderLightboxItem(index);
     lbEl.classList.add("is-open");
@@ -302,6 +340,7 @@
     // Shuffle & Surprise Me buttons
     var shuffleBtn = document.getElementById("bz-shuffle-btn");
     if (shuffleBtn) shuffleBtn.addEventListener("click", shuffleGallery);
+    if (moreBtn) moreBtn.addEventListener("click", showMore);
 
     document.querySelectorAll("[data-surprise-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () { openRandomArtwork(btn); });

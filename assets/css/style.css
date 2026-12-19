@@ -1257,3 +1257,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bz-photo-viewer__nav--prev { left: 24px; }
   .bz-photo-viewer__nav--next { right: 24px; }
 }
+
+/* ==========================================================================
+   Commit 2: scottbruza.com categories, Show More, organic tabs/badges,
+   smaller handwritten note, bigger playful hero Polaroids
+   ========================================================================== */
+.bz-filters { flex-direction: column; align-items: flex-start; gap: 12px; }
+.bz-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bz-filters__label {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1;
+  color: rgba(244, 236, 255, 0.72); min-width: 92px; transform: rotate(-2deg);
+}
+.bz-filter[data-cat="paintings"], .bz-filter[data-cat="figurative"], .bz-filter[data-cat="neon"], .bz-filter[data-cat="abstract"] { --a: var(--bz-lime); }
+.bz-filter[data-cat="drawings"], .bz-filter[data-cat="color"], .bz-filter[data-cat="pencil"], .bz-filter[data-cat="ink"], .bz-filter[data-cat="drawing-studies"], .bz-filter[data-cat="drawing-early"] { --a: var(--bz-pink); }
+.bz-filter[data-cat="sculpture"], .bz-filter[data-cat="mixed-media"], .bz-filter[data-cat="sculpture-early"], .bz-filter[data-cat="sculpture-studies"] { --a: var(--bz-orange); }
+.bz-filter[data-cat="tv-art"] { --a: var(--bz-orange); }
+
+/* Pixel-based uneven corners: hand-cut silhouette with a flat, roomy middle */
+.bz-filter {
+  border-radius: 18px 26px 20px 24px / 14px 18px 16px 20px;
+  padding: 10px 22px;
+}
+.bz-filter:nth-child(3n+1) { border-radius: 24px 18px 26px 20px / 18px 15px 20px 16px; }
+.bz-filter:nth-child(3n+2) { border-radius: 20px 27px 17px 25px / 15px 20px 14px 19px; }
+.bz-filter--sub { padding: 8px 18px; font-size: 0.7rem; }
+.bz-card__badge {
+  border-radius: 12px 18px 13px 17px / 11px 14px 12px 15px;
+  padding: 6px 15px; line-height: 1.35; white-space: nowrap; max-width: calc(100% - 20px);
+}
+.bz-card__credit {
+  border-radius: 13px 17px 12px 18px / 12px 14px 13px 15px;
+  padding: 5px 14px;
+}
+
+.bz-gallery__more {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  margin: 34px 0 8px;
+}
+.bz-gallery__more[hidden] { display: none; }
+.bz-gallery__shown { margin: 0; font-size: 0.86rem; color: rgba(244, 236, 255, 0.66); letter-spacing: 0.03em; }
+.bz-gallery__more-btn[hidden] { display: none; }
+#bz-gallery-grid .bz-card { content-visibility: auto; contain-intrinsic-size: 320px 420px; }
+
+/* Smaller handwritten "Human Generated Art." studio subtitle (~32% smaller) */
+.bz-hero__h1.bz-note { font-size: clamp(2.35rem, 3.8vw, 3.45rem); margin: 4px 0 20px; }
+.bz-note__underline { bottom: -0.3em; height: 0.24em; }
+
+/* Bigger, more randomly scattered hero Polaroids */
+.bz-polaroids { min-height: 420px; padding: 46px 10px 30px; }
+.bz-polaroid { width: 262px; margin: 0 -14px; }
+.bz-polaroid__shot img { height: 214px; }
+.bz-polaroid--1 { --tilt: -9deg; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 26px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+.bz-polaroid--2 { --tilt: 4deg; margin-top: 0; transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 30px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+.bz-polaroid--3 { --tilt: 11deg; transform: translate3d(calc(var(--px) * 1px + 6px), calc(var(--py) * 1px - 8px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+
+@media (max-width: 1180px) and (min-width: 881px) {
+  .bz-polaroid { width: 222px; margin: 0 -12px; }
+  .bz-polaroid__shot img { height: 180px; }
+}
+@media (max-width: 880px) {
+  .bz-polaroids { min-height: 330px; padding: 34px 4px 26px; }
+  .bz-polaroid { width: 36%; margin: 0 -8px; }
+  .bz-polaroid__shot img { height: 150px; }
+  .bz-filters__label { min-width: 0; flex-basis: 100%; }
+}
+@media (max-width: 640px) {
+  .bz-hero__h1.bz-note { font-size: clamp(2rem, 8.6vw, 2.5rem); }
+  .bz-polaroids { min-height: 250px; padding: 24px 2px 18px; }
+  .bz-polaroid { width: 36%; margin: 0 -7px; }
+  .bz-polaroid__shot img { height: 104px; }
+  .bz-polaroid--1 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px - 14px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+  .bz-polaroid--2 { transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px + 18px), 0) rotate(var(--tilt)) scale(var(--sc)); }
+  .bz-card__badge { border-radius: 10px 14px 11px 13px / 9px 11px 10px 12px; padding: 4px 9px; }
+  .bz-card__credit { border-radius: 10px 13px 10px 14px / 9px 11px 10px 12px; }
+  .bz-filter { padding: 9px 16px; }
+  .bz-filter--sub { padding: 7px 14px; }
+}
