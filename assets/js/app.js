@@ -771,6 +771,268 @@
   }
 
   initBioModal();
+
+  // About Bruza: interactive timeline with Scott's character face marker
+  function initTimelineFace() {
+    var root = document.getElementById("bz-timeline-x");
+    if (!root) return;
+    var track = root.querySelector(".bz-timeline");
+    var items = Array.prototype.slice.call(root.querySelectorAll(".bz-timeline__item"));
+    var btns = Array.prototype.slice.call(root.querySelectorAll(".bz-timeline__btn"));
+    var face = root.querySelector(".bz-timeline__face");
+    var spot = document.getElementById("bz-timeline-spot");
+    if (!track || !items.length || !face) return;
+    var spots = [
+      "Born &amp; raised in Michigan; attended Escola Graduada de S&atilde;o Paulo (1972) &amp; Cousino High School (1979).",
+      "Western Michigan University &amp; BFA in Sculpture at Grand Valley State University.",
+      "Los Angeles studio, solo &amp; group gallery shows, and 30+ years in film &amp; TV art."
+    ];
+    var colors = ["var(--bz-lime)", "var(--bz-pink)", "var(--bz-orange)"];
+    var current = 0;
+    var landTimer = null;
+
+    function place() {
+      var node = items[current].querySelector(".bz-timeline__node");
+      if (!node) return;
+      var tr = track.getBoundingClientRect();
+      var nr = node.getBoundingClientRect();
+      face.style.left = (nr.left + nr.width / 2 - tr.left) + "px";
+      face.style.top = (nr.top + nr.height / 2 - tr.top) + "px";
+    }
+    function select(i, animate) {
+      current = (i + items.length) % items.length;
+      items.forEach(function (it, k) {
+        it.classList.toggle("is-active", k === current);
+        var b = it.querySelector(".bz-timeline__btn");
+        if (b) b.setAttribute("aria-pressed", k === current ? "true" : "false");
+      });
+      face.style.setProperty("--fc", colors[current]);
+      place();
+      if (spot) {
+        var yr = items[current].querySelector(".bz-timeline__yr");
+        var apply = function () {
+          spot.innerHTML = "<strong>" + (yr ? yr.innerHTML : "") + "</strong> <span>" + spots[current] + "</span>";
+          spot.style.setProperty("--sc", colors[current]);
+          spot.classList.remove("is-swap");
+        };
+        if (animate) {
+          spot.classList.add("is-swap");
+          setTimeout(apply, 180);
+        } else apply();
+      }
+      if (animate) {
+        face.classList.remove("is-landed");
+        void face.offsetWidth;
+        clearTimeout(landTimer);
+        landTimer = setTimeout(function () { face.classList.add("is-landed"); }, 560);
+      }
+    }
+    btns.forEach(function (b, k) {
+      b.addEventListener("click", function () { select(k, true); });
+    });
+    track.addEventListener("keydown", function (e) {
+      var k = btns.indexOf(document.activeElement);
+      if (k < 0) return;
+      var n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (k + 1) % btns.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (k - 1 + btns.length) % btns.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = btns.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      btns[n].focus();
+      select(n, true);
+    });
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    select(0, false);
+    requestAnimationFrame(place);
+  }
+
+
+  // ---- ABOUT BRUZA: 3 clickable faces with speech bubbles ----
+  function initFaceBubbles() {
+    const wrap = document.getElementById('bz-faces');
+    const bubble = document.getElementById('bz-face-bubble');
+    if (!wrap || !bubble) return;
+    const btns = Array.from(wrap.querySelectorAll('.bz-faces__btn'));
+    const title = document.getElementById('bz-face-bubble-title');
+    const text = document.getElementById('bz-face-bubble-text');
+    const closeBtn = document.getElementById('bz-face-bubble-close');
+    const eras = [
+      { title: '1961 \u00b7 Detroit', text: 'Born & raised in Michigan; attended Escola Graduada de S\u00e3o Paulo (1972) & Cousino High School (1979).', color: 'var(--bz-lime)' },
+      { title: '1980-1986', text: 'Western Michigan University & BFA in Sculpture at Grand Valley State University.', color: 'var(--bz-pink)' },
+      { title: '1987-Present', text: 'Los Angeles studio, solo & group gallery shows, and 30+ years in film & TV art.', color: 'var(--bz-orange)' }
+    ];
+    let open = -1;
+
+    function place() {
+      if (open < 0) return;
+      const ring = btns[open].querySelector('.bz-faces__ring');
+      const wr = wrap.getBoundingClientRect();
+      const fr = ring.getBoundingClientRect();
+      const faceCx = fr.left + fr.width / 2 - wr.left;
+      const faceTop = fr.top - wr.top;
+      const faceBottom = fr.bottom - wr.top;
+      bubble.classList.remove('is-below');
+      const bw = bubble.offsetWidth;
+      const bh = bubble.offsetHeight;
+      const pad = 16;
+      // page-level clamp so the bubble never leaves the viewport
+      let left = faceCx - bw / 2;
+      const absLeft = wr.left + left;
+      if (absLeft < pad) left += pad - absLeft;
+      const absRight = wr.left + left + bw;
+      if (absRight > window.innerWidth - pad) left -= absRight - (window.innerWidth - pad);
+      bubble.style.left = left + 'px';
+      const gap = 16;
+      let top = faceTop - bh - gap;
+      // keep bubble on screen vertically if near top
+      if (window.scrollY + wr.top + top < window.scrollY + 70) {
+        bubble.classList.add('is-below');
+        top = faceBottom + gap + 30;
+      }
+      bubble.style.top = top + 'px';
+      bubble.style.setProperty('--tail', (faceCx - left) + 'px');
+    }
+
+    function close(focusBack) {
+      if (open < 0) return;
+      btns[open].setAttribute('aria-expanded', 'false');
+      const prev = open;
+      open = -1;
+      bubble.hidden = true;
+      if (focusBack) btns[prev].focus();
+    }
+
+    function show(i) {
+      if (open === i) { close(false); return; }
+      if (open >= 0) btns[open].setAttribute('aria-expanded', 'false');
+      open = i;
+      const e = eras[i];
+      title.textContent = e.title;
+      text.textContent = e.text;
+      bubble.style.setProperty('--bc', e.color);
+      btns[i].setAttribute('aria-expanded', 'true');
+      bubble.hidden = false;
+      bubble.style.animation = 'none';
+      void bubble.offsetWidth;
+      bubble.style.animation = '';
+      place();
+    }
+
+    btns.forEach((b, i) => b.addEventListener('click', (ev) => { ev.stopPropagation(); show(i); }));
+    closeBtn.addEventListener('click', (ev) => { ev.stopPropagation(); close(true); });
+    bubble.addEventListener('click', (ev) => ev.stopPropagation());
+    document.addEventListener('click', () => close(false));
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(true); });
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', () => { /* stays anchored */ }, { passive: true });
+  }
+
+  // ---- Generic simple modal helper (statement, exhibits) ----
+  function makeSimpleModal(modal, closeBtn) {
+    let lastFocus = null;
+    function open(trigger) {
+      lastFocus = trigger || document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => closeBtn.focus(), 50);
+    }
+    function close() {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    return { open, close };
+  }
+
+  function initStatementModal() {
+    const modal = document.getElementById('bz-statement-modal');
+    const btn = document.getElementById('bz-statement-open');
+    const closeBtn = document.getElementById('bz-statement-close');
+    if (!modal || !btn || !closeBtn) return;
+    const m = makeSimpleModal(modal, closeBtn);
+    btn.addEventListener('click', () => m.open(btn));
+  }
+
+  // ---- EXHIBITS popups ----
+  function initExhibitPopups() {
+    const modal = document.getElementById('bz-exhibit-modal');
+    if (!modal) return;
+    const closeBtn = document.getElementById('bz-exhibit-close');
+    const panel = modal.querySelector('.bz-exhibit-modal__panel');
+    const media = document.getElementById('bz-exhibit-media');
+    const img = document.getElementById('bz-exhibit-img');
+    const tag = document.getElementById('bz-exhibit-tag');
+    const title = document.getElementById('bz-exhibit-title');
+    const text = document.getElementById('bz-exhibit-text');
+    const list = document.getElementById('bz-exhibit-list');
+    const link = document.getElementById('bz-exhibit-link');
+    const m = makeSimpleModal(modal, closeBtn);
+    const shows = [
+      ['2015', 'Venice Gallery: Jimmy Kimmel Artists', 'Venice, CA'],
+      ['2005', 'Venice Gallery', 'Venice, CA'],
+      ['2001', 'Long Beach Gallery', 'Long Beach, CA'],
+      ['1998', 'Pasadena Gallery', 'Pasadena, CA'],
+      ['1997', 'Museum of Art Downtown LA', 'Los Angeles, CA'],
+      ['1995', 'Burning City Gallery', 'Beverly Hills, CA'],
+      ['1993', 'Roy G. Biv Gallery', 'Palm Springs, CA'],
+      ['1992', 'Mexico / LA Biennale', 'Los Angeles, CA'],
+      ['1991', 'Factory Place Gallery', 'Los Angeles, CA'],
+      ['1990', 'NY Art Expo', 'New York, NY'],
+      ['1987', 'Community House Gallery', 'Birmingham, MI'],
+      ['1986', 'BBAA Group Shows', 'Michigan'],
+      ['1985', 'Calder Fine Arts (Solo)', 'Grand Rapids, MI'],
+      ['1984', 'GVSU Student Show', 'Grand Rapids, MI']
+    ];
+    const data = [
+      { tag: 'TV \u00b7 1994-1999', title: 'FRIENDS', text: 'Scott\u2019s original paintings hung on the walls of Central Perk throughout Seasons 1-6, including \u201cCoffee Cup,\u201d \u201cCircle of Friends,\u201d \u201cNoah\u2019s Trip,\u201d \u201cLast Supper,\u201d and \u201cFalling Bricks.\u201d', img: 'assets/img/still-central-perk-couch.webp', alt: 'Central Perk set from FRIENDS with Scott Bruza paintings on the wall', link: true },
+      { tag: 'TV', title: 'Young Sheldon', text: 'Scott\u2019s painting \u201cTwo Lines\u201d was featured on screen in Young Sheldon.', img: 'assets/img/art-two-lines.webp', alt: 'Scott Bruza painting Two Lines, featured on Young Sheldon', link: false },
+      { tag: '1990-2020', title: 'Film & TV', text: '30 years of film & television set art, including The Neighborhood.', img: 'assets/img/still-circle-of-friends-rachel.webp', alt: 'FRIENDS scene with Scott Bruza painting Circle of Friends in the background', link: false },
+      { tag: '2002', title: 'CPSA Award', text: 'Colored Pencil Society of America Award Winner, San Francisco.', img: '', alt: '', link: false },
+      { tag: '1984-2015', title: '14 Gallery Shows', text: '', list: shows, link: false }
+    ];
+    document.querySelectorAll('.bz-xtile[data-exhibit]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const d = data[parseInt(tile.getAttribute('data-exhibit'), 10)];
+        if (!d) return;
+        tag.textContent = d.tag;
+        title.textContent = d.title;
+        text.textContent = d.text || '';
+        text.hidden = !d.text;
+        if (d.img) { img.src = d.img; img.alt = d.alt; media.hidden = false; panel.classList.add('has-media'); }
+        else { media.hidden = true; panel.classList.remove('has-media'); }
+        list.innerHTML = '';
+        if (d.list) {
+          d.list.forEach(([y, v, c]) => {
+            const li = document.createElement('li');
+            const ys = document.createElement('span'); ys.className = 'yr'; ys.textContent = y;
+            const box = document.createElement('span');
+            const vs = document.createElement('span'); vs.className = 'vn'; vs.textContent = v;
+            const cs = document.createElement('span'); cs.className = 'ct'; cs.textContent = c;
+            box.append(vs, cs); li.append(ys, box); list.appendChild(li);
+          });
+          list.hidden = false;
+        } else { list.hidden = true; }
+        link.hidden = !d.link;
+        m.open(tile);
+      });
+    });
+    link.addEventListener('click', () => m.close());
+  }
+
+  initTimelineFace();
+  initFaceBubbles();
+  initStatementModal();
+  initExhibitPopups();
   initPolaroids();
   initReveal();
   initMobileNav();

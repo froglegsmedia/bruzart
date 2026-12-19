@@ -212,51 +212,55 @@
         </div>
       </div>
 
-      <!-- ABOUT SCOTT & ARTIST'S STATEMENT -->
+      <!-- ABOUT BRUZA & ARTIST'S STATEMENT -->
       <section class="bz-section" id="about">
-        <div class="bz-wrap bz-about__grid">
-          <div class="bz-about__visuals" data-reveal>
-            <figure class="bz-about__portrait">
-              <button type="button" class="bz-about__blob bz-about__portrait-btn" data-scott-photo="assets/img/scott-noho-2022.webp" data-scott-caption="NOHO 2022" aria-label="View larger: Scott Bruza in his North Hollywood studio, NOHO 2022">
-                <img src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692" loading="lazy">
-              </button>
-              <figcaption class="bz-about__portrait-cap">NOHO 2022</figcaption>
-            </figure>
+        <div class="bz-wrap bz-about__top">
+          <figure class="bz-about__portrait bz-about__portrait--card" data-reveal>
+            <button type="button" class="bz-about__portrait-btn bz-about__frame" id="bz-statement-open" aria-haspopup="dialog" aria-controls="bz-statement-modal" aria-label="Read Scott's Artist Statement">
+              <img src="assets/img/scott-noho-2022.webp" alt="Scott Bruza in his North Hollywood studio, surrounded by his paintings" width="500" height="692" loading="lazy">
+              <span class="bz-about__quote-cue" aria-hidden="true">&ldquo;</span>
+            </button>
+            <figcaption class="bz-about__portrait-cap">NOHO 2022</figcaption>
+          </figure>
 
-            <div class="bz-statement-card">
-              <blockquote>
-                &ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;
-              </blockquote>
-              <img class="bz-statement-card__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
-            </div>
-          </div>
-
-          <div data-reveal>
+          <div class="bz-about__story" data-reveal>
             <h2 class="bz-heading">About Bruza</h2>
-
             <div class="bz-about__bio-cta">
               <button type="button" class="bz-btn bz-about__bio-btn" id="bz-bio-open" aria-haspopup="dialog" aria-controls="bz-bio-modal">
                 Read Scott's Bio
               </button>
             </div>
+          </div>
+        </div>
 
-            <ol class="bz-timeline" aria-label="Scott Bruza life timeline">
-              <li class="bz-timeline__item" style="--c: var(--bz-lime);">
-                <span class="bz-timeline__node" aria-hidden="true"></span>
-                <span class="bz-timeline__yr">1961 &middot; Detroit</span>
-                <span class="bz-timeline__txt">Born &amp; raised in Michigan; attended Escola Graduada de S&atilde;o Paulo (1972) &amp; Cousino High School (1979).</span>
+        <div class="bz-wrap bz-about__timeline" data-reveal>
+          <div class="bz-faces" id="bz-faces">
+            <ol class="bz-timeline bz-faces__track" aria-label="Scott Bruza life timeline">
+              <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-lime);">
+                <button type="button" class="bz-faces__btn" data-face="0" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1961, Detroit: show story">
+                  <span class="bz-faces__ring"><img src="assets/img/bruza-face-1.webp" alt="" width="192" height="192" loading="lazy"></span>
+                  <span class="bz-faces__yr">1961</span>
+                </button>
               </li>
-              <li class="bz-timeline__item" style="--c: var(--bz-pink);">
-                <span class="bz-timeline__node" aria-hidden="true"></span>
-                <span class="bz-timeline__yr">1980-1986</span>
-                <span class="bz-timeline__txt">Western Michigan University &amp; BFA in Sculpture at Grand Valley State University.</span>
+              <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-pink);">
+                <button type="button" class="bz-faces__btn" data-face="1" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1980 to 1986: show story">
+                  <span class="bz-faces__ring"><img src="assets/img/bruza-face-2.webp" alt="" width="192" height="192" loading="lazy"></span>
+                  <span class="bz-faces__yr">1980-86</span>
+                </button>
               </li>
-              <li class="bz-timeline__item" style="--c: var(--bz-orange);">
-                <span class="bz-timeline__node" aria-hidden="true"></span>
-                <span class="bz-timeline__yr">1987-Present</span>
-                <span class="bz-timeline__txt">Los Angeles studio, solo &amp; group gallery shows, and 30+ years in film &amp; TV art.</span>
+              <li class="bz-timeline__item bz-faces__item" style="--c: var(--bz-orange);">
+                <button type="button" class="bz-faces__btn" data-face="2" aria-expanded="false" aria-controls="bz-face-bubble" aria-label="1987 to present: show story">
+                  <span class="bz-faces__ring"><img src="assets/img/bruza-face-3.webp" alt="" width="192" height="192" loading="lazy"></span>
+                  <span class="bz-faces__yr">1987+</span>
+                </button>
               </li>
             </ol>
+            <div class="bz-face-bubble" id="bz-face-bubble" role="dialog" aria-labelledby="bz-face-bubble-title" hidden>
+              <button type="button" class="bz-face-bubble__close" id="bz-face-bubble-close" aria-label="Close">&times;</button>
+              <strong class="bz-face-bubble__title" id="bz-face-bubble-title"></strong>
+              <p class="bz-face-bubble__text" id="bz-face-bubble-text"></p>
+              <span class="bz-face-bubble__tail" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
 
@@ -475,115 +479,58 @@
             </nav>
           </div>
 
-          <div class="bz-shop-banner" data-reveal>
-            <div>
-              <h3>Bring Bruzart Home</h3>
-              <p>Original paintings, fine art prints, panoramic California photographs, framed FRIENDS sets, puzzles, coffee mugs, and <em>The Art of Central Perk</em> exhibit catalog are all available in the official Bruzart Shopify Store.</p>
+          <div class="bz-shop-stage" data-reveal>
+            <div class="bz-shop-stage__fan bz-shop-stage__fan--left" aria-hidden="true">
+              <a class="bz-shop-stage__card bz-shop-stage__card--1" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/art-circle-of-friends.webp" alt="" loading="lazy"></a>
+              <a class="bz-shop-stage__card bz-shop-stage__card--2" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/art-coffee-cup.webp" alt="" loading="lazy"></a>
             </div>
-            <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener">
-              Visit the Bruzart Shop <span aria-hidden="true">&#8599;</span>
-            </a>
+            <div class="bz-shop-stage__center">
+              <h3 class="bz-shop-stage__title">Bring Bruzart Home</h3>
+              <a class="bz-btn bz-shop-stage__btn" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener">
+                Visit Bruzart Shop <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+            <div class="bz-shop-stage__fan bz-shop-stage__fan--right" aria-hidden="true">
+              <a class="bz-shop-stage__card bz-shop-stage__card--3" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/art-two-lines.webp" alt="" loading="lazy"></a>
+              <a class="bz-shop-stage__card bz-shop-stage__card--4" href="https://2zwzfw-zs.myshopify.com" data-shop-link="all" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/art-noahs-trip.webp" alt="" loading="lazy"></a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- EXHIBITIONS & ON-SCREEN CREDITS -->
       <section class="bz-section" id="exhibits">
-        <div class="bz-wrap">
+        <div class="bz-wrap bz-exhibits--compact">
           <div data-reveal>
-            <h2 class="bz-heading">Exhibits &amp; On-Screen Credits</h2>
+            <h2 class="bz-heading bz-exhibits__title">Exhibits &amp; On-Screen Credits</h2>
           </div>
 
-          <div class="bz-exhibits__spotlight" data-reveal>
-            <div class="bz-exhibit bz-exhibit--highlight">
-              <span class="bz-exhibit__year">1994-1999</span>
-              <div class="bz-exhibit__info"><strong><em>FRIENDS</em> (Seasons 1-6)</strong><span>Central Perk &amp; set art</span></div>
-            </div>
-            <div class="bz-exhibit bz-exhibit--highlight">
-              <span class="bz-exhibit__year">1990-2020</span>
-              <div class="bz-exhibit__info"><strong>Film &amp; Television</strong><span>Including <em>The Neighborhood</em></span></div>
-            </div>
-            <div class="bz-exhibit bz-exhibit--highlight">
-              <span class="bz-exhibit__year">TV</span>
-              <div class="bz-exhibit__info"><strong><em>Young Sheldon</em></strong><span>Featured <em>Two Lines</em></span></div>
-            </div>
-            <div class="bz-exhibit bz-exhibit--highlight">
-              <span class="bz-exhibit__year">2002</span>
-              <div class="bz-exhibit__info"><strong>Colored Pencil Society of America</strong><span>Award Winner, San Francisco</span></div>
-            </div>
-          </div>
-
-          <div class="bz-exhibits__ledger" data-reveal>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">2015</span>
-              <strong class="bz-exhibit__venue">Venice Gallery: Jimmy Kimmel Artists</strong>
-              <span class="bz-exhibit__city">Venice, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">2005</span>
-              <strong class="bz-exhibit__venue">Venice Gallery</strong>
-              <span class="bz-exhibit__city">Venice, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">2001</span>
-              <strong class="bz-exhibit__venue">Long Beach Gallery</strong>
-              <span class="bz-exhibit__city">Long Beach, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1998</span>
-              <strong class="bz-exhibit__venue">Pasadena Gallery</strong>
-              <span class="bz-exhibit__city">Pasadena, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1997</span>
-              <strong class="bz-exhibit__venue">Museum of Art Downtown LA</strong>
-              <span class="bz-exhibit__city">Los Angeles, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1995</span>
-              <strong class="bz-exhibit__venue">Burning City Gallery</strong>
-              <span class="bz-exhibit__city">Beverly Hills, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1993</span>
-              <strong class="bz-exhibit__venue">Roy G. Biv Gallery</strong>
-              <span class="bz-exhibit__city">Palm Springs, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1992</span>
-              <strong class="bz-exhibit__venue">Mexico / LA Biennale</strong>
-              <span class="bz-exhibit__city">Los Angeles, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1991</span>
-              <strong class="bz-exhibit__venue">Factory Place Gallery</strong>
-              <span class="bz-exhibit__city">Los Angeles, CA</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1990</span>
-              <strong class="bz-exhibit__venue">NY Art Expo</strong>
-              <span class="bz-exhibit__city">New York, NY</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1987</span>
-              <strong class="bz-exhibit__venue">Community House Gallery</strong>
-              <span class="bz-exhibit__city">Birmingham, MI</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1986</span>
-              <strong class="bz-exhibit__venue">BBAA Group Shows</strong>
-              <span class="bz-exhibit__city">Michigan</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1985</span>
-              <strong class="bz-exhibit__venue">Calder Fine Arts (Solo)</strong>
-              <span class="bz-exhibit__city">Grand Rapids, MI</span>
-            </div>
-            <div class="bz-exhibit">
-              <span class="bz-exhibit__year">1984</span>
-              <strong class="bz-exhibit__venue">GVSU Student Show</strong>
-              <span class="bz-exhibit__city">Grand Rapids, MI</span>
-            </div>
+          <div class="bz-xtiles" data-reveal>
+            <button type="button" class="bz-xtile" data-exhibit="0" aria-haspopup="dialog" style="--c: var(--bz-lime);">
+              <span class="bz-xtile__tag">1994-1999</span>
+              <span class="bz-xtile__name">FRIENDS</span>
+              <span class="bz-xtile__plus" aria-hidden="true">+</span>
+            </button>
+            <button type="button" class="bz-xtile" data-exhibit="1" aria-haspopup="dialog" style="--c: var(--bz-orange);">
+              <span class="bz-xtile__tag">TV</span>
+              <span class="bz-xtile__name">Young Sheldon</span>
+              <span class="bz-xtile__plus" aria-hidden="true">+</span>
+            </button>
+            <button type="button" class="bz-xtile" data-exhibit="2" aria-haspopup="dialog" style="--c: var(--bz-pink);">
+              <span class="bz-xtile__tag">1990-2020</span>
+              <span class="bz-xtile__name">Film &amp; TV</span>
+              <span class="bz-xtile__plus" aria-hidden="true">+</span>
+            </button>
+            <button type="button" class="bz-xtile" data-exhibit="3" aria-haspopup="dialog" style="--c: var(--bz-cyan, #3cdcff);">
+              <span class="bz-xtile__tag">2002</span>
+              <span class="bz-xtile__name">CPSA Award</span>
+              <span class="bz-xtile__plus" aria-hidden="true">+</span>
+            </button>
+            <button type="button" class="bz-xtile" data-exhibit="4" aria-haspopup="dialog" style="--c: var(--bz-violet, #c07bff);">
+              <span class="bz-xtile__tag">1984-2015</span>
+              <span class="bz-xtile__name">14 Gallery Shows</span>
+              <span class="bz-xtile__plus" aria-hidden="true">+</span>
+            </button>
           </div>
         </div>
       </section>
@@ -595,32 +542,18 @@
             <h2 class="bz-heading">Connect With Bruzart</h2>
           </div>
 
-          <div class="bz-contact__grid" data-reveal>
-            <div class="bz-contact-card">
-              <h3>Commissions, Exhibits &amp; Press</h3>
-              <p>
-                Interested in a custom commission, gallery exhibition, licensing inquiry, or speaking with Scott&rsquo;s studio? Reach out directly by email or follow the latest studio work on Instagram.
-              </p>
-              <div class="bz-contact-links">
-                <a class="bz-btn bz-btn--violet" href="mailto:info@bruza-art.com?subject=Bruzart%20Inquiry">
-                  Email info@bruza-art.com
-                </a>
-                <a class="bz-btn bz-btn--ghost" href="https://www.instagram.com/bruza_art/" target="_blank" rel="noopener">
-                  Instagram @bruza_art <span aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
+          <div class="bz-connect" data-reveal>
+            <div class="bz-connect__row">
+              <span class="bz-connect__label">Studio &amp; Press</span>
+              <a class="bz-connect__link bz-connect__link--studio" href="mailto:info@bruza-art.com?subject=Bruzart%20Inquiry">info@bruza-art.com <span aria-hidden="true">&#8599;</span></a>
             </div>
-
-            <div class="bz-contact-card bz-contact-card--shop">
-              <h3>Shop Originals, Prints &amp; FRIENDS Art</h3>
-              <p>
-                Looking to purchase prints, framed Central Perk sets, original canvases, California panoramas, puzzles, or <em>The Art of Central Perk</em> catalog? Browse the official online store.
-              </p>
-              <div class="bz-contact-links">
-                <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com" data-shop-link="root" target="_blank" rel="noopener">
-                  Go to the Bruzart Shop <span aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
+            <div class="bz-connect__row">
+              <span class="bz-connect__label">Instagram</span>
+              <a class="bz-connect__link bz-connect__link--insta" href="https://www.instagram.com/bruza_art/" target="_blank" rel="noopener">@bruza_art <span aria-hidden="true">&#8599;</span></a>
+            </div>
+            <div class="bz-connect__row">
+              <span class="bz-connect__label">Online Store</span>
+              <a class="bz-connect__link bz-connect__link--shop" href="https://2zwzfw-zs.myshopify.com" data-shop-link="root" target="_blank" rel="noopener">Visit Bruzart Shop <span aria-hidden="true">&#8599;</span></a>
             </div>
           </div>
         </div>
@@ -686,6 +619,36 @@
     </footer>
   </div>
 
+  <!-- ARTIST STATEMENT POPUP -->
+  <div class="bz-lightbox bz-statement-modal" id="bz-statement-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-statement-title">
+    <div class="bz-statement-modal__bubble">
+      <button type="button" class="bz-lightbox__close bz-statement-modal__close" id="bz-statement-close" aria-label="Close Artist Statement">&times;</button>
+      <span class="bz-statement-modal__label" id="bz-statement-title">Artist Statement</span>
+      <blockquote class="bz-statement-modal__quote">
+        &ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;
+      </blockquote>
+      <img class="bz-statement-modal__sig" src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
+      <span class="bz-statement-modal__tail" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- EXHIBITS POPUP -->
+  <div class="bz-lightbox bz-exhibit-modal" id="bz-exhibit-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-exhibit-title">
+    <div class="bz-exhibit-modal__panel">
+      <button type="button" class="bz-lightbox__close bz-exhibit-modal__close" id="bz-exhibit-close" aria-label="Close">&times;</button>
+      <div class="bz-exhibit-modal__media" id="bz-exhibit-media" hidden>
+        <img id="bz-exhibit-img" src="" alt="" loading="lazy">
+      </div>
+      <div class="bz-exhibit-modal__body">
+        <span class="bz-lightbox__badge" id="bz-exhibit-tag"></span>
+        <h3 class="bz-exhibit-modal__title" id="bz-exhibit-title"></h3>
+        <p class="bz-exhibit-modal__text" id="bz-exhibit-text"></p>
+        <ol class="bz-exhibit-modal__list" id="bz-exhibit-list" hidden></ol>
+        <a class="bz-exhibit-modal__link" id="bz-exhibit-link" href="#friends" hidden>See the FRIENDS &amp; TV Art stories &darr;</a>
+      </div>
+    </div>
+  </div>
+
   <!-- SCOTT'S BIO MODAL -->
   <div class="bz-lightbox bz-bio-modal" id="bz-bio-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bz-bio-title">
     <div class="bz-bio-modal__panel">
@@ -710,6 +673,11 @@
               <p>
                 His paintings carve deep space onto two-dimensional surfaces to draw viewers past the frame; his colored-pencil drawings seem to glow from within; his sculptures span painted wood, clay, neon, found objects, and welded steel studies; and his panoramic photographs spotlight the overlooked elegance of both natural coastlines and urban geometry.
               </p>
+        <figure class="bz-bio-modal__statement">
+          <span class="bz-bio-modal__statement-label">Artist Statement</span>
+          <blockquote>&ldquo;Imagine how a prehistoric cave person would perceive and document this life if they&rsquo;d just stepped out of the Ice Age. This is how I express my views, in modern-day hieroglyphs. After all, is it so far-fetched to think that the art of today could be the cave drawings of tomorrow?&rdquo;</blockquote>
+          <img src="assets/img/scott-signature.png" alt="Scott Bruza handwritten signature" loading="lazy">
+        </figure>
       </div>
     </div>
   </div>
