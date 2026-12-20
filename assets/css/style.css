@@ -2702,3 +2702,22 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-tv-card__label { font-size: 0.82rem; }
   .bz-tv-card:last-child { flex-basis: calc((100% - var(--tv-gap)) / 2); }
 }
+
+
+/* ==========================================================================
+   CONNECT WITH BRUZART: Facebook, TikTok, Instagram icon row (Tyler)
+   ========================================================================== */
+.bz-connect__row--social { justify-content: center; }
+.bz-connect__social { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.bz-connect__social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  color: #f4f0fa; text-decoration: none;
+  transition: color 0.25s var(--bz-ease), background-color 0.25s var(--bz-ease), transform 0.25s var(--bz-ease);
+}
+.bz-connect__social-link svg { display: block; width: 26px; height: 26px; }
+.bz-connect__social-link:hover, .bz-connect__social-link:focus-visible {
+  color: var(--bz-orange); background: rgba(251, 126, 8, 0.12); transform: translateY(-2px);
+}
+.bz-connect__social-link:focus-visible { outline: 2px solid var(--bz-orange); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bz-connect__social-link { transition: none; } .bz-connect__social-link:hover { transform: none; } }
