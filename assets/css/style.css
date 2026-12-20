@@ -2721,3 +2721,17 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 .bz-connect__social-link:focus-visible { outline: 2px solid var(--bz-orange); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bz-connect__social-link { transition: none; } .bz-connect__social-link:hover { transform: none; } }
+
+/* Explore the Portfolio: center the heading, tools and category tabs to match the other sections */
+#gallery .bz-gallery__head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+#gallery .bz-gallery__head .bz-lead { margin-inline: auto; text-align: center; }
+#gallery .bz-gallery__tools { justify-content: center; }
+#gallery .bz-filters { align-items: center; }
+#gallery .bz-filters__row--main,
+#gallery .bz-filters__row--sub { justify-content: safe center; }
