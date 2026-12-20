@@ -2743,3 +2743,73 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 #gallery .bz-filters { align-items: center; }
 #gallery .bz-filters__row--main,
 #gallery .bz-filters__row--sub { justify-content: safe center; }
+
+/* ==========================================================================
+   FRIENDS: scrollable row of all Friends art, hover shows the set photo (Tyler)
+   ========================================================================== */
+.bz-tv-scroll { position: relative; width: 100%; margin: clamp(8px, 1.5vw, 18px) auto 0; }
+.bz-tv-scroll .bz-tv-grid {
+  --tv-gap: clamp(14px, 1.8vw, 24px);
+  display: flex; flex-wrap: nowrap; justify-content: flex-start;
+  width: 100%; margin: 0;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 6px;
+  padding: 10px 6px 18px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 126, 8, 0.6) rgba(255, 255, 255, 0.08);
+  overscroll-behavior-x: contain;
+}
+.bz-tv-scroll .bz-tv-grid:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; border-radius: 12px; }
+.bz-tv-scroll .bz-tv-card,
+.bz-tv-scroll .bz-tv-card:last-child {
+  flex: 0 0 clamp(210px, 22vw, 262px);
+  scroll-snap-align: start;
+}
+.bz-tv-card__shot { position: relative; }
+.bz-tv-card__shot img.bz-tv-card__art,
+.bz-tv-card__shot img.bz-tv-card__set { transition: opacity 0.35s var(--bz-ease); }
+.bz-tv-card__shot img.bz-tv-card__set {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bz-tv-card--set:hover .bz-tv-card__art { opacity: 0; }
+  .bz-tv-card--set:hover .bz-tv-card__set { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-tv-card__shot img.bz-tv-card__art, .bz-tv-card__shot img.bz-tv-card__set { transition: none; }
+}
+.bz-tv-scroll__nav {
+  position: absolute; top: calc(50% - 16px); z-index: 3;
+  width: 46px; height: 46px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 126, 8, 0.7);
+  background: rgba(18, 12, 30, 0.92);
+  color: #fff; font-size: 1.9rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transform: translateY(-50%);
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+.bz-tv-scroll__nav--prev { left: -10px; }
+.bz-tv-scroll__nav--next { right: -10px; }
+.bz-tv-scroll__nav:hover { background: #fb7e08; color: #140a1e; }
+.bz-tv-scroll__nav:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bz-tv-scroll__nav:disabled { opacity: 0.3; cursor: default; }
+.bz-tv-scroll__nav:disabled:hover { background: rgba(18, 12, 30, 0.92); color: #fff; }
+@media (min-width: 1400px) {
+  .bz-tv-scroll__nav--prev { left: -24px; }
+  .bz-tv-scroll__nav--next { right: -24px; }
+}
+@media (max-width: 640px) {
+  .bz-tv-scroll .bz-tv-grid { --tv-gap: 12px; padding: 8px 4px 14px; }
+  .bz-tv-scroll .bz-tv-card,
+  .bz-tv-scroll .bz-tv-card:last-child { flex-basis: 68vw; max-width: 270px; }
+  .bz-tv-scroll__nav { width: 38px; height: 38px; font-size: 1.6rem; }
+  .bz-tv-scroll__nav--prev { left: -6px; }
+  .bz-tv-scroll__nav--next { right: -6px; }
+}

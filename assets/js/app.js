@@ -619,46 +619,124 @@
     if (!pieces.length) return;
     var STORIES = [
       {
-        title: "Coffee Cup", badge: "Season 2 \u00b7 Central Perk",
+        title: "Coffee Cup", badge: "Season 2 · Central Perk",
         img: "assets/img/still-coffee-cup-rachel.webp",
         alt: "Rachel at Central Perk on FRIENDS with Scott's Coffee Cup painting on the wall behind her",
-        text: "Seen inside Central Perk during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a \u201cLights on Broadway\u201d touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming."
+        text: "Seen inside Central Perk during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a 'Lights on Broadway' touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming."
       },
       {
         title: "Circle of Friends", badge: "Pilot & Seasons 1 & 4",
         img: "assets/img/still-circle-of-friends-rachel.webp",
         alt: "Rachel at Central Perk on FRIENDS with Scott's Circle of Friends painting on the wall behind her",
-        text: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel\u2019s introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
+        text: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
       },
       {
         title: "The Central Perk Menu Board", badge: "Warner Bros. Museum",
-        img: "assets/img/archive/central-perk-menu-board.webp",
-        alt: "The Central Perk chalkboard menu board from FRIENDS",
-        text: "Scott designed the famous Central Perk chalkboard and wrote the text for the fictitious coffee labels illustrated by Michael Bruza (with Gregg Bruza maintaining the chalk on set). The original board is preserved on display at the Warner Bros. Studio Museum."
+        img: "assets/img/still-menu-board-set.webp",
+        alt: "Scott Bruza on a ladder creating the Central Perk menu board on the FRIENDS set",
+        text: "Scott designed the chalkboard and wrote the text for the fictitious coffee labels made by Michael Bruza. The original board has been preserved and is on display at the Warner Bros. Film/TV museum, and it has been reproduced and sold in stores nationwide."
       },
       {
-        title: "The Cast & Crew Set-Drawing Quartet", badge: "4 Gift Drawings",
+        title: "Coffee House", badge: "Cast & Crew Gift · 1 of 4",
         img: "assets/img/art-coffee-house.webp",
-        alt: "Coffee House: overhead colored pencil drawing of Central Perk, first of the cast and crew gift drawings",
-        text: "Over four consecutive seasons, Scott created intricate bird\u2019s-eye drawings of Coffee House, Monica & Rachel\u2019s Apt., Joey & Chandler\u2019s Apt., and NY Street exclusively as gifts for the cast and crew, filled with Easter eggs and inside jokes."
+        alt: "Overhead colored pencil drawing of Central Perk",
+        text: "An intimate overhead drawing of Central Perk created exclusively as a gift for the cast and crew of Friends. It was the first in a quartet of beloved set drawings released across consecutive seasons."
       },
       {
-        title: "Beyond Central Perk", badge: "1990-2020",
-        img: "assets/img/archive/fruit-toast-mixed-media.webp",
-        alt: "Fruit Toast: neon toaster sculpture seen on FRIENDS",
-        text: "Fruit Toast, a 1950s toaster with neon by Scott, was seen in the Central Perk coffee house in Season 3. Scott\u2019s paintings, drawings, and neon sculptures (including Fruit Toast, Ross\u2019s apartment abstracts, and later Roll Up on CBS\u2019s The Neighborhood) have appeared in feature films and television shows for three decades."
+        title: "Fruit Toast", badge: "Season 3 · Central Perk",
+        img: "assets/img/still-fruit-toast-set.webp",
+        alt: "Matt LeBlanc as Joey with the Fruit Toast neon toaster sculpture on the FRIENDS set",
+        text: "Fruit Toast, 1985. 1950\"s Toaster, Neon 14 × 24\". Seen on FRIENDS in the Coffee House in Season 3."
       },
       {
-        title: "Two Lines", badge: "As Seen on Young Sheldon",
-        img: "assets/img/art-two-lines.webp",
-        alt: "Two Lines: acrylic and mixed media painting by Scott Bruza, featured on Young Sheldon",
-        text: "A monumental, hypnotic tapestry of sinuous color and hand-worked mixed-media texture, built to pull the viewer\u2019s eye past the frame and into six feet of kinetic rhythm. Two Lines was also featured on the TV show Young Sheldon."
+        title: "Downtown", badge: "Season 4 · Central Perk",
+        img: "assets/img/still-downtown-set.webp",
+        alt: "Chandler, Joey and Ross in Central Perk with the Downtown painting on the wall behind them",
+        text: "Seen in Central Perk during Season 4 of Friends. Filled with characters out on dates across neon-lit New York City, it fit right into the heart of the show's Manhattan dating storylines."
       },
       {
-        title: "Central Perk Wall Icons", badge: "Seasons 1-6",
-        img: "assets/img/still-central-perk-couch.webp",
-        alt: "The Central Perk sign on the FRIENDS set, as seen in Central Perk",
-        text: "Long before streaming binges, millions of viewers around the world fell in love with Scott Bruza\u2019s bold neon paintings hanging behind the orange couch at Central Perk across Seasons 1 through 6 of Warner Bros.\u2019 Friends. Circle of Friends (Pilot & Season 1, purple neon switched to red in Season 4), Coffee Cup (Season 2, originally painted aqua before going buttery gold just before filming), Downtown (Season 4), Peace (the yellow-neon \u201cfourth wall\u201d painting), and Noah\u2019s Trip (Season 6)."
+        title: "Noah's Trip", badge: "Season 6 · Central Perk",
+        img: "assets/img/still-noahs-trip.webp",
+        alt: "Noah's Trip painting hanging on the Central Perk wall in Season 6 of FRIENDS",
+        text: "Featured in Central Perk at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor."
+      },
+      {
+        title: "Peace", badge: "Central Perk · Fourth Wall",
+        img: "assets/img/still-peace-set.webp",
+        alt: "The Peace painting with its yellow neon hanging on the Central Perk wall on the FRIENDS set",
+        text: "An homage to the 1960s peace and love movement featuring glowing yellow neon. Seen through Central Perk's front window and used on the set's 'fourth wall' whenever reverse camera angles needed to hide the live studio audience."
+      },
+      {
+        title: "Peace Dove", badge: "Season 2 · Central Perk",
+        img: "assets/img/still-peace-dove-set.webp",
+        alt: "Chandler in Central Perk with the Peace Dove drawing on the wall behind him",
+        text: "A large colored pencil drawing by Scott that hung next to the Coffee Cup painting in Central Perk in Season 2 of FRIENDS."
+      },
+      {
+        title: "House Party", badge: "Season 2 · Central Perk",
+        img: "assets/img/still-house-party-set.webp",
+        alt: "Phoebe in Central Perk with the House Party and Peace Dove drawings on the wall behind her",
+        text: "A colored pencil drawing by Scott that hung next to the Coffee Cup painting on the back wall of Central Perk in Season 2 of FRIENDS. It is a picture of a friend's actual home."
+      },
+      {
+        title: "Three Faces 1", badge: "Central Perk",
+        img: "assets/img/still-three-faces-set.webp",
+        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+      },
+      {
+        title: "Three Faces 2", badge: "Central Perk",
+        img: "assets/img/still-three-faces-set.webp",
+        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+      },
+      {
+        title: "Three Faces 3", badge: "Central Perk",
+        img: "assets/img/still-three-faces-set.webp",
+        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+      },
+      {
+        title: "Abstract 1", badge: "Season 2 · Ross's Apartment",
+        img: "assets/img/still-abstract-1-set.webp",
+        alt: "Ross, Chandler and Joey in Ross's apartment with the Abstract 1 drawing on the wall",
+        text: "Abstract 1, 1992. Pencil, Paper 6 × 8\". Used in Ross' apartment set on FRIENDS in Season 2."
+      },
+      {
+        title: "Abstract 2", badge: "Season 2 · Ross's Apartment",
+        img: "assets/img/still-abstract-2-set.webp",
+        alt: "Rachel in Ross's apartment with the Abstract 2 drawing on the wall behind her",
+        text: "Abstract 2, 1992. Pencil, Paper 6 × 8\". Used in Ross' apartment set on FRIENDS in Season 2."
+      },
+      {
+        title: "Traffic Jam", badge: "Season 2 · Ross's Hallway",
+        img: "assets/img/still-traffic-jam-set.webp",
+        alt: "Ross in the hallway outside his apartment with the Traffic Jam drawing on the wall",
+        text: "Traffic Jam, 1989. Colored Pencil on Paper 18 × 22\". Used in the hallway outside Ross' apartment on FRIENDS during Season 2."
+      },
+      {
+        title: "Lady Godiva", badge: "Season 6 · Strip Club Set",
+        img: "assets/img/still-lady-godiva-set.webp",
+        alt: "The strip club set on FRIENDS with the Lady Godiva neon painting on the wall",
+        text: "Lady Godiva, 1993. Acrylic, Neon on Canvas 36 × 36\". Seen on FRIENDS in the strip club set in Season 6."
+      },
+      {
+        title: "Monica & Rachel's Apt.", badge: "Cast & Crew Gift · 2 of 4",
+        img: "assets/img/art-monica-rachel-apt.webp",
+        alt: "Monica & Rachel's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
+        text: "Second in the four-part cast and crew gift series, packed with visual clues and tiny Easter eggs paying homage to the different production departments that brought the iconic purple apartment to life."
+      },
+      {
+        title: "Joey & Chandler's Apt.", badge: "Cast & Crew Gift · 3 of 4",
+        img: "assets/img/art-joey-chandler-apt.webp",
+        alt: "Joey & Chandler's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
+        text: "Third in the Friends cast and crew quartet, weaving together references to the many gags, storylines, and evolving looks of the apartment across the hall, from the foosball table to the recliners."
+      },
+      {
+        title: "NY Street", badge: "Cast & Crew Gift · 4 of 4",
+        img: "assets/img/art-ny-street.webp",
+        alt: "NY Street: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
+        text: "The fourth drawing in the Friends cast and crew gift set, peering down onto the famous Greenwich Village street outside Central Perk with hidden nods to the show's favorite moments."
       }
     ];
     var img = document.getElementById("bz-story-img");
@@ -728,6 +806,51 @@
   }
 
   initStoryModal();
+
+  // FRIENDS row: left/right scroll buttons, keyboard arrows
+  function initFriendsScroll() {
+    var row = document.getElementById("bz-tv-row");
+    if (!row) return;
+    var btns = document.querySelectorAll("[data-tv-scroll]");
+    function step() {
+      var card = row.querySelector(".bz-tv-card");
+      var w = card ? card.getBoundingClientRect().width : 240;
+      var gap = parseFloat(getComputedStyle(row).columnGap) || 16;
+      var n = Math.max(1, Math.floor(row.clientWidth / (w + gap)) - 1);
+      return n * (w + gap);
+    }
+    function update() {
+      var max = row.scrollWidth - row.clientWidth;
+      btns.forEach(function (b) {
+        var dir = parseInt(b.getAttribute("data-tv-scroll"), 10);
+        var off = dir < 0 ? row.scrollLeft <= 2 : row.scrollLeft >= max - 2;
+        b.disabled = off;
+      });
+    }
+    function go(dir) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { go(parseInt(b.getAttribute("data-tv-scroll"), 10)); });
+    });
+    row.addEventListener("keydown", function (e) {
+      if (e.target !== row) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    row.addEventListener("focusin", function (e) {
+      var card = e.target.closest && e.target.closest(".bz-tv-card");
+      if (!card) return;
+      var r = card.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      if (r.left < rr.left) row.scrollLeft -= (rr.left - r.left) + 12;
+      else if (r.right > rr.right) row.scrollLeft += (r.right - rr.right) + 12;
+    });
+    update();
+  }
+  initFriendsScroll();
 
   // About Bruza: interactive timeline with Scott's character face marker
   function initTimelineFace() {

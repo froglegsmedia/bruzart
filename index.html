@@ -74,7 +74,7 @@
 
         <nav class="bz-nav" aria-label="Primary navigation">
           <a href="#about">About Scott</a>
-          <a href="#friends">FRIENDS &amp; TV</a>
+          <a href="#friends">FRIENDS</a>
           <a href="#gallery">Gallery</a>
           <a href="#exhibits">Exhibits</a>
           <a href="#contact">Contact</a>
@@ -97,7 +97,7 @@
 
       <nav class="bz-mobile-nav" id="bz-mobile-nav" aria-label="Mobile navigation">
         <a href="#about">About Scott &amp; Statement</a>
-        <a href="#friends">FRIENDS &amp; TV Art</a>
+        <a href="#friends">FRIENDS</a>
         <a href="#gallery">Gallery</a>
         <a href="#exhibits">Exhibits &amp; Credits</a>
         <a href="#contact">Contact &amp; Commissions</a>
@@ -311,46 +311,99 @@
       <!-- FRIENDS & TV ART SPOTLIGHT -->
       <section class="bz-section" id="friends">
         <div class="bz-wrap bz-friends">
-          <h2 class="bz-heading bz-friends__title" data-reveal><span class="bz-friends__quote">&ldquo;</span>FRIENDS<span class="bz-friends__quote">&rdquo;</span> &amp; TV Art</h2>
+          <h2 class="bz-heading bz-friends__title" data-reveal><span class="bz-friends__quote">&ldquo;</span>FRIENDS<span class="bz-friends__quote">&rdquo;</span></h2>
 
-          <div class="bz-tv-grid" data-reveal>
-            <button type="button" class="bz-tv-card" data-story="0" aria-haspopup="dialog" aria-label="Coffee Cup painting. Open the Coffee Cup story">
-              <span class="bz-tv-card__shot"><img src="assets/img/art-coffee-cup.webp" alt="Coffee Cup: Acrylic and red neon painting seen in Season 2 of FRIENDS" width="1097" height="1100" loading="lazy"></span>
+          <div class="bz-tv-scroll" data-reveal>
+            <button type="button" class="bz-tv-scroll__nav bz-tv-scroll__nav--prev" data-tv-scroll="-1" aria-label="Scroll FRIENDS art left" aria-controls="bz-tv-row">&#8249;</button>
+            <div class="bz-tv-grid" id="bz-tv-row" role="region" aria-label="FRIENDS art, scroll sideways to see all 20 pieces" tabindex="0">
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="0" data-art-id="coffee-cup" aria-haspopup="dialog" aria-label="Coffee Cup. Seen on the FRIENDS set: hover to see the set photo. Open the Coffee Cup story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-coffee-cup.webp" alt="Coffee Cup: Acrylic and red neon painting seen in Season 2 of FRIENDS" width="1097" height="1100" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-coffee-cup-rachel.webp" alt="Rachel at Central Perk on FRIENDS with Scott&#x27;s Coffee Cup painting on the wall behind her" width="408" height="249" loading="lazy" aria-hidden="true"></span>
               <span class="bz-tv-card__label">Coffee Cup</span>
             </button>
-            <button type="button" class="bz-tv-card" data-story="1" aria-haspopup="dialog" aria-label="Circle of Friends painting. Open the Circle of Friends story">
-              <span class="bz-tv-card__shot"><img src="assets/img/art-circle-of-friends.webp" alt="Circle of Friends: Acrylic, stucco, and neon painting from the FRIENDS pilot" width="1100" height="807" loading="lazy"></span>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="1" data-art-id="circle-of-friends" aria-haspopup="dialog" aria-label="Circle of Friends. Seen on the FRIENDS set: hover to see the set photo. Open the Circle of Friends story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-circle-of-friends.webp" alt="Circle of Friends: Acrylic, stucco, and neon painting from the FRIENDS pilot" width="1100" height="807" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-circle-of-friends-rachel.webp" alt="Rachel at Central Perk on FRIENDS with Scott&#x27;s Circle of Friends painting on the wall behind her" width="403" height="307" loading="lazy" aria-hidden="true"></span>
               <span class="bz-tv-card__label">Circle of Friends</span>
             </button>
-            <button type="button" class="bz-tv-card" data-story="2" aria-haspopup="dialog" aria-label="Central Perk Menu Board. Open The Central Perk Menu Board story">
-              <span class="bz-tv-card__shot"><img src="assets/img/archive/central-perk-menu-board.webp" alt="The Central Perk chalkboard menu board from FRIENDS" width="1000" height="757" loading="lazy"></span>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="2" data-art-id="central-perk-menu-board" aria-haspopup="dialog" aria-label="Menu Board. Seen on the FRIENDS set: hover to see the set photo. Open the Menu Board story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/central-perk-menu-board.webp" alt="The Central Perk chalkboard menu board from FRIENDS" width="1000" height="757" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-menu-board-set.webp" alt="Scott Bruza on a ladder creating the Central Perk menu board on the FRIENDS set" width="1060" height="1390" loading="lazy" aria-hidden="true"></span>
               <span class="bz-tv-card__label">Menu Board</span>
             </button>
-            <button type="button" class="bz-tv-card" data-story="3" aria-haspopup="dialog" aria-label="Coffee House Central Perk overhead drawing. Open The Cast and Crew Set-Drawing Quartet story">
-              <span class="bz-tv-card__shot"><img src="assets/img/art-coffee-house.webp" alt="Overhead colored pencil drawing of Central Perk" width="1100" height="666" loading="lazy"></span>
+            <button type="button" class="bz-tv-card" data-story="3" data-art-id="coffee-house" aria-haspopup="dialog" aria-label="Coffee House. Open the Coffee House story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-coffee-house.webp" alt="Overhead colored pencil drawing of Central Perk" width="1100" height="666" loading="lazy"></span>
               <span class="bz-tv-card__label">Coffee House</span>
             </button>
-            <button type="button" class="bz-tv-card" data-story="4" aria-haspopup="dialog" aria-label="Fruit Toast neon toaster sculpture. Open the Beyond Central Perk story">
-              <span class="bz-tv-card__shot"><img src="assets/img/archive/fruit-toast-mixed-media.webp" alt="Fruit Toast: neon toaster sculpture seen in the Central Perk coffee house in Season 3 of FRIENDS" width="1200" height="986" loading="lazy"></span>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="4" data-art-id="fruit-toast-mixed-media" aria-haspopup="dialog" aria-label="Fruit Toast. Seen on the FRIENDS set: hover to see the set photo. Open the Fruit Toast story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/fruit-toast-mixed-media.webp" alt="Fruit Toast: neon toaster sculpture seen in the Central Perk coffee house in Season 3 of FRIENDS" width="1200" height="986" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-fruit-toast-set.webp" alt="Matt LeBlanc as Joey with the Fruit Toast neon toaster sculpture on the FRIENDS set" width="1200" height="1410" loading="lazy" aria-hidden="true"></span>
               <span class="bz-tv-card__label">Fruit Toast</span>
             </button>
-            <button type="button" class="bz-tv-card" data-story="5" aria-haspopup="dialog" aria-label="Two Lines painting, as seen on Young Sheldon. Open the Two Lines story">
-              <span class="bz-tv-card__shot"><img src="assets/img/art-two-lines.webp" alt="Two Lines: acrylic and mixed media painting featured on Young Sheldon" width="1100" height="1100" loading="lazy"></span>
-              <span class="bz-tv-card__label">Two Lines &middot; Young Sheldon</span>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="5" data-art-id="downtown" aria-haspopup="dialog" aria-label="Downtown. Seen on the FRIENDS set: hover to see the set photo. Open the Downtown story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-downtown.webp" alt="Downtown: painting seen in Central Perk during Season 4 of FRIENDS" width="310" height="363" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-downtown-set.webp" alt="Chandler, Joey and Ross in Central Perk with the Downtown painting on the wall behind them" width="1200" height="814" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Downtown</span>
             </button>
-            <button type="button" class="bz-tv-card bz-tv-card--still" data-story="6" aria-haspopup="dialog" aria-label="Central Perk set still. Open the Central Perk Wall Icons story">
-              <span class="bz-tv-card__shot"><img src="assets/img/still-central-perk-couch.webp" alt="As seen in Central Perk on FRIENDS" width="219" height="219" loading="lazy"></span>
-              <span class="bz-tv-card__label">Central Perk</span>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="6" data-art-id="noahs-trip" aria-haspopup="dialog" aria-label="Noah&#x27;s Trip. Seen on the FRIENDS set: hover to see the set photo. Open the Noah&#x27;s Trip story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-noahs-trip.webp" alt="Noah's Trip: painting seen in Central Perk at the end of Season 6 of FRIENDS" width="1096" height="1100" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-noahs-trip.webp" alt="Noah&#x27;s Trip painting hanging on the Central Perk wall in Season 6 of FRIENDS" width="403" height="319" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Noah's Trip</span>
             </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="7" data-art-id="peace" aria-haspopup="dialog" aria-label="Peace. Seen on the FRIENDS set: hover to see the set photo. Open the Peace story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-peace.webp" alt="Peace: yellow neon painting seen on the Central Perk set of FRIENDS" width="323" height="393" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-peace-set.webp" alt="The Peace painting with its yellow neon hanging on the Central Perk wall on the FRIENDS set" width="1200" height="815" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Peace</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="8" data-art-id="peace-dove" aria-haspopup="dialog" aria-label="Peace Dove. Seen on the FRIENDS set: hover to see the set photo. Open the Peace Dove story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/peace-dove.webp" alt="Peace Dove: colored pencil drawing that hung in Central Perk in Season 2 of FRIENDS" width="1000" height="958" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-peace-dove-set.webp" alt="Chandler in Central Perk with the Peace Dove drawing on the wall behind him" width="931" height="1080" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Peace Dove</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="9" data-art-id="house-party" aria-haspopup="dialog" aria-label="House Party. Seen on the FRIENDS set: hover to see the set photo. Open the House Party story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/house-party.webp" alt="House Party: colored pencil drawing that hung in Central Perk in Season 2 of FRIENDS" width="1000" height="1087" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-house-party-set.webp" alt="Phoebe in Central Perk with the House Party and Peace Dove drawings on the wall behind her" width="1200" height="1987" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">House Party</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="10" data-art-id="three-faces-1" aria-haspopup="dialog" aria-label="Three Faces 1. Seen on the FRIENDS set: hover to see the set photo. Open the Three Faces 1 story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/three-faces-1.webp" alt="Three Faces: first of three face drawings seen on the Central Perk set of FRIENDS" width="1000" height="1200" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-three-faces-set.webp" alt="The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set" width="491" height="1402" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Three Faces 1</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="11" data-art-id="three-faces-2" aria-haspopup="dialog" aria-label="Three Faces 2. Seen on the FRIENDS set: hover to see the set photo. Open the Three Faces 2 story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/three-faces-2.webp" alt="Three Faces: second of three face drawings seen on the Central Perk set of FRIENDS" width="1000" height="1181" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-three-faces-set.webp" alt="The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set" width="491" height="1402" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Three Faces 2</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="12" data-art-id="three-faces-3" aria-haspopup="dialog" aria-label="Three Faces 3. Seen on the FRIENDS set: hover to see the set photo. Open the Three Faces 3 story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/three-faces-3.webp" alt="Three Faces: third of three face drawings seen on the Central Perk set of FRIENDS" width="981" height="1200" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-three-faces-set.webp" alt="The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set" width="491" height="1402" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Three Faces 3</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="13" data-art-id="abstract-1-drawing-early" aria-haspopup="dialog" aria-label="Abstract 1. Seen on the FRIENDS set: hover to see the set photo. Open the Abstract 1 story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/abstract-1-drawing-early.webp" alt="Abstract 1: colored pencil drawing used in Ross' apartment set on FRIENDS in Season 2" width="1192" height="1200" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-abstract-1-set.webp" alt="Ross, Chandler and Joey in Ross&#x27;s apartment with the Abstract 1 drawing on the wall" width="1200" height="891" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Abstract 1</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="14" data-art-id="abstract-2-drawing-early" aria-haspopup="dialog" aria-label="Abstract 2. Seen on the FRIENDS set: hover to see the set photo. Open the Abstract 2 story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/abstract-2-drawing-early.webp" alt="Abstract 2: colored pencil drawing used in Ross' apartment set on FRIENDS in Season 2" width="1200" height="1198" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-abstract-2-set.webp" alt="Rachel in Ross&#x27;s apartment with the Abstract 2 drawing on the wall behind her" width="1200" height="1000" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Abstract 2</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="15" data-art-id="traffic-jam-color" aria-haspopup="dialog" aria-label="Traffic Jam. Seen on the FRIENDS set: hover to see the set photo. Open the Traffic Jam story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/traffic-jam-color.webp" alt="Traffic Jam: colored pencil drawing used in the hallway outside Ross' apartment on FRIENDS" width="1128" height="696" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-traffic-jam-set.webp" alt="Ross in the hallway outside his apartment with the Traffic Jam drawing on the wall" width="1200" height="798" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Traffic Jam</span>
+            </button>
+            <button type="button" class="bz-tv-card bz-tv-card--set" data-story="16" data-art-id="lady-godiva-neon" aria-haspopup="dialog" aria-label="Lady Godiva. Seen on the FRIENDS set: hover to see the set photo. Open the Lady Godiva story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/archive/lady-godiva-neon.webp" alt="Lady Godiva: neon painting seen on the strip club set on FRIENDS in Season 6" width="882" height="891" loading="lazy"><img class="bz-tv-card__set" src="assets/img/still-lady-godiva-set.webp" alt="The strip club set on FRIENDS with the Lady Godiva neon painting on the wall" width="1200" height="855" loading="lazy" aria-hidden="true"></span>
+              <span class="bz-tv-card__label">Lady Godiva</span>
+            </button>
+            <button type="button" class="bz-tv-card" data-story="17" data-art-id="monica-rachel-apt" aria-haspopup="dialog" aria-label="Monica &amp; Rachel&#x27;s Apt.. Open the Monica &amp; Rachel&#x27;s Apt. story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-monica-rachel-apt.webp" alt="Monica &amp; Rachel's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series" width="422" height="311" loading="lazy"></span>
+              <span class="bz-tv-card__label">Monica &amp; Rachel's Apt.</span>
+            </button>
+            <button type="button" class="bz-tv-card" data-story="18" data-art-id="joey-chandler-apt" aria-haspopup="dialog" aria-label="Joey &amp; Chandler&#x27;s Apt.. Open the Joey &amp; Chandler&#x27;s Apt. story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-joey-chandler-apt.webp" alt="Joey &amp; Chandler's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series" width="476" height="313" loading="lazy"></span>
+              <span class="bz-tv-card__label">Joey &amp; Chandler's Apt.</span>
+            </button>
+            <button type="button" class="bz-tv-card" data-story="19" data-art-id="ny-street" aria-haspopup="dialog" aria-label="NY Street. Open the NY Street story">
+              <span class="bz-tv-card__shot"><img class="bz-tv-card__art" src="assets/img/art-ny-street.webp" alt="NY Street: colored pencil and ink drawing from the FRIENDS cast and crew gift series" width="375" height="312" loading="lazy"></span>
+              <span class="bz-tv-card__label">NY Street</span>
+            </button>
+            </div>
+            <button type="button" class="bz-tv-scroll__nav bz-tv-scroll__nav--next" data-tv-scroll="1" aria-label="Scroll FRIENDS art right" aria-controls="bz-tv-row">&#8250;</button>
           </div>
 
           <div class="bz-friends__actions" data-reveal>
             <a class="bz-btn" href="https://2zwzfw-zs.myshopify.com/collections/friends" data-shop-link="friends" target="_blank" rel="noopener">
               Shop FRIENDS Collection <span aria-hidden="true">&#8599;</span>
             </a>
-            <button type="button" class="bz-btn bz-btn--ghost" data-jump-cat="tv-art">
-              Browse All TV Art <span aria-hidden="true">&#8595;</span>
-            </button>
           </div>
         </div>
       </section>
@@ -553,7 +606,7 @@
             <ul>
               <li><a href="#top">Home</a></li>
               <li><a href="#about">About &amp; Statement</a></li>
-              <li><a href="#friends">FRIENDS &amp; TV Art</a></li>
+              <li><a href="#friends">FRIENDS</a></li>
               <li><a href="#gallery">Gallery</a></li>
               <li><a href="#exhibits">Exhibits &amp; Credits</a></li>
               <li><a href="#contact">Contact</a></li>
@@ -592,7 +645,7 @@
         <h3 class="bz-exhibit-modal__title" id="bz-exhibit-title"></h3>
         <p class="bz-exhibit-modal__text" id="bz-exhibit-text"></p>
         <ol class="bz-exhibit-modal__list" id="bz-exhibit-list" hidden></ol>
-        <a class="bz-exhibit-modal__link" id="bz-exhibit-link" href="#friends" hidden>See the FRIENDS &amp; TV Art stories &darr;</a>
+        <a class="bz-exhibit-modal__link" id="bz-exhibit-link" href="#friends" hidden>See the FRIENDS stories &darr;</a>
       </div>
     </div>
   </div>
