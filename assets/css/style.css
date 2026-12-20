@@ -2738,7 +2738,14 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   text-align: center;
   gap: 14px;
 }
-#gallery .bz-gallery__head .bz-lead { margin-inline: auto; text-align: center; }
+#gallery .bz-gallery__subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+}
+#gallery .bz-gallery__head .bz-lead { margin: 0; text-align: center; }
 #gallery .bz-gallery__tools { justify-content: center; }
 #gallery .bz-filters { align-items: center; }
 #gallery .bz-filters__row--main,
