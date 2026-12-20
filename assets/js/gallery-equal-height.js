@@ -11,6 +11,7 @@
   var ratios = {};
   var busy = false;
   var pending = false;
+  var lastCols = 0;
 
   function cards() {
     return Array.prototype.slice.call(grid.querySelectorAll(".bz-card"));
@@ -39,20 +40,35 @@
     });
   }
 
+  function needsRewrap(cols) {
+    if (cols !== lastCols) return true;
+    var directCards = Array.prototype.slice.call(grid.children).filter(function (el) {
+      return el.classList && el.classList.contains("bz-card");
+    });
+    if (directCards.length > 0) return true;
+    return grid.querySelectorAll(".bz-eq-row").length === 0;
+  }
+
   function layout() {
     pending = false;
     var list = cards();
     if (!list.length) return;
     busy = true;
-    unwrap();
 
     var mobile = mobileMq.matches;
     var cols = mobile ? 2 : (tabletMq.matches ? 3 : 4);
     var gap = mobile ? 10 : 18;
     var W = grid.clientWidth;
+    if (!W) { busy = false; return; }
+
+    var rewrap = needsRewrap(cols);
+    if (rewrap) {
+      unwrap();
+      lastCols = cols;
+    }
+
     var items = list.map(function (card) { return { card: card, r: ratioOf(card) }; });
 
-    // Card chrome around the artwork: media padding + card border, and caption block height
     var first = list[0];
     var media = first.querySelector(".bz-card__media");
     var ms = getComputedStyle(media);
@@ -60,46 +76,35 @@
     var padX = parseFloat(ms.paddingLeft) + parseFloat(ms.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
     var padY = parseFloat(ms.paddingTop) + parseFloat(ms.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
 
-    // Reference height: what a square piece gets in the old equal columns
     var refH = (W - gap * (cols - 1)) / cols - padX;
     var maxH = refH * 1.2;
 
     function rowSum(row) { return row.reduce(function (s, it) { return s + it.r; }, 0); }
     function fitH(row) { return (W - gap * (row.length - 1) - padX * row.length) / rowSum(row); }
 
-    // Fixed number of pieces per row (4 desktop, 3 tablet, 2 mobile), same as before.
     var rows = [];
     for (var i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
-    var best = { rows: rows };
     var prevH = null;
-    var rowsFinal = best.rows;
 
-    // Very wide panoramas that cannot fit the width at H are shown as wide as the
-    // gallery allows (still the whole piece), centered on their own row.
-    rowsFinal.forEach(function (row) {
-      var wrap = document.createElement("div");
-      wrap.className = "bz-eq-row";
-      grid.appendChild(wrap);
-      var rowH;
-      if (row.length === cols) {
-        rowH = fitH(row);
-      } else {
-        rowH = Math.min(prevH || maxH, fitH(row), maxH);
+    rows.forEach(function (row) {
+      var wrap = null;
+      if (rewrap) {
+        wrap = document.createElement("div");
+        wrap.className = "bz-eq-row";
+        grid.appendChild(wrap);
       }
+      var rowH = row.length === cols ? fitH(row) : Math.min(prevH || maxH, fitH(row), maxH);
       prevH = rowH;
 
-      var used = 0;
       row.forEach(function (it) {
         var artW = it.r * rowH;
         it.card.style.width = (artW + padX) + "px";
-        media = it.card.querySelector(".bz-card__media");
-        media.style.height = (rowH + padY) + "px";
-        wrap.appendChild(it.card);
-        used += artW + padX;
+        var m = it.card.querySelector(".bz-card__media");
+        if (m) m.style.height = (rowH + padY) + "px";
+        if (wrap) wrap.appendChild(it.card);
       });
-      used += gap * (row.length - 1);
-      
     });
+
     grid.classList.add("bz-eq");
     busy = false;
   }

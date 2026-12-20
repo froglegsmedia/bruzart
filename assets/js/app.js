@@ -295,9 +295,7 @@
           '<h3 class="bz-card__title">' + item.title + '</h3>' +
           '<p class="bz-card__meta">' + [item.categoryLabel, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
         '</div>';
-      btn.addEventListener("click", function () {
-        openFromGallery(item, btn);
-      });
+
       frag.appendChild(btn);
     });
     gridEl.appendChild(frag);
@@ -428,6 +426,15 @@
   }
 
   function initGalleryAndLightbox() {
+    if (gridEl) {
+      gridEl.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".bz-card") : null;
+        if (!btn || !gridEl.contains(btn)) return;
+        var id = btn.getAttribute("data-art-id");
+        var item = currentList.find(function (a) { return a.id === id; }) || artworks.find(function (a) { return a.id === id; });
+        if (item) openFromGallery(item, btn);
+      });
+    }
     updateCounts();
     applyFilter("all");
 
