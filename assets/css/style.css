@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Human Generated Art";
+  src: url("../fonts/HumanGeneratedArt-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    BRUZART - Official Scott Bruza Portfolio
    Swirly Cosmic Purple Backdrop + Expressive Organic Gallery + Interactive Polaroids
@@ -921,7 +929,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 2. "Human Generated Art." as a handwritten studio note */
 .bz-hero__h1.bz-note {
   position: relative; display: inline-block;
-  font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  font-family: "Human Generated Art", "Segoe Print", "Comic Sans MS", cursive;
   font-weight: 700; text-transform: none; letter-spacing: 0;
   font-size: clamp(3.4rem, 5.6vw, 5.05rem);
   line-height: 0.95; margin: 6px 0 26px;
@@ -971,7 +979,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   animation: bz-marquee 46s linear infinite;
 }
 .bz-marquee__word {
-  font-family: "Caveat", "Segoe Print", cursive; font-weight: 700;
+  font-family: "Human Generated Art", "Segoe Print", cursive; font-weight: 700;
   font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1;
   letter-spacing: 0.01em; text-transform: none; white-space: nowrap;
   color: #fffaf0;
@@ -1028,7 +1036,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-hero-btn--secondary:hover span { transform: translate(2px, -2px); }
 .bz-hero__surprise {
   background: none; border: 0; padding: 6px 2px;
-  font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: 1.45rem; line-height: 1;
+  font-family: "Human Generated Art", "Segoe Print", cursive; font-weight: 700; font-size: 1.45rem; line-height: 1;
   color: #e9dcff; letter-spacing: 0.01em;
   display: inline-flex; align-items: center; gap: 6px;
   text-decoration: none;
@@ -1176,7 +1184,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-about__portrait-cap {
   position: absolute; right: 18px; bottom: 14px; z-index: 2;
   padding: 5px 14px; border-radius: 999px;
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1;
+  font-family: "Human Generated Art", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1;
   color: #1a0f2e; background: rgba(198, 244, 50, 0.94);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transform: rotate(-3deg);
   pointer-events: none;
@@ -1186,7 +1194,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-years__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 18px; }
 .bz-years__head .bz-eyebrow { margin-bottom: 0; flex-basis: 100%; }
 .bz-years__title {
-  margin: 0; font-family: "Caveat", cursive; font-weight: 700;
+  margin: 0; font-family: "Human Generated Art", cursive; font-weight: 700;
   font-size: clamp(2.2rem, 4.4vw, 3.2rem); line-height: 1; color: #fff;
   transform: rotate(-1.5deg); transform-origin: left center;
 }
@@ -1216,7 +1224,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .bz-years__frame img { display: block; height: 100%; width: auto; max-width: none; }
 .bz-years__cap {
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.25rem; line-height: 1.1;
+  font-family: "Human Generated Art", cursive; font-weight: 700; font-size: 1.25rem; line-height: 1.1;
   max-width: 260px;
 }
 
@@ -1233,7 +1241,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 .bz-photo-viewer__fig figcaption {
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; color: #fff;
+  font-family: "Human Generated Art", cursive; font-weight: 700; font-size: 1.6rem; color: #fff;
 }
 .bz-photo-viewer__close {
   position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
@@ -1273,7 +1281,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bz-filters { flex-direction: column; align-items: flex-start; gap: 12px; }
 .bz-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .bz-filters__label {
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1;
+  font-family: "Human Generated Art", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1;
   color: rgba(244, 236, 255, 0.72); min-width: 92px; transform: rotate(-2deg);
 }
 .bz-filter[data-cat="paintings"], .bz-filter[data-cat="figurative"], .bz-filter[data-cat="neon"], .bz-filter[data-cat="abstract"] { --a: var(--bz-lime); }
@@ -1705,7 +1713,7 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-lb-surprise {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 0;
   background: none; border: 0; cursor: pointer;
-  font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1;
+  font-family: "Human Generated Art", "Segoe Print", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1;
   color: #f4ecff; transition: color 0.2s;
 }
 .bz-lb-surprise__star { color: var(--bz-orange); font-size: 0.8em; }
@@ -1991,7 +1999,7 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-signup__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bz-signup__polaroid figcaption {
   display: block; padding: 12px 6px 16px; text-align: center;
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.55rem; line-height: 1.1; color: #261812;
+  font-family: "Human Generated Art", cursive; font-weight: 700; font-size: 1.55rem; line-height: 1.1; color: #261812;
 }
 .bz-signup__polaroid--scott { width: clamp(250px, 23vw, 330px); transform: rotate(-6deg) translate(-4%, -2%); z-index: 2; }
 .bz-signup__polaroid--scott .bz-signup__shot { aspect-ratio: 500 / 640; }
