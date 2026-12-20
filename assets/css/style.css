@@ -2905,3 +2905,11 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   #friends .bz-tv-scroll .bz-tv-card,
   #friends .bz-tv-scroll .bz-tv-card:last-child { flex-basis: calc((100% - 0.25 * var(--tv-gap)) / 1.25); max-width: none; padding: 0; }
 }
+
+/* FRIENDS section short description */
+#friends .bz-friends__title { margin-bottom: 10px; }
+#friends .bz-friends__desc {
+  margin: 0 auto clamp(16px, 2.2vw, 24px);
+  max-width: 680px;
+  text-align: center;
+}
