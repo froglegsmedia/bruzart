@@ -2813,3 +2813,42 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-tv-scroll__nav--prev { left: -6px; }
   .bz-tv-scroll__nav--next { right: -6px; }
 }
+
+/* ==========================================================================
+   FRIENDS: condensed row of set photos, hover shows the painting (Tyler)
+   ========================================================================== */
+#friends.bz-section { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); }
+#friends .bz-friends__title { margin-bottom: clamp(14px, 2vw, 22px); }
+#friends .bz-tv-scroll { margin-top: 0; }
+#friends .bz-tv-scroll .bz-tv-grid {
+  --tv-gap: 8px;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+#friends .bz-tv-scroll .bz-tv-card,
+#friends .bz-tv-scroll .bz-tv-card:last-child {
+  flex: 0 0 clamp(150px, 15.5vw, 196px);
+  gap: 6px; padding: 6px 6px 8px;
+}
+#friends .bz-tv-card__label { font-size: clamp(0.78rem, 0.9vw, 0.9rem); }
+#friends .bz-friends__actions { margin-top: clamp(14px, 2vw, 22px); }
+.bz-tv-card__shot img.bz-tv-card__set { opacity: 1; }
+.bz-tv-card__shot img.bz-tv-card__art {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bz-tv-card--set:hover .bz-tv-card__set { opacity: 0; }
+  .bz-tv-card--set:hover .bz-tv-card__art { opacity: 1; }
+}
+#friends .bz-tv-scroll__nav { width: 38px; height: 38px; font-size: 1.6rem; top: 50%; }
+@media (max-width: 640px) {
+  #friends.bz-section { padding-top: 32px; padding-bottom: 32px; }
+  #friends .bz-friends__title { margin-bottom: 12px; }
+  #friends .bz-tv-scroll .bz-tv-grid { --tv-gap: 6px; }
+  #friends .bz-tv-scroll .bz-tv-card,
+  #friends .bz-tv-scroll .bz-tv-card:last-child { flex-basis: 44vw; max-width: 190px; padding: 5px 5px 7px; }
+  #friends .bz-tv-scroll__nav { width: 34px; height: 34px; }
+}

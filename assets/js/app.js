@@ -637,12 +637,6 @@
         text: "Scott designed the chalkboard and wrote the text for the fictitious coffee labels made by Michael Bruza. The original board has been preserved and is on display at the Warner Bros. Film/TV museum, and it has been reproduced and sold in stores nationwide."
       },
       {
-        title: "Coffee House", badge: "Cast & Crew Gift · 1 of 4",
-        img: "assets/img/art-coffee-house.webp",
-        alt: "Overhead colored pencil drawing of Central Perk",
-        text: "An intimate overhead drawing of Central Perk created exclusively as a gift for the cast and crew of Friends. It was the first in a quartet of beloved set drawings released across consecutive seasons."
-      },
-      {
         title: "Fruit Toast", badge: "Season 3 · Central Perk",
         img: "assets/img/still-fruit-toast-set.webp",
         alt: "Matt LeBlanc as Joey with the Fruit Toast neon toaster sculpture on the FRIENDS set",
@@ -719,24 +713,6 @@
         img: "assets/img/still-lady-godiva-set.webp",
         alt: "The strip club set on FRIENDS with the Lady Godiva neon painting on the wall",
         text: "Lady Godiva, 1993. Acrylic, Neon on Canvas 36 × 36\". Seen on FRIENDS in the strip club set in Season 6."
-      },
-      {
-        title: "Monica & Rachel's Apt.", badge: "Cast & Crew Gift · 2 of 4",
-        img: "assets/img/art-monica-rachel-apt.webp",
-        alt: "Monica & Rachel's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
-        text: "Second in the four-part cast and crew gift series, packed with visual clues and tiny Easter eggs paying homage to the different production departments that brought the iconic purple apartment to life."
-      },
-      {
-        title: "Joey & Chandler's Apt.", badge: "Cast & Crew Gift · 3 of 4",
-        img: "assets/img/art-joey-chandler-apt.webp",
-        alt: "Joey & Chandler's Apt.: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
-        text: "Third in the Friends cast and crew quartet, weaving together references to the many gags, storylines, and evolving looks of the apartment across the hall, from the foosball table to the recliners."
-      },
-      {
-        title: "NY Street", badge: "Cast & Crew Gift · 4 of 4",
-        img: "assets/img/art-ny-street.webp",
-        alt: "NY Street: colored pencil and ink drawing from the FRIENDS cast and crew gift series",
-        text: "The fourth drawing in the Friends cast and crew gift set, peering down onto the famous Greenwich Village street outside Central Perk with hidden nods to the show's favorite moments."
       }
     ];
     var img = document.getElementById("bz-story-img");
