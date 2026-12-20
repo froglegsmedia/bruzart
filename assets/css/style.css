@@ -2852,3 +2852,14 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   #friends .bz-tv-scroll .bz-tv-card:last-child { flex-basis: 44vw; max-width: 190px; padding: 5px 5px 7px; }
   #friends .bz-tv-scroll__nav { width: 34px; height: 34px; }
 }
+
+/* Explore the Portfolio: every artwork shown at the same height, whole piece visible, rows fill the width */
+#bz-gallery-grid.bz-eq { display: flex; flex-direction: column; gap: 22px; }
+#bz-gallery-grid .bz-eq-row { display: flex; justify-content: flex-start; gap: 18px; }
+#bz-gallery-grid.bz-eq .bz-card { flex: 0 0 auto; content-visibility: visible; }
+#bz-gallery-grid.bz-eq .bz-card__media { aspect-ratio: auto; }
+#bz-gallery-grid.bz-eq .bz-card__media img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 640px) {
+  #bz-gallery-grid.bz-eq { gap: 14px; }
+  #bz-gallery-grid .bz-eq-row { gap: 10px; }
+}
