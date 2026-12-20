@@ -1,7 +1,8 @@
 /* Explore the Portfolio gallery: show every artwork at the same height.
    Each piece keeps its own proportions and stays fully visible. Pieces are packed
-   into rows that fill the gallery width, and every row on a page uses one shared
-   artwork height (the largest height at which every row fits). */
+   into rows that fill the gallery width. Each row gets its own artwork height, the
+   height at which that row fills the full width, so every full row is flush left
+   and flush right with even gaps. A short last row uses the previous row height. */
 (function () {
   var grid = document.getElementById("bz-gallery-grid");
   if (!grid) return;
@@ -69,13 +70,8 @@
     // Fixed number of pieces per row (4 desktop, 3 tablet, 2 mobile), same as before.
     var rows = [];
     for (var i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
-    // Shared height: every full row is scaled to fill the width at the same height,
-    // so use the smallest full-row height. A short last row keeps that height.
-    // Every row must fit the width at the shared height, so take the smallest row height.
-    // A short row of narrow pieces would allow a huge height, so cap it at maxH.
-    var best = { rows: rows, h: Math.min(Math.min.apply(null, rows.map(fitH)), maxH) };
-
-    var H = best.h;
+    var best = { rows: rows };
+    var prevH = null;
     var rowsFinal = best.rows;
 
     // Very wide panoramas that cannot fit the width at H are shown as wide as the
@@ -84,7 +80,14 @@
       var wrap = document.createElement("div");
       wrap.className = "bz-eq-row";
       grid.appendChild(wrap);
-      var rowH = H;
+      var rowH;
+      if (row.length === cols) {
+        rowH = fitH(row);
+      } else {
+        rowH = Math.min(prevH || maxH, fitH(row), maxH);
+      }
+      prevH = rowH;
+
       var used = 0;
       row.forEach(function (it) {
         var artW = it.r * rowH;

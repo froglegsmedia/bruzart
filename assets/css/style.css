@@ -2863,3 +2863,38 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   #bz-gallery-grid.bz-eq { gap: 14px; }
   #bz-gallery-grid .bz-eq-row { gap: 10px; }
 }
+
+/* ==========================================================================
+   FRIENDS: bigger set photo cards like the shop site, no titles, no scrollbar (Tyler)
+   ========================================================================== */
+#friends .bz-tv-scroll .bz-tv-grid {
+  --tv-gap: 14px;
+  padding: 4px 0 6px;
+  scrollbar-width: none;
+}
+#friends .bz-tv-scroll .bz-tv-grid::-webkit-scrollbar { display: none; height: 0; }
+#friends .bz-tv-scroll .bz-tv-card,
+#friends .bz-tv-scroll .bz-tv-card:last-child {
+  flex: 0 0 calc((100% - 2.3 * var(--tv-gap)) / 3.3);
+  gap: 0; padding: 0;
+  background: transparent; border: 0; border-radius: 0;
+  box-shadow: none;
+}
+#friends .bz-tv-card__shot {
+  width: 100%; aspect-ratio: 3 / 2;
+  border-radius: 0; background: transparent;
+}
+#friends .bz-tv-card__shot img.bz-tv-card__set { object-fit: cover; border-radius: 0; }
+#friends .bz-tv-card__shot img.bz-tv-card__art { object-fit: contain; }
+#friends .bz-tv-card__label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+#friends .bz-tv-card:hover, #friends .bz-tv-card:focus-visible { transform: none; box-shadow: none; border-color: transparent; }
+#friends .bz-tv-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#friends .bz-tv-scroll__nav { top: 50%; }
+@media (max-width: 640px) {
+  #friends .bz-tv-scroll .bz-tv-grid { --tv-gap: 8px; }
+  #friends .bz-tv-scroll .bz-tv-card,
+  #friends .bz-tv-scroll .bz-tv-card:last-child { flex-basis: calc((100% - 0.25 * var(--tv-gap)) / 1.25); max-width: none; padding: 0; }
+}
