@@ -948,31 +948,92 @@
     const tag = document.getElementById('bz-exhibit-tag');
     const title = document.getElementById('bz-exhibit-title');
     const text = document.getElementById('bz-exhibit-text');
+    const photosEl = document.getElementById('bz-exhibit-photos');
     const list = document.getElementById('bz-exhibit-list');
     const link = document.getElementById('bz-exhibit-link');
-    const m = makeSimpleModal(modal, closeBtn);
+    const m = bindSimpleModal(modal, closeBtn);
+
+    const exhibitPhotos = [
+      { src: 'assets/img/exhibits/exhibit-01-gvsu-2.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: neon sculptures on pedestals and framed works on a brick gallery wall', w: 1400, h: 900 },
+      { src: 'assets/img/exhibits/exhibit-02-gvsu-3.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: framed paintings and mixed-media pieces on a brick gallery wall', w: 1400, h: 926 },
+      { src: 'assets/img/exhibits/exhibit-03-gvsu-4.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: freestanding sculptures on white pedestals and paintings', w: 1400, h: 843 },
+      { src: 'assets/img/exhibits/exhibit-04-nyc.webp', caption: 'NY Art Expo NYC (1990)', alt: 'NY Art Expo in New York City, 1990: exhibition booth filled with framed Scott Bruza drawings and prints', w: 1400, h: 1196 },
+      { src: 'assets/img/exhibits/exhibit-05-la-loft-1.webp', caption: 'Downtown Loft LA (1993)', alt: 'Downtown Loft exhibition in Los Angeles, 1993: paintings and framed works arranged across the loft gallery', w: 1400, h: 986 },
+      { src: 'assets/img/exhibits/exhibit-06-la-loft-2.webp', caption: 'Downtown Loft LA (1993)', alt: "Downtown Loft exhibition in Los Angeles, 1993: darkened gallery view showing Scott Bruza's glowing neon paintings", w: 1400, h: 1000 },
+      { src: 'assets/img/exhibits/exhibit-07-burning-city-1995-2.webp', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: exhibition wall featuring Coffee Cup, Lady Godiva, and neon paintings', w: 1400, h: 1292 },
+      { src: 'assets/img/exhibits/exhibit-08-burning-city-1995-1.webp', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: row of framed drawings above sculptures on a gallery shelf', w: 1400, h: 924 },
+      { src: 'assets/img/exhibits/exhibit-09-mad-la-1.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: large painting flanked by two framed pieces on the gallery wall', w: 1400, h: 889 },
+      { src: 'assets/img/exhibits/exhibit-10-mad-la-3.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: gallery walls displaying Red Boat and Coffee Cup paintings', w: 1400, h: 958 },
+      { src: 'assets/img/exhibits/exhibit-11-mad-la-2.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: three large paintings hung across the main gallery wall', w: 1400, h: 905 },
+      { src: 'assets/img/exhibits/exhibit-12-mad-la-4.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: Surfer and Sunbather paintings on freestanding gallery walls', w: 1400, h: 902 }
+    ];
+
+    // Full-screen exhibit photo viewer (opens on top of 14 Gallery Shows popup)
+    const viewer = document.getElementById('bz-exhibit-viewer');
+    const evImg = document.getElementById('bz-ev-img');
+    const evCap = document.getElementById('bz-ev-cap');
+    const evClose = document.getElementById('bz-ev-close');
+    const evPrev = document.getElementById('bz-ev-prev');
+    const evNext = document.getElementById('bz-ev-next');
+    let evIdx = 0;
+    let evTrigger = null;
+
+    function showExhibitPhoto(i) {
+      evIdx = (i + exhibitPhotos.length) % exhibitPhotos.length;
+      if (evImg) { evImg.src = exhibitPhotos[evIdx].src; evImg.alt = exhibitPhotos[evIdx].alt; }
+      if (evCap) { evCap.textContent = exhibitPhotos[evIdx].caption; }
+    }
+    function openExhibitViewer(i, trigger) {
+      if (!viewer) return;
+      evTrigger = trigger || null;
+      showExhibitPhoto(i);
+      viewer.classList.add('is-open');
+      viewer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (evClose) evClose.focus();
+    }
+    function closeExhibitViewer() {
+      if (!viewer) return;
+      viewer.classList.remove('is-open');
+      viewer.setAttribute('aria-hidden', 'true');
+      if (!modal.classList.contains('is-open')) document.body.style.overflow = '';
+      if (evTrigger) evTrigger.focus();
+    }
+    if (viewer) {
+      if (evClose) evClose.addEventListener('click', closeExhibitViewer);
+      if (evPrev) evPrev.addEventListener('click', () => showExhibitPhoto(evIdx - 1));
+      if (evNext) evNext.addEventListener('click', () => showExhibitPhoto(evIdx + 1));
+      viewer.addEventListener('click', (e) => { if (e.target === viewer) closeExhibitViewer(); });
+      document.addEventListener('keydown', (e) => {
+        if (!viewer.classList.contains('is-open')) return;
+        if (e.key === 'Escape') { e.stopImmediatePropagation(); closeExhibitViewer(); }
+        else if (e.key === 'ArrowLeft') showExhibitPhoto(evIdx - 1);
+        else if (e.key === 'ArrowRight') showExhibitPhoto(evIdx + 1);
+      }, true);
+    }
+
     const shows = [
-      ['2015', 'Venice Gallery: Jimmy Kimmel Artists', 'Venice, CA'],
-      ['2005', 'Venice Gallery', 'Venice, CA'],
-      ['2001', 'Long Beach Gallery', 'Long Beach, CA'],
-      ['1998', 'Pasadena Gallery', 'Pasadena, CA'],
-      ['1997', 'Museum of Art Downtown LA', 'Los Angeles, CA'],
-      ['1995', 'Burning City Gallery', 'Beverly Hills, CA'],
-      ['1993', 'Roy G. Biv Gallery', 'Palm Springs, CA'],
-      ['1992', 'Mexico / LA Biennale', 'Los Angeles, CA'],
-      ['1991', 'Factory Place Gallery', 'Los Angeles, CA'],
-      ['1990', 'NY Art Expo', 'New York, NY'],
-      ['1987', 'Community House Gallery', 'Birmingham, MI'],
-      ['1986', 'BBAA Group Shows', 'Michigan'],
-      ['1985', 'Calder Fine Arts (Solo)', 'Grand Rapids, MI'],
-      ['1984', 'GVSU Student Show', 'Grand Rapids, MI']
+      ['2015', 'LA Art Show', 'Los Angeles'],
+      ['2014', 'Spectrum', 'Miami'],
+      ['2013', 'Art Basel', 'Miami'],
+      ['2013', 'Spectrum', 'Miami'],
+      ['2013', 'LA Art Show', 'Los Angeles'],
+      ['2012', 'Hive Gallery', 'Los Angeles'],
+      ['2003', 'Gallery 825', 'Los Angeles'],
+      ['1997', 'Madla Gallery', 'Los Angeles'],
+      ['1995', 'Burning City Gallery', 'Beverly Hills'],
+      ['1994', 'No Show Gallery', 'Santa Monica'],
+      ['1993', 'Downtown Loft', 'Los Angeles'],
+      ['1990', 'New York Art Expo', 'New York'],
+      ['1985', 'Grand Valley State University', 'Grand Rapids, MI'],
+      ['1984', 'Calder Gallery', 'Grand Rapids, MI']
     ];
     const data = [
-      { tag: 'TV \u00b7 1994-1999', title: 'FRIENDS', text: 'Scott\u2019s original paintings hung on the walls of Central Perk throughout Seasons 1-6, including \u201cCoffee Cup,\u201d \u201cCircle of Friends,\u201d \u201cNoah\u2019s Trip,\u201d \u201cLast Supper,\u201d and \u201cFalling Bricks.\u201d', img: 'assets/img/still-central-perk-couch.webp', alt: 'Central Perk set from FRIENDS with Scott Bruza paintings on the wall', link: true },
-      { tag: 'TV', title: 'Young Sheldon', text: 'Scott\u2019s painting \u201cTwo Lines\u201d was featured on screen in Young Sheldon.', img: 'assets/img/art-two-lines.webp', alt: 'Scott Bruza painting Two Lines, featured on Young Sheldon', link: false },
+      { tag: '1994-1999', title: 'FRIENDS', text: 'Featured artist on the Central Perk coffee house set for 6 seasons.', img: 'assets/img/still-coffee-cup-rachel.webp', alt: 'Rachel at Central Perk on FRIENDS with Coffee Cup painting behind her', link: true },
+      { tag: 'TV', title: 'Young Sheldon', text: 'Featured artwork on set in the CBS series.', img: 'assets/img/art-two-lines.webp', alt: 'Two Lines artwork by Scott Bruza featured on Young Sheldon', link: false },
       { tag: '1990-2020', title: 'Film & TV', text: '30 years of film & television set art, including The Neighborhood.', img: 'assets/img/still-circle-of-friends-rachel.webp', alt: 'FRIENDS scene with Scott Bruza painting Circle of Friends in the background', link: false },
       { tag: '2002', title: 'CPSA Award', text: 'Colored Pencil Society of America Award Winner, San Francisco.', img: '', alt: '', link: false },
-      { tag: '1984-2015', title: '14 Gallery Shows', text: '', img: 'assets/img/exhibits/exhibit-07-burning-city-1995-2.webp', alt: 'Burning City Gallery exhibition in Beverly Hills, 1995, featuring Scott Bruza paintings including Coffee Cup and Lady Godiva', list: shows, link: false }
+      { tag: '1984-2015', title: '14 Gallery Shows', text: '', photos: exhibitPhotos, list: shows, link: false }
     ];
     document.querySelectorAll('.bz-xtile[data-exhibit]').forEach((tile) => {
       tile.addEventListener('click', () => {
@@ -984,6 +1045,31 @@
         text.hidden = !d.text;
         if (d.img) { img.src = d.img; img.alt = d.alt; media.hidden = false; panel.classList.add('has-media'); }
         else { media.hidden = true; panel.classList.remove('has-media'); }
+        if (photosEl) {
+          photosEl.innerHTML = '';
+          if (d.photos && d.photos.length) {
+            d.photos.forEach((p, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'bz-exhibit-modal__photo';
+              btn.setAttribute('aria-label', 'View exhibit photo: ' + p.caption);
+              const im = document.createElement('img');
+              im.src = p.src;
+              im.alt = p.alt;
+              im.width = p.w;
+              im.height = p.h;
+              im.loading = 'lazy';
+              btn.appendChild(im);
+              btn.addEventListener('click', () => openExhibitViewer(idx, btn));
+              photosEl.appendChild(btn);
+            });
+            photosEl.hidden = false;
+            panel.classList.add('has-gallery');
+          } else {
+            photosEl.hidden = true;
+            panel.classList.remove('has-gallery');
+          }
+        }
         list.innerHTML = '';
         if (d.list) {
           d.list.forEach(([y, v, c]) => {
@@ -1081,7 +1167,6 @@
   }
 
   initExhibitPopups();
-  initExhibitGallery();
   initPolaroids();
   initReveal();
   initMobileNav();
