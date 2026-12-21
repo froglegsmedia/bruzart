@@ -948,24 +948,23 @@
     const tag = document.getElementById('bz-exhibit-tag');
     const title = document.getElementById('bz-exhibit-title');
     const text = document.getElementById('bz-exhibit-text');
-    const photosEl = document.getElementById('bz-exhibit-photos');
     const list = document.getElementById('bz-exhibit-list');
     const link = document.getElementById('bz-exhibit-link');
     const m = makeSimpleModal(modal, closeBtn);
 
     const exhibitPhotos = [
-      { src: 'assets/img/exhibits/exhibit-01-gvsu-2.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: neon sculptures on pedestals and framed works on a brick gallery wall', w: 1400, h: 900 },
-      { src: 'assets/img/exhibits/exhibit-02-gvsu-3.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: framed paintings and mixed-media pieces on a brick gallery wall', w: 1400, h: 926 },
-      { src: 'assets/img/exhibits/exhibit-03-gvsu-4.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: freestanding sculptures on white pedestals and paintings', w: 1400, h: 843 },
-      { src: 'assets/img/exhibits/exhibit-04-nyc.webp', caption: 'NY Art Expo NYC (1990)', alt: 'NY Art Expo in New York City, 1990: exhibition booth filled with framed Scott Bruza drawings and prints', w: 1400, h: 1196 },
-      { src: 'assets/img/exhibits/exhibit-05-la-loft-1.webp', caption: 'Downtown Loft LA (1993)', alt: 'Downtown Loft exhibition in Los Angeles, 1993: paintings and framed works arranged across the loft gallery', w: 1400, h: 986 },
-      { src: 'assets/img/exhibits/exhibit-06-la-loft-2.webp', caption: 'Downtown Loft LA (1993)', alt: "Downtown Loft exhibition in Los Angeles, 1993: darkened gallery view showing Scott Bruza's glowing neon paintings", w: 1400, h: 1000 },
-      { src: 'assets/img/exhibits/exhibit-07-burning-city-1995-2.webp', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: exhibition wall featuring Coffee Cup, Lady Godiva, and neon paintings', w: 1400, h: 1292 },
-      { src: 'assets/img/exhibits/exhibit-08-burning-city-1995-1.webp', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: row of framed drawings above sculptures on a gallery shelf', w: 1400, h: 924 },
-      { src: 'assets/img/exhibits/exhibit-09-mad-la-1.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: large painting flanked by two framed pieces on the gallery wall', w: 1400, h: 889 },
-      { src: 'assets/img/exhibits/exhibit-10-mad-la-3.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: gallery walls displaying Red Boat and Coffee Cup paintings', w: 1400, h: 958 },
-      { src: 'assets/img/exhibits/exhibit-11-mad-la-2.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: three large paintings hung across the main gallery wall', w: 1400, h: 905 },
-      { src: 'assets/img/exhibits/exhibit-12-mad-la-4.webp', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: Surfer and Sunbather paintings on freestanding gallery walls', w: 1400, h: 902 }
+      { src: 'assets/img/exhibits/exhibit-01-gvsu-2.webp', show: '1985|Grand Valley State University', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: neon sculptures on pedestals and framed works on a brick gallery wall', w: 1400, h: 900 },
+      { src: 'assets/img/exhibits/exhibit-02-gvsu-3.webp', show: '1985|Grand Valley State University', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: framed paintings and mixed-media pieces on a brick gallery wall', w: 1400, h: 926 },
+      { src: 'assets/img/exhibits/exhibit-03-gvsu-4.webp', show: '1985|Grand Valley State University', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: freestanding sculptures on white pedestals and paintings', w: 1400, h: 843 },
+      { src: 'assets/img/exhibits/exhibit-04-nyc.webp', show: '1990|New York Art Expo', caption: 'NY Art Expo NYC (1990)', alt: 'NY Art Expo in New York City, 1990: exhibition booth filled with framed Scott Bruza drawings and prints', w: 1400, h: 1196 },
+      { src: 'assets/img/exhibits/exhibit-05-la-loft-1.webp', show: '1993|Downtown Loft', caption: 'Downtown Loft LA (1993)', alt: 'Downtown Loft exhibition in Los Angeles, 1993: paintings and framed works arranged across the loft gallery', w: 1400, h: 986 },
+      { src: 'assets/img/exhibits/exhibit-06-la-loft-2.webp', show: '1993|Downtown Loft', caption: 'Downtown Loft LA (1993)', alt: "Downtown Loft exhibition in Los Angeles, 1993: darkened gallery view showing Scott Bruza's glowing neon paintings", w: 1400, h: 1000 },
+      { src: 'assets/img/exhibits/exhibit-07-burning-city-1995-2.webp', show: '1995|Burning City Gallery', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: exhibition wall featuring Coffee Cup, Lady Godiva, and neon paintings', w: 1400, h: 1292 },
+      { src: 'assets/img/exhibits/exhibit-08-burning-city-1995-1.webp', show: '1995|Burning City Gallery', caption: 'Burning City Gallery, Beverly Hills (1995)', alt: 'Burning City Gallery in Beverly Hills, 1995: row of framed drawings above sculptures on a gallery shelf', w: 1400, h: 924 },
+      { src: 'assets/img/exhibits/exhibit-09-mad-la-1.webp', show: '1997|Madla Gallery', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: large painting flanked by two framed pieces on the gallery wall', w: 1400, h: 889 },
+      { src: 'assets/img/exhibits/exhibit-10-mad-la-3.webp', show: '1997|Madla Gallery', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: gallery walls displaying Red Boat and Coffee Cup paintings', w: 1400, h: 958 },
+      { src: 'assets/img/exhibits/exhibit-11-mad-la-2.webp', show: '1997|Madla Gallery', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: three large paintings hung across the main gallery wall', w: 1400, h: 905 },
+      { src: 'assets/img/exhibits/exhibit-12-mad-la-4.webp', show: '1997|Madla Gallery', caption: 'MADLA Los Angeles (1997)', alt: 'MADLA exhibition in Los Angeles, 1997: Surfer and Sunbather paintings on freestanding gallery walls', w: 1400, h: 902 }
     ];
 
     // Full-screen exhibit photo viewer (opens on top of 14 Gallery Shows popup)
@@ -1045,40 +1044,39 @@
         text.hidden = !d.text;
         if (d.img) { img.src = d.img; img.alt = d.alt; media.hidden = false; panel.classList.add('has-media'); }
         else { media.hidden = true; panel.classList.remove('has-media'); }
-        if (photosEl) {
-          photosEl.innerHTML = '';
-          if (d.photos && d.photos.length) {
-            d.photos.forEach((p, idx) => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'bz-exhibit-modal__photo';
-              btn.setAttribute('aria-label', 'View exhibit photo: ' + p.caption);
-              const im = document.createElement('img');
-              im.src = p.src;
-              im.alt = p.alt;
-              im.width = p.w;
-              im.height = p.h;
-              im.loading = 'lazy';
-              btn.appendChild(im);
-              btn.addEventListener('click', () => openExhibitViewer(idx, btn));
-              photosEl.appendChild(btn);
-            });
-            photosEl.hidden = false;
-            panel.classList.add('has-gallery');
-          } else {
-            photosEl.hidden = true;
-            panel.classList.remove('has-gallery');
-          }
-        }
+        panel.classList.toggle('has-gallery', !!d.photos);
         list.innerHTML = '';
         if (d.list) {
+          list.classList.toggle('has-integrated', !!d.photos);
           d.list.forEach(([y, v, c]) => {
             const li = document.createElement('li');
             const ys = document.createElement('span'); ys.className = 'yr'; ys.textContent = y;
             const box = document.createElement('span');
             const vs = document.createElement('span'); vs.className = 'vn'; vs.textContent = v;
             const cs = document.createElement('span'); cs.className = 'ct'; cs.textContent = c;
-            box.append(vs, cs); li.append(ys, box); list.appendChild(li);
+            box.append(vs, cs); li.append(ys, box);
+            if (d.photos) {
+              const mine = d.photos.map((p, idx) => [p, idx]).filter(([p]) => p.show === y + '|' + v);
+              if (mine.length) {
+                li.classList.add('has-photos');
+                const row = document.createElement('div');
+                row.className = 'bz-exhibit-modal__rowphotos';
+                row.setAttribute('data-count', String(mine.length));
+                mine.forEach(([p, idx]) => {
+                  const btn = document.createElement('button');
+                  btn.type = 'button';
+                  btn.className = 'bz-exhibit-modal__photo';
+                  btn.setAttribute('aria-label', 'View exhibit photo: ' + p.caption);
+                  const im = document.createElement('img');
+                  im.src = p.src; im.alt = p.alt; im.width = p.w; im.height = p.h; im.loading = 'lazy';
+                  btn.appendChild(im);
+                  btn.addEventListener('click', () => openExhibitViewer(idx, btn));
+                  row.appendChild(btn);
+                });
+                li.appendChild(row);
+              }
+            }
+            list.appendChild(li);
           });
           list.hidden = false;
         } else { list.hidden = true; }

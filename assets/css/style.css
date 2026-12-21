@@ -2941,21 +2941,34 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 
 
 /* ==========================================================================
-   14 Gallery Shows popup: 12 real exhibit photos from scottbruza.com/exhibits
+   14 Gallery Shows popup: each show's exhibit photos sit under its own row
    ========================================================================== */
 .bz-exhibit-modal__panel.has-gallery {
-  width: min(960px, 100%);
+  width: min(920px, 100%);
 }
-.bz-exhibit-modal__photos {
-  width: 100%;
+.bz-exhibit-modal__list.has-integrated {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bz-exhibit-modal__list li.has-photos {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 12px 0 16px;
+}
+.bz-exhibit-modal__rowphotos {
+  grid-column: 2 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin: 4px 0 10px;
+  margin-top: 8px;
   align-items: start;
 }
-.bz-exhibit-modal__photos[hidden] {
-  display: none;
+.bz-exhibit-modal__rowphotos[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 420px;
+}
+.bz-exhibit-modal__rowphotos[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .bz-exhibit-modal__photo {
   display: block;
@@ -2986,8 +2999,12 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   z-index: 1200;
 }
 @media (max-width: 720px) {
-  .bz-exhibit-modal__photos {
+  .bz-exhibit-modal__rowphotos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+  .bz-exhibit-modal__rowphotos[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
   }
 }
