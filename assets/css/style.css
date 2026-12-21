@@ -3036,26 +3036,26 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 .bz-cutout-bridge {
   display: flex;
   justify-content: center;
-  padding: 6px 16px;
+  padding: 2px 16px;
   position: relative;
 }
 .bz-cutout-bridge img {
   display: block;
   height: auto;
-  filter: drop-shadow(0 10px 18px rgba(8, 2, 18, 0.45));
+  filter: drop-shadow(0 6px 10px rgba(8, 2, 18, 0.4));
 }
-.bz-cutout-bridge--blueboy img { width: clamp(150px, 12.8vw, 184px); transform: rotate(-2deg); }
-.bz-cutout-bridge--dog img { width: clamp(185px, 15.3vw, 220px); transform: rotate(2deg); }
-.bz-cutout-bridge--horsegirl img { width: clamp(205px, 16.7vw, 240px); }
+.bz-cutout-bridge--blueboy img { width: clamp(84px, 6.6vw, 95px); transform: rotate(-2deg); }
+.bz-cutout-bridge--dog img { width: clamp(100px, 8vw, 115px); transform: rotate(2deg); }
+.bz-cutout-bridge--horsegirl img { width: clamp(108px, 8.7vw, 125px); }
 @media (max-width: 640px) {
   #about.bz-section { padding-bottom: 14px; }
   #friends.bz-section { padding-top: 18px; padding-bottom: 20px; }
   #gallery.bz-section { padding-top: 16px; }
   #exhibits.bz-section { padding-bottom: 18px; }
   #contact.bz-section { padding-top: 18px; }
-  .bz-cutout-bridge--blueboy img { width: clamp(126px, 37vw, 144px); }
-  .bz-cutout-bridge--dog img { width: clamp(150px, 44vw, 172px); }
-  .bz-cutout-bridge--horsegirl img { width: clamp(168px, 48vw, 190px); }
+  .bz-cutout-bridge--blueboy img { width: clamp(68px, 19.5vw, 76px); }
+  .bz-cutout-bridge--dog img { width: clamp(78px, 22.5vw, 88px); }
+  .bz-cutout-bridge--horsegirl img { width: clamp(84px, 24.4vw, 95px); }
 }
 
 /* FRIENDS grabs: neon purple outline and glow, matching the shop's SEEN ON FRIENDS cards (Tyler) */
@@ -3096,12 +3096,3 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 
 /* Peace character at the very bottom of the page */
 .bz-peace-bridge--bottom { padding: clamp(28px, 4vw, 48px) 16px clamp(28px, 4vw, 48px); }
-
-/* Animals move with the scroll (Blue Boy, The Dog, Horse and Girl). Transforms are set by app.js. */
-.bz-cutout-bridge { overflow: hidden; }
-.bz-cutout-bridge img { will-change: transform; }
-@media (prefers-reduced-motion: reduce) {
-  .bz-cutout-bridge img { will-change: auto; transform: none; }
-  .bz-cutout-bridge--blueboy img { transform: rotate(-2deg); }
-  .bz-cutout-bridge--dog img { transform: rotate(2deg); }
-}
