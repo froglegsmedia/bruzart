@@ -626,76 +626,76 @@
     if (!pieces.length) return;
     var STORIES = [
       {
-        title: "Coffee Cup", badge: "Season 2 · Central Perk",
+        title: "Coffee Cup", badge: "Season 2 · Coffee House",
         img: "assets/img/still-coffee-cup-rachel.webp",
-        alt: "Rachel at Central Perk on FRIENDS with Scott's Coffee Cup painting on the wall behind her",
-        text: "Seen inside Central Perk during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a 'Lights on Broadway' touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming."
+        alt: "Rachel at the coffee house on FRIENDS with Scott's Coffee Cup painting on the wall behind her",
+        text: "Seen inside the coffee house during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a 'Lights on Broadway' touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming."
       },
       {
         title: "Circle of Friends", badge: "Pilot & Seasons 1 & 4",
         img: "assets/img/still-circle-of-friends-rachel.webp",
-        alt: "Rachel at Central Perk on FRIENDS with Scott's Circle of Friends painting on the wall behind her",
-        text: "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
+        alt: "Rachel at the coffee house on FRIENDS with Scott's Circle of Friends painting on the wall behind her",
+        text: "One of the most recognized coffee house paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red."
       },
       {
-        title: "The Central Perk Menu Board", badge: "Warner Bros. Museum",
+        title: "The Coffee House Menu Board", badge: "Warner Bros. Museum",
         img: "assets/img/still-menu-board-set.webp",
-        alt: "Scott Bruza on a ladder creating the Central Perk menu board on the FRIENDS set",
+        alt: "Scott Bruza on a ladder creating the coffee house menu board on the FRIENDS set",
         text: "Scott designed the chalkboard and wrote the text for the fictitious coffee labels made by Michael Bruza. The original board has been preserved and is on display at the Warner Bros. Film/TV museum, and it has been reproduced and sold in stores nationwide."
       },
       {
-        title: "Fruit Toast", badge: "Season 3 · Central Perk",
+        title: "Fruit Toast", badge: "Season 3 · Coffee House",
         img: "assets/img/still-fruit-toast-set.webp",
         alt: "Matt LeBlanc as Joey with the Fruit Toast neon toaster sculpture on the FRIENDS set",
         text: "Fruit Toast, 1985. 1950\"s Toaster, Neon 14 × 24\". Seen on FRIENDS in the Coffee House in Season 3."
       },
       {
-        title: "Downtown", badge: "Season 4 · Central Perk",
+        title: "Downtown", badge: "Season 4 · Coffee House",
         img: "assets/img/still-downtown-set.webp",
-        alt: "Chandler, Joey and Ross in Central Perk with the Downtown painting on the wall behind them",
-        text: "Seen in Central Perk during Season 4 of Friends. Filled with characters out on dates across neon-lit New York City, it fit right into the heart of the show's Manhattan dating storylines."
+        alt: "Chandler, Joey and Ross in the coffee house with the Downtown painting on the wall behind them",
+        text: "Seen in the coffee house during Season 4 of Friends. Filled with characters out on dates across neon-lit New York City, it fit right into the heart of the show's Manhattan dating storylines."
       },
       {
-        title: "Noah's Trip", badge: "Season 6 · Central Perk",
+        title: "Noah's Trip", badge: "Season 6 · Coffee House",
         img: "assets/img/still-noahs-trip.webp",
-        alt: "Noah's Trip painting hanging on the Central Perk wall in Season 6 of FRIENDS",
-        text: "Featured in Central Perk at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor."
+        alt: "Noah's Trip painting hanging on the coffee house wall in Season 6 of FRIENDS",
+        text: "Featured in the coffee house at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor."
       },
       {
-        title: "Peace", badge: "Central Perk · Fourth Wall",
+        title: "Peace", badge: "Coffee House · Fourth Wall",
         img: "assets/img/still-peace-set.webp",
-        alt: "The Peace painting with its yellow neon hanging on the Central Perk wall on the FRIENDS set",
-        text: "An homage to the 1960s peace and love movement featuring glowing yellow neon. Seen through Central Perk's front window and used on the set's 'fourth wall' whenever reverse camera angles needed to hide the live studio audience."
+        alt: "The Peace painting with its yellow neon hanging on the coffee house wall on the FRIENDS set",
+        text: "An homage to the 1960s peace and love movement featuring glowing yellow neon. Seen through the coffee house's front window and used on the set's 'fourth wall' whenever reverse camera angles needed to hide the live studio audience."
       },
       {
-        title: "Peace Dove", badge: "Season 2 · Central Perk",
+        title: "Peace Dove", badge: "Season 2 · Coffee House",
         img: "assets/img/still-peace-dove-set.webp",
-        alt: "Chandler in Central Perk with the Peace Dove drawing on the wall behind him",
-        text: "A large colored pencil drawing by Scott that hung next to the Coffee Cup painting in Central Perk in Season 2 of FRIENDS."
+        alt: "Chandler in the coffee house with the Peace Dove drawing on the wall behind him",
+        text: "A large colored pencil drawing by Scott that hung next to the Coffee Cup painting in the coffee house in Season 2 of FRIENDS."
       },
       {
-        title: "House Party", badge: "Season 2 · Central Perk",
+        title: "House Party", badge: "Season 2 · Coffee House",
         img: "assets/img/still-house-party-set.webp",
-        alt: "Phoebe in Central Perk with the House Party and Peace Dove drawings on the wall behind her",
-        text: "A colored pencil drawing by Scott that hung next to the Coffee Cup painting on the back wall of Central Perk in Season 2 of FRIENDS. It is a picture of a friend's actual home."
+        alt: "Phoebe in the coffee house with the House Party and Peace Dove drawings on the wall behind her",
+        text: "A colored pencil drawing by Scott that hung next to the Coffee Cup painting on the back wall of the coffee house in Season 2 of FRIENDS. It is a picture of a friend's actual home."
       },
       {
-        title: "Three Faces 1", badge: "Central Perk",
+        title: "Three Faces 1", badge: "Coffee House",
         img: "assets/img/still-three-faces-set.webp",
-        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
-        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+        alt: "The Three Faces drawings stacked on the coffee house wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
       },
       {
-        title: "Three Faces 2", badge: "Central Perk",
+        title: "Three Faces 2", badge: "Coffee House",
         img: "assets/img/still-three-faces-set.webp",
-        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
-        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+        alt: "The Three Faces drawings stacked on the coffee house wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
       },
       {
-        title: "Three Faces 3", badge: "Central Perk",
+        title: "Three Faces 3", badge: "Coffee House",
         img: "assets/img/still-three-faces-set.webp",
-        alt: "The Three Faces drawings stacked on the Central Perk wall on the FRIENDS set",
-        text: "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+        alt: "The Three Faces drawings stacked on the coffee house wall on the FRIENDS set",
+        text: "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
       },
       {
         title: "Abstract 1", badge: "Season 2 · Ross's Apartment",
@@ -1028,7 +1028,7 @@
       ['1984', 'Calder Gallery', 'Grand Rapids, MI']
     ];
     const data = [
-      { tag: '1994-1999', title: 'FRIENDS', text: 'Featured artist on the Central Perk coffee house set for 6 seasons.', img: 'assets/img/still-coffee-cup-rachel.webp', alt: 'Rachel at Central Perk on FRIENDS with Coffee Cup painting behind her', link: true },
+      { tag: '1994-1999', title: 'FRIENDS', text: 'Featured artist on the coffee house set on FRIENDS for 6 seasons.', img: 'assets/img/still-coffee-cup-rachel.webp', alt: 'Rachel at the coffee house on FRIENDS with Coffee Cup painting behind her', link: true },
       { tag: 'TV', title: 'Young Sheldon', text: 'Featured artwork on set in the CBS series.', img: 'assets/img/art-two-lines.webp', alt: 'Two Lines artwork by Scott Bruza featured on Young Sheldon', link: false },
       { tag: '1990-2020', title: 'Film & TV', text: '30 years of film & television set art, including The Neighborhood.', img: 'assets/img/still-circle-of-friends-rachel.webp', alt: 'FRIENDS scene with Scott Bruza painting Circle of Friends in the background', link: false },
       { tag: '2002', title: 'CPSA Award', text: 'Colored Pencil Society of America Award Winner, San Francisco.', img: '', alt: '', link: false },

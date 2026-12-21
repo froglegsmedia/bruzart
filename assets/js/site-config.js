@@ -190,11 +190,11 @@ window.BRUZART_ARTWORKS = [
     "title": "Noah's Trip",
     "category": "figurative",
     "categoryLabel": "Paintings: Figurative",
-    "year": "Season 6 · Central Perk",
+    "year": "Season 6 · Coffee House",
     "medium": "Acrylic Painting on Canvas",
     "image": "assets/img/art-noahs-trip.webp",
     "featured": true,
-    "story": "Featured in Central Perk at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor.",
+    "story": "Featured in the coffee house at the end of Season 6 of Friends. Indicative of Scott's colorful, satirical style, a playful storybook twist under swirling starry skies that matched the show's lighthearted humor.",
     "group": "paintings",
     "tvArt": true
   },
@@ -225,10 +225,10 @@ window.BRUZART_ARTWORKS = [
     "title": "Downtown",
     "category": "figurative",
     "categoryLabel": "Paintings: Figurative",
-    "year": "Season 4 · Central Perk",
+    "year": "Season 4 · Coffee House",
     "medium": "Acrylic Painting on Canvas",
     "image": "assets/img/art-downtown.webp",
-    "story": "Seen in Central Perk during Season 4 of Friends. Filled with characters out on dates across neon-lit New York City, it fit right into the heart of the show's Manhattan dating storylines.",
+    "story": "Seen in the coffee house during Season 4 of Friends. Filled with characters out on dates across neon-lit New York City, it fit right into the heart of the show's Manhattan dating storylines.",
     "group": "paintings",
     "tvArt": true
   },
@@ -605,7 +605,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "Acrylic, Stucco & Neon on Panel · 36\" × 48\"",
     "image": "assets/img/art-circle-of-friends.webp",
     "featured": true,
-    "story": "One of the most recognized Central Perk paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red.",
+    "story": "One of the most recognized coffee house paintings from Friends. It hung on the back wall of the coffee house in the pilot episode (Rachel's introduction) and stayed throughout Season 1 with a glowing purple neon figure, then returned in Season 4 with the neon switched to red.",
     "group": "paintings",
     "tvArt": true
   },
@@ -618,7 +618,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "Acrylic & Red Neon on Canvas",
     "image": "assets/img/art-coffee-cup.webp",
     "featured": true,
-    "story": "Seen inside Central Perk during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a 'Lights on Broadway' touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming.",
+    "story": "Seen inside the coffee house during Season 2 of Friends. A New York cab-colored coffee cup hovers above Manhattan streets with glowing red neon steam for a 'Lights on Broadway' touch. Fun detail: the taxi cup was originally painted aqua, then changed to buttery gold just before filming.",
     "group": "paintings",
     "tvArt": true
   },
@@ -804,10 +804,10 @@ window.BRUZART_ARTWORKS = [
     "title": "Peace",
     "category": "neon",
     "categoryLabel": "Paintings: Neon",
-    "year": "Multi-Season · Central Perk",
+    "year": "Multi-Season · Coffee House",
     "medium": "Acrylic & Yellow Neon on Canvas",
     "image": "assets/img/art-peace.webp",
-    "story": "An homage to the 1960s peace and love movement featuring glowing yellow neon. Seen through Central Perk's front window and used on the set's 'fourth wall' whenever reverse camera angles needed to hide the live studio audience.",
+    "story": "An homage to the 1960s peace and love movement featuring glowing yellow neon. Seen through the coffee house's front window and used on the set's 'fourth wall' whenever reverse camera angles needed to hide the live studio audience.",
     "group": "paintings",
     "tvArt": true
   },
@@ -3055,14 +3055,14 @@ window.BRUZART_ARTWORKS = [
   },
   {
     "id": "coffee-house",
-    "title": "Coffee House (Central Perk)",
+    "title": "Coffee House",
     "category": "tv-art",
     "categoryLabel": "TV Art",
     "year": "Cast & Crew Gift Series · #1 of 4",
     "medium": "Colored Pencil & Ink Set Drawing",
     "image": "assets/img/art-coffee-house.webp",
     "featured": true,
-    "story": "An intimate overhead drawing of Central Perk created exclusively as a gift for the cast and crew of Friends. It was the first in a quartet of beloved set drawings released across consecutive seasons.",
+    "story": "An intimate overhead drawing of the coffee house created exclusively as a gift for the cast and crew of Friends. It was the first in a quartet of beloved set drawings released across consecutive seasons.",
     "group": "tv-art",
     "tvArt": true
   },
@@ -3098,7 +3098,7 @@ window.BRUZART_ARTWORKS = [
     "year": "Cast & Crew Gift Series · #4 of 4",
     "medium": "Colored Pencil & Ink Set Drawing",
     "image": "assets/img/art-ny-street.webp",
-    "story": "The fourth drawing in the Friends cast and crew gift set, peering down onto the famous Greenwich Village street outside Central Perk with hidden nods to the show's favorite moments.",
+    "story": "The fourth drawing in the Friends cast and crew gift set, peering down onto the famous Greenwich Village street outside the coffee house with hidden nods to the show's favorite moments.",
     "group": "tv-art",
     "tvArt": true
   },
@@ -3112,7 +3112,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "",
     "image": "assets/img/archive/peace-dove.webp",
     "tvArt": true,
-    "story": "A large colored pencil drawing by Scott that hung next to the Coffee Cup painting in Central Perk in Season 2 of FRIENDS."
+    "story": "A large colored pencil drawing by Scott that hung next to the Coffee Cup painting in the coffee house in Season 2 of FRIENDS."
   },
   {
     "id": "house-party",
@@ -3124,7 +3124,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "",
     "image": "assets/img/archive/house-party.webp",
     "tvArt": true,
-    "story": "A colored pencil drawing by Scott that hung next to the Coffee Cup painting on the back wall of Central Perk in Season 2 of FRIENDS. It is a picture of a friend's actual home."
+    "story": "A colored pencil drawing by Scott that hung next to the Coffee Cup painting on the back wall of the coffee house in Season 2 of FRIENDS. It is a picture of a friend's actual home."
   },
   {
     "id": "three-faces-1",
@@ -3136,7 +3136,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "",
     "image": "assets/img/archive/three-faces-1.webp",
     "tvArt": true,
-    "story": "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+    "story": "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
   },
   {
     "id": "three-faces-2",
@@ -3148,7 +3148,7 @@ window.BRUZART_ARTWORKS = [
     "medium": "",
     "image": "assets/img/archive/three-faces-2.webp",
     "tvArt": true,
-    "story": "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+    "story": "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
   },
   {
     "id": "three-faces-3",
@@ -3160,17 +3160,17 @@ window.BRUZART_ARTWORKS = [
     "medium": "",
     "image": "assets/img/archive/three-faces-3.webp",
     "tvArt": true,
-    "story": "One of the faces by Scott seen on the back wall of the Central Perk set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
+    "story": "One of the faces by Scott seen on the back wall of the coffee house set on FRIENDS for several seasons. The faces were moved around to different spots as new artwork came in, and they are reminiscent of the thespian faces of Comedy and Tragedy."
   },
   {
-    "id": "central-perk-menu-board",
-    "title": "Central Perk Menu Board",
+    "id": "coffee-house-menu-board",
+    "title": "Coffee House Menu Board",
     "category": "tv-art",
     "categoryLabel": "TV Art",
     "group": "tv-art",
     "year": "",
     "medium": "",
-    "image": "assets/img/archive/central-perk-menu-board.webp",
+    "image": "assets/img/archive/coffee-house-menu-board.webp",
     "tvArt": true,
     "story": "Scott designed the chalkboard and wrote the text for the fictitious coffee labels made by Michael Bruza. The original board has been preserved and is on display at the Warner Bros. Film/TV museum, and it has been reproduced and sold in stores nationwide."
   },
