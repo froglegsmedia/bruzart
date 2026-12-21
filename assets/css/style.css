@@ -3010,7 +3010,7 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 
 
-/* Peace character: moved to the very bottom of the page (below the footer) */
+/* Peace character */
 .bz-peace-bridge {
   display: flex;
   justify-content: center;
@@ -3026,37 +3026,7 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-peace-bridge img { width: clamp(180px, 52vw, 210px); }
 }
 
-/* Character cutouts as section dividers: Blue Boy (About > FRIENDS), The Dog (FRIENDS > Gallery), Horse and Girl (Exhibits > Connect) */
-#about.bz-section { padding-bottom: clamp(14px, 1.8vw, 24px); }
-#friends.bz-section { padding-top: clamp(18px, 2.2vw, 30px); padding-bottom: clamp(20px, 2.4vw, 32px); }
-#gallery.bz-section { padding-top: clamp(18px, 2.2vw, 32px); }
-/* Horse and Girl moved below Exhibits: tighten Exhibits bottom and Contact top around it */
-#exhibits.bz-section { padding-bottom: clamp(20px, 2.5vw, 36px); }
-#contact.bz-section { padding-top: clamp(20px, 2.5vw, 36px); }
-.bz-cutout-bridge {
-  display: flex;
-  justify-content: center;
-  padding: 2px 16px;
-  position: relative;
-}
-.bz-cutout-bridge img {
-  display: block;
-  height: auto;
-  filter: drop-shadow(0 6px 10px rgba(8, 2, 18, 0.4));
-}
-.bz-cutout-bridge--blueboy img { width: clamp(84px, 6.6vw, 95px); transform: rotate(-2deg); }
-.bz-cutout-bridge--dog img { width: clamp(100px, 8vw, 115px); transform: rotate(2deg); }
-.bz-cutout-bridge--horsegirl img { width: clamp(108px, 8.7vw, 125px); }
-@media (max-width: 640px) {
-  #about.bz-section { padding-bottom: 14px; }
-  #friends.bz-section { padding-top: 18px; padding-bottom: 20px; }
-  #gallery.bz-section { padding-top: 16px; }
-  #exhibits.bz-section { padding-bottom: 18px; }
-  #contact.bz-section { padding-top: 18px; }
-  .bz-cutout-bridge--blueboy img { width: clamp(68px, 19.5vw, 76px); }
-  .bz-cutout-bridge--dog img { width: clamp(78px, 22.5vw, 88px); }
-  .bz-cutout-bridge--horsegirl img { width: clamp(84px, 24.4vw, 95px); }
-}
+/* Animal cutout dividers removed for now (Tyler). Section spacing restored to the defaults. */
 
 /* FRIENDS grabs: neon purple outline and glow, matching the shop's SEEN ON FRIENDS cards (Tyler) */
 #friends .bz-tv-scroll .bz-tv-card,
@@ -3094,5 +3064,8 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   #friends .bz-tv-scroll .bz-tv-card:last-child { border-radius: 9px; }
 }
 
-/* Peace character at the very bottom of the page */
-.bz-peace-bridge--bottom { padding: clamp(28px, 4vw, 48px) 16px clamp(28px, 4vw, 48px); }
+/* Peace character directly under the email list, above the footer */
+.bz-peace-bridge--bottom { padding: 0 16px clamp(8px, 1.5vw, 16px); margin-top: clamp(-20px, -1.5vw, -8px); }
+@media (max-width: 640px) {
+  .bz-peace-bridge--bottom { margin-top: -12px; padding-bottom: 4px; }
+}
