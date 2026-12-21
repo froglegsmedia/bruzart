@@ -951,7 +951,7 @@
     const photosEl = document.getElementById('bz-exhibit-photos');
     const list = document.getElementById('bz-exhibit-list');
     const link = document.getElementById('bz-exhibit-link');
-    const m = bindSimpleModal(modal, closeBtn);
+    const m = makeSimpleModal(modal, closeBtn);
 
     const exhibitPhotos = [
       { src: 'assets/img/exhibits/exhibit-01-gvsu-2.webp', caption: 'GVSU Grand Rapids (1985)', alt: 'Grand Valley State University exhibit in Grand Rapids, 1985: neon sculptures on pedestals and framed works on a brick gallery wall', w: 1400, h: 900 },
@@ -1090,82 +1090,6 @@
   }
 
   initTimelineFace();
-  function initExhibitGallery() {
-    var track = document.getElementById("bz-exhibit-row");
-    if (track) {
-      var wrap = track.closest(".bz-exhibit-gallery");
-      var prevScroll = wrap ? wrap.querySelector('[data-exhibit-scroll="-1"]') : null;
-      var nextScroll = wrap ? wrap.querySelector('[data-exhibit-scroll="1"]') : null;
-      var step = function () { return Math.max(240, Math.round(track.clientWidth * 0.8)); };
-      var sync = function () {
-        if (!prevScroll || !nextScroll) return;
-        var max = track.scrollWidth - track.clientWidth;
-        prevScroll.disabled = track.scrollLeft <= 2;
-        nextScroll.disabled = max <= 2 || track.scrollLeft >= max - 2;
-      };
-      if (prevScroll) prevScroll.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
-      if (nextScroll) nextScroll.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
-      track.addEventListener("scroll", sync, { passive: true });
-      window.addEventListener("resize", sync);
-      sync();
-    }
-
-    var viewer = document.getElementById("bz-exhibit-viewer");
-    if (!viewer) return;
-    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-exhibit-photo]"));
-    if (!triggers.length) return;
-    var photos = triggers.map(function (el) {
-      var img = el.querySelector("img");
-      return {
-        src: img ? img.getAttribute("src") : "",
-        alt: img ? img.getAttribute("alt") : "",
-        caption: el.getAttribute("data-exhibit-caption") || ""
-      };
-    });
-    var imgEl = document.getElementById("bz-ev-img");
-    var capEl = document.getElementById("bz-ev-cap");
-    var closeBtn = document.getElementById("bz-ev-close");
-    var prevBtn = document.getElementById("bz-ev-prev");
-    var nextBtn = document.getElementById("bz-ev-next");
-    var idx = 0;
-    var lastTrigger = null;
-
-    function showPhoto(i) {
-      idx = (i + photos.length) % photos.length;
-      imgEl.src = photos[idx].src;
-      imgEl.alt = photos[idx].alt;
-      capEl.textContent = photos[idx].caption;
-    }
-    function open(trigger) {
-      lastTrigger = trigger;
-      var i = parseInt(trigger.getAttribute("data-exhibit-photo"), 10) || 0;
-      showPhoto(i);
-      viewer.classList.add("is-open");
-      viewer.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      if (closeBtn) closeBtn.focus();
-    }
-    function close() {
-      viewer.classList.remove("is-open");
-      viewer.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      if (lastTrigger) lastTrigger.focus();
-    }
-    triggers.forEach(function (el) {
-      el.addEventListener("click", function () { open(el); });
-    });
-    if (closeBtn) closeBtn.addEventListener("click", close);
-    if (prevBtn) prevBtn.addEventListener("click", function () { showPhoto(idx - 1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { showPhoto(idx + 1); });
-    viewer.addEventListener("click", function (e) { if (e.target === viewer) close(); });
-    document.addEventListener("keydown", function (e) {
-      if (!viewer.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") showPhoto(idx - 1);
-      else if (e.key === "ArrowRight") showPhoto(idx + 1);
-    });
-  }
-
   initExhibitPopups();
   initPolaroids();
   initReveal();
