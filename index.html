@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=credit-badge">
+  <link rel="stylesheet" href="assets/css/style.css?v=peace-exhibits">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -309,7 +309,12 @@
       </section>
 
       <!-- FRIENDS & TV ART SPOTLIGHT -->
-      <section class="bz-section" id="friends">
+      <section class="bz-section bz-friends--neon" id="friends">
+        <div class="bz-friends__neon-glow" aria-hidden="true">
+          <span class="bz-friends__pool bz-friends__pool--1"></span>
+          <span class="bz-friends__pool bz-friends__pool--2"></span>
+          <span class="bz-friends__pool bz-friends__pool--3"></span>
+        </div>
         <div class="bz-wrap bz-friends">
           <h2 class="bz-heading bz-friends__title" data-reveal><span class="bz-friends__quote">&ldquo;</span>FRIENDS<span class="bz-friends__quote">&rdquo;</span></h2>
           <p class="bz-lead bz-friends__desc" data-reveal>Scott worked in set decoration on FRIENDS, where his original artwork appeared in episodes across the show. Hover any scene to see the piece.</p>
@@ -512,8 +517,55 @@
               <span class="bz-xtile__plus" aria-hidden="true">+</span>
             </button>
           </div>
+
+          <div class="bz-exhibit-gallery" data-reveal>
+            <button type="button" class="bz-exhibit-gallery__nav bz-exhibit-gallery__nav--prev" data-exhibit-scroll="-1" aria-label="Scroll exhibit photos left" aria-controls="bz-exhibit-row">&#8249;</button>
+            <div class="bz-exhibit-gallery__track" id="bz-exhibit-row" role="region" aria-label="Exhibition photos from 1985 to 1997, scroll sideways to see all 12 photos" tabindex="0">
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="0" data-exhibit-caption="GVSU Grand Rapids (1985)" aria-haspopup="dialog" aria-label="View exhibit photo: GVSU Grand Rapids (1985)">
+                <img src="assets/img/exhibits/exhibit-01-gvsu-2.webp" alt="Grand Valley State University exhibit in Grand Rapids, 1985: neon sculptures on pedestals and framed works on a brick gallery wall" width="1400" height="900" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="1" data-exhibit-caption="GVSU Grand Rapids (1985)" aria-haspopup="dialog" aria-label="View exhibit photo: GVSU Grand Rapids (1985)">
+                <img src="assets/img/exhibits/exhibit-02-gvsu-3.webp" alt="Grand Valley State University exhibit in Grand Rapids, 1985: framed paintings and mixed-media pieces on a brick gallery wall" width="1400" height="926" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="2" data-exhibit-caption="GVSU Grand Rapids (1985)" aria-haspopup="dialog" aria-label="View exhibit photo: GVSU Grand Rapids (1985)">
+                <img src="assets/img/exhibits/exhibit-03-gvsu-4.webp" alt="Grand Valley State University exhibit in Grand Rapids, 1985: freestanding sculptures on white pedestals and paintings" width="1400" height="843" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="3" data-exhibit-caption="NY Art Expo NYC (1990)" aria-haspopup="dialog" aria-label="View exhibit photo: NY Art Expo NYC (1990)">
+                <img src="assets/img/exhibits/exhibit-04-nyc.webp" alt="NY Art Expo in New York City, 1990: exhibition booth filled with framed Scott Bruza drawings and prints" width="1400" height="1196" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="4" data-exhibit-caption="Downtown Loft LA (1993)" aria-haspopup="dialog" aria-label="View exhibit photo: Downtown Loft LA (1993)">
+                <img src="assets/img/exhibits/exhibit-05-la-loft-1.webp" alt="Downtown Loft exhibition in Los Angeles, 1993: paintings and framed works arranged across the loft gallery" width="1400" height="986" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="5" data-exhibit-caption="Downtown Loft LA (1993)" aria-haspopup="dialog" aria-label="View exhibit photo: Downtown Loft LA (1993)">
+                <img src="assets/img/exhibits/exhibit-06-la-loft-2.webp" alt="Downtown Loft exhibition in Los Angeles, 1993: darkened gallery view showing Scott Bruza's glowing neon paintings" width="1400" height="1000" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="6" data-exhibit-caption="Burning City Gallery, Beverly Hills (1995)" aria-haspopup="dialog" aria-label="View exhibit photo: Burning City Gallery, Beverly Hills (1995)">
+                <img src="assets/img/exhibits/exhibit-07-burning-city-1995-2.webp" alt="Burning City Gallery in Beverly Hills, 1995: exhibition wall featuring Coffee Cup, Lady Godiva, and neon paintings" width="1400" height="1292" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="7" data-exhibit-caption="Burning City Gallery, Beverly Hills (1995)" aria-haspopup="dialog" aria-label="View exhibit photo: Burning City Gallery, Beverly Hills (1995)">
+                <img src="assets/img/exhibits/exhibit-08-burning-city-1995-1.webp" alt="Burning City Gallery in Beverly Hills, 1995: row of framed drawings above sculptures on a gallery shelf" width="1400" height="924" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="8" data-exhibit-caption="MADLA Los Angeles (1997)" aria-haspopup="dialog" aria-label="View exhibit photo: MADLA Los Angeles (1997)">
+                <img src="assets/img/exhibits/exhibit-09-mad-la-1.webp" alt="MADLA exhibition in Los Angeles, 1997: large painting flanked by two framed pieces on the gallery wall" width="1400" height="889" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="9" data-exhibit-caption="MADLA Los Angeles (1997)" aria-haspopup="dialog" aria-label="View exhibit photo: MADLA Los Angeles (1997)">
+                <img src="assets/img/exhibits/exhibit-10-mad-la-3.webp" alt="MADLA exhibition in Los Angeles, 1997: gallery walls displaying Red Boat and Coffee Cup paintings" width="1400" height="958" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="10" data-exhibit-caption="MADLA Los Angeles (1997)" aria-haspopup="dialog" aria-label="View exhibit photo: MADLA Los Angeles (1997)">
+                <img src="assets/img/exhibits/exhibit-11-mad-la-2.webp" alt="MADLA exhibition in Los Angeles, 1997: three large paintings hung across the main gallery wall" width="1400" height="905" loading="lazy">
+              </button>
+              <button type="button" class="bz-exhibit-shot" data-exhibit-photo="11" data-exhibit-caption="MADLA Los Angeles (1997)" aria-haspopup="dialog" aria-label="View exhibit photo: MADLA Los Angeles (1997)">
+                <img src="assets/img/exhibits/exhibit-12-mad-la-4.webp" alt="MADLA exhibition in Los Angeles, 1997: Surfer and Sunbather paintings on freestanding gallery walls" width="1400" height="902" loading="lazy">
+              </button>
+            </div>
+            <button type="button" class="bz-exhibit-gallery__nav bz-exhibit-gallery__nav--next" data-exhibit-scroll="1" aria-label="Scroll exhibit photos right" aria-controls="bz-exhibit-row">&#8250;</button>
+          </div>
         </div>
       </section>
+
+      <div class="bz-peace-divider" aria-hidden="true" data-reveal>
+        <img class="bz-peace-divider__img" src="assets/img/peace-head-neon.png" alt="" width="560" height="558" loading="lazy">
+      </div>
 
       <!-- CONTACT & SHOP HUB -->
       <section class="bz-section" id="contact">
@@ -703,9 +755,20 @@
     </figure>
     <button type="button" class="bz-photo-viewer__nav bz-photo-viewer__nav--next" id="bz-pv-next" aria-label="Next photo">&#8250;</button>
   </div>
-  <script src="assets/js/site-config.js?v=credit-badge"></script>
-  <script src="assets/js/app.js?v=credit-badge"></script>
-  <script src="assets/js/gallery-equal-height.js?v=credit-badge"></script>
+
+  <!-- EXHIBIT PHOTO VIEWER -->
+  <div class="bz-photo-viewer" id="bz-exhibit-viewer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Exhibition photo">
+    <button type="button" class="bz-photo-viewer__close" id="bz-ev-close" aria-label="Close exhibit photo">&times;</button>
+    <button type="button" class="bz-photo-viewer__nav bz-photo-viewer__nav--prev" id="bz-ev-prev" aria-label="Previous exhibit photo">&#8249;</button>
+    <figure class="bz-photo-viewer__fig">
+      <img id="bz-ev-img" src="" alt="">
+      <figcaption id="bz-ev-cap"></figcaption>
+    </figure>
+    <button type="button" class="bz-photo-viewer__nav bz-photo-viewer__nav--next" id="bz-ev-next" aria-label="Next exhibit photo">&#8250;</button>
+  </div>
+  <script src="assets/js/site-config.js?v=peace-exhibits"></script>
+  <script src="assets/js/app.js?v=peace-exhibits"></script>
+  <script src="assets/js/gallery-equal-height.js?v=peace-exhibits"></script>
   <!-- Kit email signup (form 10357734): inline submit, stays on the page -->
   <script>
     (function () {

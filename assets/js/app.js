@@ -972,7 +972,7 @@
       { tag: 'TV', title: 'Young Sheldon', text: 'Scott\u2019s painting \u201cTwo Lines\u201d was featured on screen in Young Sheldon.', img: 'assets/img/art-two-lines.webp', alt: 'Scott Bruza painting Two Lines, featured on Young Sheldon', link: false },
       { tag: '1990-2020', title: 'Film & TV', text: '30 years of film & television set art, including The Neighborhood.', img: 'assets/img/still-circle-of-friends-rachel.webp', alt: 'FRIENDS scene with Scott Bruza painting Circle of Friends in the background', link: false },
       { tag: '2002', title: 'CPSA Award', text: 'Colored Pencil Society of America Award Winner, San Francisco.', img: '', alt: '', link: false },
-      { tag: '1984-2015', title: '14 Gallery Shows', text: '', list: shows, link: false }
+      { tag: '1984-2015', title: '14 Gallery Shows', text: '', img: 'assets/img/exhibits/exhibit-07-burning-city-1995-2.webp', alt: 'Burning City Gallery exhibition in Beverly Hills, 1995, featuring Scott Bruza paintings including Coffee Cup and Lady Godiva', list: shows, link: false }
     ];
     document.querySelectorAll('.bz-xtile[data-exhibit]').forEach((tile) => {
       tile.addEventListener('click', () => {
@@ -1004,7 +1004,84 @@
   }
 
   initTimelineFace();
+  function initExhibitGallery() {
+    var track = document.getElementById("bz-exhibit-row");
+    if (track) {
+      var wrap = track.closest(".bz-exhibit-gallery");
+      var prevScroll = wrap ? wrap.querySelector('[data-exhibit-scroll="-1"]') : null;
+      var nextScroll = wrap ? wrap.querySelector('[data-exhibit-scroll="1"]') : null;
+      var step = function () { return Math.max(240, Math.round(track.clientWidth * 0.8)); };
+      var sync = function () {
+        if (!prevScroll || !nextScroll) return;
+        var max = track.scrollWidth - track.clientWidth;
+        prevScroll.disabled = track.scrollLeft <= 2;
+        nextScroll.disabled = max <= 2 || track.scrollLeft >= max - 2;
+      };
+      if (prevScroll) prevScroll.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+      if (nextScroll) nextScroll.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+      track.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      sync();
+    }
+
+    var viewer = document.getElementById("bz-exhibit-viewer");
+    if (!viewer) return;
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-exhibit-photo]"));
+    if (!triggers.length) return;
+    var photos = triggers.map(function (el) {
+      var img = el.querySelector("img");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        alt: img ? img.getAttribute("alt") : "",
+        caption: el.getAttribute("data-exhibit-caption") || ""
+      };
+    });
+    var imgEl = document.getElementById("bz-ev-img");
+    var capEl = document.getElementById("bz-ev-cap");
+    var closeBtn = document.getElementById("bz-ev-close");
+    var prevBtn = document.getElementById("bz-ev-prev");
+    var nextBtn = document.getElementById("bz-ev-next");
+    var idx = 0;
+    var lastTrigger = null;
+
+    function showPhoto(i) {
+      idx = (i + photos.length) % photos.length;
+      imgEl.src = photos[idx].src;
+      imgEl.alt = photos[idx].alt;
+      capEl.textContent = photos[idx].caption;
+    }
+    function open(trigger) {
+      lastTrigger = trigger;
+      var i = parseInt(trigger.getAttribute("data-exhibit-photo"), 10) || 0;
+      showPhoto(i);
+      viewer.classList.add("is-open");
+      viewer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function close() {
+      viewer.classList.remove("is-open");
+      viewer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTrigger) lastTrigger.focus();
+    }
+    triggers.forEach(function (el) {
+      el.addEventListener("click", function () { open(el); });
+    });
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (prevBtn) prevBtn.addEventListener("click", function () { showPhoto(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showPhoto(idx + 1); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!viewer.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") showPhoto(idx - 1);
+      else if (e.key === "ArrowRight") showPhoto(idx + 1);
+    });
+  }
+
   initExhibitPopups();
+  initExhibitGallery();
   initPolaroids();
   initReveal();
   initMobileNav();
