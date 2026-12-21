@@ -3008,3 +3008,22 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
     max-width: none;
   }
 }
+
+
+/* Peace character between Exhibits and Connect */
+#exhibits.bz-section { padding-bottom: clamp(20px, 2.5vw, 36px); }
+#contact.bz-section { padding-top: clamp(20px, 2.5vw, 36px); }
+.bz-peace-bridge {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  position: relative;
+}
+.bz-peace-bridge img {
+  display: block;
+  width: clamp(230px, 19vw, 270px);
+  height: auto;
+}
+@media (max-width: 640px) {
+  .bz-peace-bridge img { width: clamp(180px, 52vw, 210px); }
+}
