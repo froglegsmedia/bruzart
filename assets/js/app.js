@@ -1087,6 +1087,50 @@
     link.addEventListener('click', () => m.close());
   }
 
+  // Animals move with the scroll: Blue Boy and The Dog trot left to right, Horse and Girl gallops right to left
+  function initScrollAnimals() {
+    var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var specs = [
+      { sel: ".bz-cutout-bridge--blueboy img", from: -110, to: 110, mFrom: -45, mTo: 45, bob: 8, tilt: 3, waves: 3, base: -2 },
+      { sel: ".bz-cutout-bridge--dog img", from: -130, to: 130, mFrom: -50, mTo: 50, bob: 9, tilt: 4, waves: 4, base: 2 },
+      { sel: ".bz-cutout-bridge--horsegirl img", from: 140, to: -140, mFrom: 55, mTo: -55, bob: 10, tilt: 3, waves: 3, base: 0 }
+    ];
+    var items = specs.map(function (sp) {
+      var img = document.querySelector(sp.sel);
+      return img ? { sp: sp, img: img, wrap: img.parentElement } : null;
+    }).filter(Boolean);
+    if (!items.length) return;
+    var ticking = false;
+    function clear() { items.forEach(function (it) { it.img.style.transform = ""; }); }
+    function update() {
+      ticking = false;
+      if (mq.matches) { clear(); return; }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var mobile = window.innerWidth <= 640;
+      items.forEach(function (it) {
+        var r = it.wrap.getBoundingClientRect();
+        var p = (vh - r.top) / (vh + r.height);
+        p = Math.max(0, Math.min(1, p));
+        var e = p * p * (3 - 2 * p);
+        var from = mobile ? it.sp.mFrom : it.sp.from;
+        var to = mobile ? it.sp.mTo : it.sp.to;
+        var dx = from + (to - from) * e;
+        var dy = Math.sin(p * Math.PI * it.sp.waves) * it.sp.bob * (mobile ? 0.7 : 1);
+        var dir = to >= from ? 1 : -1;
+        var rot = it.sp.base + dir * Math.sin(p * Math.PI * it.sp.waves) * it.sp.tilt;
+        it.img.style.transform = "translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0) rotate(" + rot.toFixed(2) + "deg)";
+      });
+    }
+    function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    if (mq.addEventListener) mq.addEventListener("change", request); else if (mq.addListener) mq.addListener(request);
+    window.addEventListener("load", request);
+    update();
+  }
+
+  initScrollAnimals();
+
   initTimelineFace();
   initExhibitPopups();
   initPolaroids();

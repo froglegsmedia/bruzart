@@ -3010,9 +3010,7 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 }
 
 
-/* Peace character between Exhibits and Connect */
-#exhibits.bz-section { padding-bottom: clamp(20px, 2.5vw, 36px); }
-#contact.bz-section { padding-top: clamp(20px, 2.5vw, 36px); }
+/* Peace character: moved to the very bottom of the page (below the footer) */
 .bz-peace-bridge {
   display: flex;
   justify-content: center;
@@ -3028,11 +3026,13 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   .bz-peace-bridge img { width: clamp(180px, 52vw, 210px); }
 }
 
-/* Character cutouts as section dividers: Blue Boy (About > FRIENDS), The Dog (FRIENDS > Gallery), Horse and Girl (Gallery > Exhibits) */
+/* Character cutouts as section dividers: Blue Boy (About > FRIENDS), The Dog (FRIENDS > Gallery), Horse and Girl (Exhibits > Connect) */
 #about.bz-section { padding-bottom: clamp(14px, 1.8vw, 24px); }
 #friends.bz-section { padding-top: clamp(18px, 2.2vw, 30px); padding-bottom: clamp(20px, 2.4vw, 32px); }
-#gallery.bz-section { padding-top: clamp(18px, 2.2vw, 32px); padding-bottom: clamp(18px, 2.2vw, 32px); }
-#exhibits.bz-section { padding-top: clamp(18px, 2.2vw, 32px); }
+#gallery.bz-section { padding-top: clamp(18px, 2.2vw, 32px); }
+/* Horse and Girl moved below Exhibits: tighten Exhibits bottom and Contact top around it */
+#exhibits.bz-section { padding-bottom: clamp(20px, 2.5vw, 36px); }
+#contact.bz-section { padding-top: clamp(20px, 2.5vw, 36px); }
 .bz-cutout-bridge {
   display: flex;
   justify-content: center;
@@ -3050,9 +3050,58 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
 @media (max-width: 640px) {
   #about.bz-section { padding-bottom: 14px; }
   #friends.bz-section { padding-top: 18px; padding-bottom: 20px; }
-  #gallery.bz-section { padding-top: 16px; padding-bottom: 16px; }
-  #exhibits.bz-section { padding-top: 16px; }
+  #gallery.bz-section { padding-top: 16px; }
+  #exhibits.bz-section { padding-bottom: 18px; }
+  #contact.bz-section { padding-top: 18px; }
   .bz-cutout-bridge--blueboy img { width: clamp(126px, 37vw, 144px); }
   .bz-cutout-bridge--dog img { width: clamp(150px, 44vw, 172px); }
   .bz-cutout-bridge--horsegirl img { width: clamp(168px, 48vw, 190px); }
+}
+
+/* FRIENDS grabs: neon purple outline and glow, matching the shop's SEEN ON FRIENDS cards (Tyler) */
+#friends .bz-tv-scroll .bz-tv-card,
+#friends .bz-tv-scroll .bz-tv-card:last-child {
+  border: 2px solid #c77dff;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: 0 0 6px rgba(199, 125, 255, 0.85), 0 0 16px rgba(166, 54, 232, 0.6), 0 0 30px rgba(166, 54, 232, 0.35), inset 0 0 6px rgba(199, 125, 255, 0.35), 0 12px 30px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.3s var(--bz-ease), border-color 0.3s var(--bz-ease);
+}
+#friends .bz-tv-card__shot { border-radius: 8px; overflow: hidden; }
+#friends .bz-tv-card__shot img.bz-tv-card__set,
+#friends .bz-tv-card__shot img.bz-tv-card__art { border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  #friends .bz-tv-scroll .bz-tv-card:hover {
+    border-color: #df9bff;
+    box-shadow: 0 0 8px rgba(223, 155, 255, 0.95), 0 0 22px rgba(166, 54, 232, 0.8), 0 0 40px rgba(166, 54, 232, 0.5), inset 0 0 8px rgba(223, 155, 255, 0.45), 0 16px 36px rgba(0, 0, 0, 0.7);
+  }
+}
+#friends .bz-tv-scroll .bz-tv-card:focus-visible {
+  border-color: #df9bff;
+  box-shadow: 0 0 8px rgba(223, 155, 255, 0.95), 0 0 22px rgba(166, 54, 232, 0.8), 0 0 40px rgba(166, 54, 232, 0.5), inset 0 0 8px rgba(223, 155, 255, 0.45), 0 16px 36px rgba(0, 0, 0, 0.7);
+  outline-offset: 6px;
+}
+/* room for the outer glow so the scroll track does not clip it; negative margins keep section spacing balanced */
+#friends .bz-tv-scroll .bz-tv-grid {
+  padding: 28px 22px 30px;
+  margin: -24px -22px -24px;
+  width: calc(100% + 44px);
+  scroll-padding-inline: 22px;
+}
+@media (max-width: 640px) {
+  #friends .bz-tv-scroll .bz-tv-grid { padding: 22px 14px 24px; margin: -18px -14px -18px; width: calc(100% + 28px); scroll-padding-inline: 14px; }
+  #friends .bz-tv-scroll .bz-tv-card,
+  #friends .bz-tv-scroll .bz-tv-card:last-child { border-radius: 9px; }
+}
+
+/* Peace character at the very bottom of the page */
+.bz-peace-bridge--bottom { padding: clamp(28px, 4vw, 48px) 16px clamp(28px, 4vw, 48px); }
+
+/* Animals move with the scroll (Blue Boy, The Dog, Horse and Girl). Transforms are set by app.js. */
+.bz-cutout-bridge { overflow: hidden; }
+.bz-cutout-bridge img { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .bz-cutout-bridge img { will-change: auto; transform: none; }
+  .bz-cutout-bridge--blueboy img { transform: rotate(-2deg); }
+  .bz-cutout-bridge--dog img { transform: rotate(2deg); }
 }
