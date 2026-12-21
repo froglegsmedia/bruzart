@@ -2913,3 +2913,28 @@ a.bz-btn[data-shop-link]:hover, a.bz-btn[data-shop-link]:focus-visible,
   max-width: 680px;
   text-align: center;
 }
+
+/* TV credit chip: sit cleanly inside card body below meta, never overlapping artwork */
+#bz-gallery-grid .bz-card__credit {
+  position: static;
+  right: auto;
+  bottom: auto;
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 10px;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  #bz-gallery-grid .bz-card__credit {
+    font-size: 0.58rem;
+    padding: 2px 8px;
+    margin-top: 4px;
+  }
+}

@@ -289,11 +289,11 @@
       btn.innerHTML =
         '<div class="bz-card__media">' +
           '<img src="' + item.image + '" alt="' + item.title.replace(/"/g, "&quot;") + ' by Scott Bruza' + (altBits ? ', ' + altBits : '') + '" loading="lazy" decoding="async">' +
-          (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>' +
         '<div class="bz-card__body">' +
           '<h3 class="bz-card__title">' + item.title + '</h3>' +
           '<p class="bz-card__meta">' + [item.categoryLabel, item.year].filter(Boolean).join(' &middot; ') + '</p>' +
+          (item.credit ? '<span class="bz-card__credit">&#9733; ' + item.credit + '</span>' : '') +
         '</div>';
 
       frag.appendChild(btn);
